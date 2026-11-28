@@ -7,8 +7,9 @@ const dseg = (px, py, x1, y1, x2, y2) => {
   return Math.hypot(px - x1 - t * dx, py - y1 - t * dy);
 };
 
-// Garis-garis kaki dan badan transistor / MOSFET (koordinat lokal dalam piksel, sebelum diputar) untuk deteksi klik
-const HIT3 = [[0, -24, 34, -24], [0, 0, 34, 0], [0, 24, 34, 24], [58, -20, 58, 20], [44, 0, 74, 0]];
+// Garis-garis kaki dan badan transistor (koordinat lokal dalam piksel, sebelum diputar) untuk deteksi klik;
+// cukup lebar untuk kemasan TO-92 maupun TO-220
+const HIT3 = [[0, -24, 40, -24], [0, 0, 40, 0], [0, 24, 40, 24], [62, -34, 62, 34], [44, 0, 100, 0]];
 
 const hit = (px, py) => S.comps.find(c => {
   if (is3(c)) {
@@ -78,7 +79,7 @@ cv.addEventListener('pointerdown', e => {
   // Mode menaruh komponen (setelah Pick Parts)
   if (S.tool != 'sel') {
     snap();
-    const c = { id: ++S.nid, t: S.tool, x: gx, y: gy, r: S.rot, val: S.pv ?? T[S.tool].v, f: T[S.tool].f, on: true, ct: S.tool == 'C' ? 'elco' : undefined };
+    const c = { id: ++S.nid, t: S.tool, x: gx, y: gy, r: S.rot, val: S.pv ?? T[S.tool].v, f: T[S.tool].f, on: true, ct: dct(S.tool) };
     S.comps.push(c);
     S.sel = c;
     S.sw = null;
@@ -286,6 +287,7 @@ const note = t => {
 function restore(j) {
   const o = JSON.parse(j);
   S.comps = o.c;
+  S.comps.forEach(migrate); // simpanan lama: transistor jenis U/M/N diubah menjadi 'Q' dengan kode komponen setara
   S.links = o.l || {};
   S.nid = Math.max(S.nid, o.n || 0);
   S.comps.forEach(c => { if (c.id == null) c.id = ++S.nid; });
@@ -387,7 +389,7 @@ function del() {
 function exm(i) {
   snap();
   S.comps = []; S.wires = []; S.links = {};
-  EX[i][1].forEach(([t, x, y, r, v, f]) => S.comps.push({ id: ++S.nid, t, x, y, r, val: v ?? T[t].v, f: f ?? T[t].f, on: true, v: 0, i: 0, vd: 0, ct: t == 'C' ? 'elco' : undefined }));
+  EX[i][1].forEach(([t, x, y, r, v, f, ct]) => S.comps.push({ id: ++S.nid, t, x, y, r, val: v ?? T[t].v, f: f ?? T[t].f, on: true, v: 0, i: 0, vd: 0, ct: ct ?? dct(t) }));
   EX[i][2].forEach(([a, ta, b, tb]) => {
     const id = ++S.nid;
     S.links[id] = { a: { c: S.comps[a].id, t: ta }, b: { c: S.comps[b].id, t: tb } };
