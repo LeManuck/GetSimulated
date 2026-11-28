@@ -51,7 +51,7 @@ $('#sc-auto').onclick = scopeAuto;
 
 const CATS = ['Semua', 'Daya', 'Pasif', 'Semikonduktor', 'Kontrol'];
 
-// Satukan varian LED dan Dioda menjadi 1 entri per komponen di daftar pemilihan
+// Satukan varian LED dan Dioda menjadi 1 entri per komponen di daftar pemilihan; semua transistor juga 1 entri
 const PARTS = [
   ['V', 'Baterai', 'Daya', 'baterai battery aki dc catu daya sumber tegangan power'],
   ['A', 'Sumber AC', 'Daya', 'ac sinus generator listrik bolak balik power'],
@@ -62,10 +62,7 @@ const PARTS = [
   ['D', 'LED', 'Semikonduktor', 'lampu led light diode emisi cahaya merah kuning hijau biru'],
   ['J', 'Dioda', 'Semikonduktor', 'diode penyearah 1n4148 1n4007 schottky 1n5819 bat54'],
   ['S', 'Saklar', 'Kontrol', 'switch tombol on off saklar switch'],
-  ['Q', 'Transistor NPN', 'Semikonduktor', 'transistor bjt npn 2n3904 bc547 saklar penguat amplifier basis kolektor emitor'],
-  ['U', 'Transistor PNP', 'Semikonduktor', 'transistor bjt pnp 2n3906 bc557 saklar penguat amplifier basis kolektor emitor'],
-  ['M', 'MOSFET N-channel', 'Semikonduktor', 'mosfet fet nmos n-channel 2n7000 irlz44 irf saklar gate drain source'],
-  ['N', 'MOSFET P-channel', 'Semikonduktor', 'mosfet fet pmos p-channel bs250 irf9540 saklar gate drain source']
+  ['Q', 'Transistor', 'Semikonduktor', 'transistor bjt mosfet fet npn pnp n-channel p-channel 2n3904 2n3906 bc547 bc557 bc337 pn2222a tip31 tip32 2n7000 bs170 irlz44 irf540 irf9540 saklar penguat amplifier basis kolektor emitor gate drain source']
 ];
 
 let Q = '', CT = 'Semua';
@@ -124,6 +121,9 @@ const pinName = e => {
   return c ? `${T[c.t].n} (${pinInfo(c, e.t)[0]})` : '?';
 };
 
+// Kelompok kode transistor di selector Inspektor
+const KG = [['npn', 'Transistor NPN'], ['pnp', 'Transistor PNP'], ['nmos', 'MOSFET N-channel'], ['pmos', 'MOSFET P-channel']];
+
 function ui() {
   document.querySelectorAll('#main-tools [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k == S.tool));
   $('#run-icon').textContent = S.run ? '⏸' : '▶';
@@ -150,7 +150,7 @@ function ui() {
             <li><b>Tekan dan seret dari pin</b> (titik biru di ujung komponen) ke pin komponen lain untuk menyambung kabel.</li>
             <li>Klik kabel untuk memilihnya: <b>seret titik tengah garis untuk menekuk</b>, atau seret ujungnya ke pin lain. Tekan <strong>Hapus (Del)</strong> untuk menghapus.</li>
             <li>Rangkaian yang salah (korsleting, kapasitor terbalik, tanpa resistor) membuat komponen <b>panas lalu meledak</b>.</li>
-            <li>Coba contoh <b>Transistor NPN</b> atau <b>MOSFET N sebagai saklar</b> di menu Contoh rangkaian.</li>
+            <li>Pilih <b>Transistor</b> lalu ganti kodenya (2N3904, BC547, IRF540N, dan lainnya) di panel ini; urutan kaki dan kemasan mengikuti komponen aslinya.</li>
           </ul>
         </div>
       </div>`;
@@ -184,9 +184,8 @@ function ui() {
 
   // Selected Component Inspector
   const t = T[c.t];
-  $('#dso-comp-badge').textContent = t.n;
-  const labelPreset = c.t == 'D' ? 'Warna LED' : c.t == 'J' ? 'Tipe Dioda'
-    : (c.t == 'Q' || c.t == 'U') ? 'Penguatan hFE' : (c.t == 'M' || c.t == 'N') ? 'Threshold Vth' : 'Nilai Preset';
+  $('#dso-comp-badge').textContent = c.t == 'Q' ? tp(c) === TR[c.ct] ? c.ct : TR_DEF : t.n;
+  const labelPreset = c.t == 'D' ? 'Warna LED' : c.t == 'J' ? 'Tipe Dioda' : 'Nilai Preset';
 
   let h = `
     <div class="card">
@@ -196,7 +195,7 @@ function ui() {
       </div>`;
 
   if (c.dead) {
-    h += `<div class="dead-box"><b>💥 Komponen rusak</b><br>${t.n} ${c.why}.<br>Perbaiki rangkaian, lalu tekan <b>Reset Simulasi</b>.</div>`;
+    h += `<div class="dead-box"><b>💥 Komponen rusak</b><br>${t.n} ${c.t == 'Q' ? c.ct + ' ' : ''}${c.why}.<br>Perbaiki rangkaian, lalu tekan <b>Reset Simulasi</b>.</div>`;
   }
   h += '<div class="prop-group">';
 
@@ -217,6 +216,18 @@ function ui() {
             <label>Kapasitansi</label>
             <input id="iv" value="${fmt(c.val, '')}" placeholder="Contoh: 10u, 470n, 100p">
             <span style="font-weight:600; min-width:20px;">${t.u}</span>
+          </div>`;
+  } else if (c.t == 'Q') {
+    // Transistor: pilih kode komponen nyata; jenis, kemasan, urutan kaki, dan parameter mengikuti kodenya
+    const P = tp(c), key = TR[c.ct] ? c.ct : TR_DEF;
+    h += `<div class="prop-row">
+            <label>Kode</label>
+            <select id="qtp">
+              ${KG.map(([k, n]) => `<optgroup label="${n}">${Object.keys(TR).filter(x => TR[x].k == k).map(x => `<option value="${x}" ${x == key ? 'selected' : ''}>${x}</option>`).join('')}</optgroup>`).join('')}
+            </select>
+          </div>
+          <div class="temp-note" style="padding-left:0; margin:0;">
+            ${P.d}.<br>Kemasan ${P.pk == 'TO220' ? 'TO-220' : 'TO-92'} · kaki atas ke bawah: <b>${P.o.split('').join(' · ')}</b> · ${isB(c) ? 'hFE ' + P.bf : 'Vth ' + P.vt + ' V'}
           </div>`;
   } else if (c.t != 'G') {
     const m = t.p.includes(c.val);
@@ -243,7 +254,7 @@ function ui() {
   }
 
   // Indikator suhu kecil di dekat pengaturan nilai komponen (diperbarui tiap bingkai di loop())
-  if (TH[c.t]) {
+  if (thp(c)) {
     h += `<div class="temp-row" title="Suhu komponen">
             <label>Suhu</label>
             <div class="temp-bar"><i id="tf"></i></div>
@@ -261,7 +272,7 @@ function ui() {
         <div class="dmm-card"><small>Daya (P)</small><b id="rp">0W</b></div>
       </div>`;
     if (is3(c)) {
-      // Komponen berkaki tiga: tegangan dan arus di kartu adalah Vce / Ic atau Vds / Id; sisanya di baris ini
+      // Transistor: tegangan dan arus di kartu adalah Vce / Ic atau Vds / Id; sisanya di baris ini
       h += '<div class="temp-note" id="tx" style="padding-left:0; margin:-6px 0 10px;"></div>';
     }
   }
@@ -290,6 +301,8 @@ function ui() {
   }
   if ($('#fv')) $('#fv').onchange = e => { c.f = +e.target.value; ui(); };
   if ($('#ctp')) $('#ctp').onchange = e => { snap(); c.ct = e.target.value; ui(); };
+  // Mengganti kode transistor menggeser posisi kaki, jadi kabel yang menempel diroute ulang dan simulasi diulang
+  if ($('#qtp')) $('#qtp').onchange = e => { snap(); c.ct = e.target.value; reroute(linksOf(c.id)); build(); ui(); };
 }
 
 function fit() {
@@ -312,8 +325,57 @@ function arw(x, y, ux, uy) {
   cx.lineTo(x - ux * 9 - nx * 4.5, y - uy * 9 - ny * 4.5);
 }
 
-// Tulisan di badan kemasan transistor (kode komponen nyata sebagai contoh)
-const CODE3 = { Q: '2N3904', U: '2N3906', M: '2N7000', N: 'BS250' };
+// Simbol skema transistor. Kaki fisik berderet (atas, tengah, bawah) menurut kode komponen, jadi simbol standar digambar
+// di sebelah kanan dan tiap pin disambung ke terminal yang sesuai lewat garis siku. Peran kaki dari atas ke bawah:
+// c = kontrol (B/G), u = sisi atas simbol (C/D), d = sisi bawah simbol (E/S).
+//   'ucd'  kontrol di tengah, C/D di atas  -> simbol standar
+//   'dcu'  kontrol di tengah, E/S di atas  -> simbol dicerminkan vertikal
+//   'cud'  kontrol di atas (mis. B-C-E atau G-D-S) -> simbol digeser ke atas, jalur C/D dan kontrol bersilangan satu kali
+function sch3(c) {
+  const o = tp(c).o, role = ch => 'BG'.includes(ch) ? 'c' : 'CD'.includes(ch) ? 'u' : 'd';
+  const r = role(o[0]) + role(o[1]) + role(o[2]);
+  const npn = pol(c) > 0, bjt = isB(c);
+  cx.save();
+  if (r == 'dcu') cx.scale(1, -1);
+  if (r != 'cud') {
+    if (bjt) {
+      cx.moveTo(0, 0); cx.lineTo(44, 0);
+      cx.moveTo(44, -16); cx.lineTo(44, 16);
+      cx.moveTo(0, -24); cx.lineTo(62, -24); cx.lineTo(44, -8);
+      cx.moveTo(0, 24); cx.lineTo(62, 24); cx.lineTo(44, 8);
+      const ux = 18 / 24.08, uy = 16 / 24.08;
+      if (npn) arw(44 + 18 * .85, 8 + 16 * .85, ux, uy); else arw(44 + 18 * .22, 8 + 16 * .22, -ux, -uy);
+    } else {
+      cx.moveTo(0, 0); cx.lineTo(40, 0);
+      cx.moveTo(40, -16); cx.lineTo(40, 16);
+      cx.moveTo(48, -16); cx.lineTo(48, -9);
+      cx.moveTo(48, -4); cx.lineTo(48, 4);
+      cx.moveTo(48, 9); cx.lineTo(48, 16);
+      cx.moveTo(0, -24); cx.lineTo(62, -24); cx.lineTo(62, -13); cx.lineTo(48, -13);
+      cx.moveTo(0, 24); cx.lineTo(62, 24); cx.lineTo(62, 13); cx.lineTo(48, 13);
+      cx.moveTo(48, 0); cx.lineTo(62, 0); cx.lineTo(62, 13);
+      if (npn) arw(50, 0, -1, 0); else arw(61, 0, 1, 0);
+    }
+  } else if (bjt) {
+    cx.moveTo(0, -24); cx.lineTo(20, -24); cx.lineTo(20, -12); cx.lineTo(44, -12);
+    cx.moveTo(44, -28); cx.lineTo(44, 4);
+    cx.moveTo(0, 0); cx.lineTo(8, 0); cx.lineTo(8, -36); cx.lineTo(62, -36); cx.lineTo(44, -20);
+    cx.moveTo(0, 24); cx.lineTo(62, 24); cx.lineTo(62, 12); cx.lineTo(44, -4);
+    const ux = 18 / 24.08, uy = 16 / 24.08;
+    if (npn) arw(44 + 18 * .85, -4 + 16 * .85, ux, uy); else arw(44 + 18 * .22, -4 + 16 * .22, -ux, -uy);
+  } else {
+    cx.moveTo(0, -24); cx.lineTo(20, -24); cx.lineTo(20, -12); cx.lineTo(40, -12);
+    cx.moveTo(40, -28); cx.lineTo(40, 4);
+    cx.moveTo(48, -28); cx.lineTo(48, -21);
+    cx.moveTo(48, -16); cx.lineTo(48, -8);
+    cx.moveTo(48, -3); cx.lineTo(48, 4);
+    cx.moveTo(0, 0); cx.lineTo(8, 0); cx.lineTo(8, -36); cx.lineTo(62, -36); cx.lineTo(62, -25); cx.lineTo(48, -25);
+    cx.moveTo(0, 24); cx.lineTo(62, 24); cx.lineTo(62, 1); cx.lineTo(48, 1);
+    cx.moveTo(48, -12); cx.lineTo(62, -12); cx.lineTo(62, 1);
+    if (npn) arw(50, -12, -1, 0); else arw(61, -12, 1, 0);
+  }
+  cx.restore();
+}
 
 function real(c, L, m) {
   const ld = (a, b) => {
@@ -399,16 +461,27 @@ function real(c, L, m) {
     cx.strokeStyle = '#e8ecf5'; cx.lineWidth = 4; cx.beginPath();
     cx.moveTo(m, 0); cx.lineTo(m + k, -12); cx.stroke();
     cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(m + k, -12, 3, 0, 7); cx.fill();
-  } else if (t == 'Q' || t == 'U' || t == 'M' || t == 'N') {
-    // Kemasan TO-92 seperti aslinya: tiga kaki logam sejajar berderet (atas = Kolektor/Drain, tengah = Basis/Gate,
-    // bawah = Emitor/Source) masuk ke badan plastik hitam yang sisi ujungnya setengah bulat dan sisi kaki datar.
+  } else if (t == 'Q') {
+    // Kemasan nyata. Tiga kaki logam sejajar berderet (atas, tengah, bawah; urutannya mengikuti kode komponen) masuk ke
+    // badan plastik hitam bertuliskan kode komponen.
+    //   TO-92 : badan sisi kaki datar dan ujung setengah bulat.
+    //   TO-220: badan kotak dengan pelat logam berlubang di ujungnya.
+    const t220 = tp(c).pk == 'TO220', code = TR[c.ct] ? c.ct : TR_DEF;
     cx.save(); cx.shadowBlur = 0; cx.strokeStyle = '#b6bcc8'; cx.lineWidth = 2.6; cx.lineCap = 'round';
     cx.beginPath();
-    for (const y of [-24, 0, 24]) { cx.moveTo(0, y); cx.lineTo(36, y); }
+    for (const y of [-24, 0, 24]) { cx.moveTo(0, y); cx.lineTo(t220 ? 44 : 36, y); }
     cx.stroke(); cx.restore();
-    rr(34, -23, 48, 46, [3, 23, 23, 3], '#23262d'); cx.shadowBlur = 0;
-    rr(34, -23, 5, 46, [3, 0, 0, 3], 'rgba(255,255,255,.12)');
-    up(CODE3[t], 58, 0, '#cbd5e1', 8);
+    if (t220) {
+      rr(84, -36, 18, 72, [0, 7, 7, 0], '#b6bcc8'); cx.shadowBlur = 0;
+      cx.fillStyle = '#4b5563'; cx.beginPath(); cx.arc(95, 0, 4.5, 0, 7); cx.fill();
+      rr(40, -36, 46, 72, [3, 0, 0, 3], '#23262d');
+      rr(40, -36, 5, 72, [3, 0, 0, 3], 'rgba(255,255,255,.1)');
+      up(code, 63, 0, '#cbd5e1', 8);
+    } else {
+      rr(34, -23, 48, 46, [3, 23, 23, 3], '#23262d'); cx.shadowBlur = 0;
+      rr(34, -23, 5, 46, [3, 0, 0, 3], 'rgba(255,255,255,.12)');
+      up(code, 58, 0, '#cbd5e1', 8);
+    }
   }
   cx.beginPath();
 }
@@ -493,11 +566,11 @@ function draw() {
     cx.translate(c.x * G, c.y * G);
     cx.rotate(c.r * Math.PI / 2);
 
-    // Pusat badan (untuk cahaya panas dan tanda rusak): komponen berkaki tiga punya badan di sebelah kanan kaki
-    const bm = is3(c) ? 58 : m;
+    // Pusat badan (untuk cahaya panas dan tanda rusak): transistor punya badan di sebelah kanan kaki
+    const bm = is3(c) ? bmx(c) : m;
 
     // Cahaya oranye di belakang komponen yang mulai panas (makin terang makin dekat batas rusak)
-    const th = TH[c.t];
+    const th = thp(c);
     const hh = th && !c.dead ? Math.min(1, Math.max(0, ((c.T ?? TAMB) - 55) / (th.Tmax - 55))) : 0;
     if (hh > 0) {
       cx.save();
@@ -565,28 +638,8 @@ function draw() {
       cx.moveTo(0, 0); cx.lineTo(G, 0);
       cx.moveTo(2 * G, 0); cx.lineTo(L, 0);
       cx.moveTo(G, 0); cx.lineTo(c.on ? 2 * G : 2 * G - 4, c.on ? 0 : -14);
-    } else if (c.t == 'Q' || c.t == 'U') {
-      // Simbol transistor bipolar. Kaki fisik berderet (C atas, B tengah, E bawah), jadi simbol standar digambar di
-      // kanan dan kaki C dan E dihubungkan ke pin lewat garis siku. Panah emitor keluar (NPN) atau masuk (PNP).
-      cx.moveTo(0, 0); cx.lineTo(44, 0);
-      cx.moveTo(44, -16); cx.lineTo(44, 16);
-      cx.moveTo(0, -24); cx.lineTo(62, -24); cx.lineTo(44, -8);
-      cx.moveTo(0, 24); cx.lineTo(62, 24); cx.lineTo(44, 8);
-      const eux = 18 / 24.08, euy = 16 / 24.08;
-      if (c.t == 'Q') arw(44 + 18 * .85, 8 + 16 * .85, eux, euy);
-      else arw(44 + 18 * .22, 8 + 16 * .22, -eux, -euy);
-    } else if (c.t == 'M' || c.t == 'N') {
-      // Simbol MOSFET mode peningkatan: gate terpisah dari kanal bersegmen; panah substrat menunjukkan jenis kanal.
-      // Drain (atas) dan Source (bawah) dihubungkan ke pin lewat garis siku.
-      cx.moveTo(0, 0); cx.lineTo(40, 0);
-      cx.moveTo(40, -16); cx.lineTo(40, 16);
-      cx.moveTo(48, -16); cx.lineTo(48, -9);
-      cx.moveTo(48, -4); cx.lineTo(48, 4);
-      cx.moveTo(48, 9); cx.lineTo(48, 16);
-      cx.moveTo(0, -24); cx.lineTo(62, -24); cx.lineTo(62, -13); cx.lineTo(48, -13);
-      cx.moveTo(0, 24); cx.lineTo(62, 24); cx.lineTo(62, 13); cx.lineTo(48, 13);
-      cx.moveTo(48, 0); cx.lineTo(62, 0); cx.lineTo(62, 13);
-      if (c.t == 'M') arw(50, 0, -1, 0); else arw(61, 0, 1, 0);
+    } else if (c.t == 'Q') {
+      sch3(c);
     }
     cx.stroke();
     cx.shadowBlur = 0;
@@ -622,8 +675,8 @@ function draw() {
     const t3 = is3(c);
     let tx, ty, hz;
     if (t3) {
-      // Komponen berkaki tiga: label di atas badan (ikut berputar), jauh dari kaki
-      const q = lw(c, 60, -44);
+      // Transistor: label di atas badan (ikut berputar), jauh dari kaki; TO-220 lebih tinggi sehingga labelnya lebih jauh
+      const q = tp(c).pk == 'TO220' ? lw(c, 70, -56) : lw(c, 60, -44);
       tx = q[0]; ty = q[1]; hz = true;
     } else {
       const mx = (c.x + d[0] * 1.5) * G;
@@ -634,9 +687,7 @@ function draw() {
     }
     const nI = T[c.t].nm ? T[c.t].p.indexOf(c.val) : -1;
     const pre = c.t == 'C' ? ctype(c).s + ' ' : nI >= 0 ? T[c.t].nm[nI] + ' ' : '';
-    const name3 = c.t == 'Q' ? 'NPN hFE ' + fmt(c.val, '') : c.t == 'U' ? 'PNP hFE ' + fmt(c.val, '')
-      : c.t == 'M' ? 'NMOS Vth ' + fmt(c.val, 'V') : 'PMOS Vth ' + fmt(c.val, 'V');
-    const l1 = c.dead ? 'RUSAK' : t3 ? name3 : c.t == 'S' ? (c.on ? 'ON' : 'OFF') : pre + fmt(c.val, T[c.t].u) + (c.t == 'A' ? ' ' + fmt(c.f, 'Hz') : '');
+    const l1 = c.dead ? 'RUSAK' : t3 ? (TR[c.ct] ? c.ct : TR_DEF) : c.t == 'S' ? (c.on ? 'ON' : 'OFF') : pre + fmt(c.val, T[c.t].u) + (c.t == 'A' ? ' ' + fmt(c.f, 'Hz') : '');
     const l2 = c.dead ? 'meledak' : fmt(c.v, 'V') + '  ' + fmt(c.i, 'A');
 
     cx.font = '600 11.5px ui-monospace, "SF Mono", Consolas, monospace';
@@ -829,7 +880,7 @@ function loop() {
   $('#clock-text').textContent = fmt(S.t, 's');
 
   // Status & Warning badge
-  const hot = S.comps.some(c => !c.dead && TH[c.t] && (c.T ?? TAMB) > .8 * TH[c.t].Tmax);
+  const hot = S.comps.some(c => !c.dead && thp(c) && (c.T ?? TAMB) > .8 * thp(c).Tmax);
   const w = !net ? 'Tambahkan komponen GND agar simulasi berjalan' :
             S.comps.some(c => c.dead) ? 'Ada komponen rusak. Perbaiki rangkaian, lalu tekan Reset Simulasi' :
             S.comps.some(c => c.t == 'D' && c.i > .03) ? 'Peringatan: LED kelebihan arus (>30mA)' :
@@ -849,14 +900,14 @@ function loop() {
     $('#rp').textContent = fmt(Math.abs(c.v * c.i), 'W');
   }
   if (c && $('#tx')) {
-    $('#tx').textContent = c.t in BJT
+    $('#tx').textContent = isB(c)
       ? `Vce ${fmt(c.v, 'V')} · Ic ${fmt(c.i, 'A')} · Vbe ${fmt(c.vbe, 'V')} · Ib ${fmt(c.ib, 'A')}`
       : `Vds ${fmt(c.v, 'V')} · Id ${fmt(c.i, 'A')} · Vgs ${fmt(c.vgs, 'V')}`;
   }
 
   // Indikator suhu komponen terpilih
-  if (c && TH[c.t] && $('#tt')) {
-    const th = TH[c.t], t0 = c.T ?? TAMB;
+  if (c && thp(c) && $('#tt')) {
+    const th = thp(c), t0 = c.T ?? TAMB;
     const f = Math.max(0, Math.min(1, (t0 - TAMB) / (th.Tmax - TAMB)));
     $('#tt').textContent = c.dead ? 'Rusak' : Math.round(t0) + '°C';
     $('#tf').style.width = (c.dead ? 100 : Math.max(3, f * 100)) + '%';
