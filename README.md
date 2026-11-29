@@ -14,20 +14,40 @@ assets/js/app.js      toolbar, Pick Parts, Inspektor, gambar kanvas, efek ledaka
 Urutan pemuatan di `index.html` wajib: `core.js`, `scope.js`, `editor.js`, `app.js` (file-file ini berbagi variabel global). Semua simulasi tetap berjalan di browser pengunjung; server hanya menyajikan file statis.
 
 ## Fitur
-- Komponen: baterai, sumber AC sinus, resistor, kapasitor, induktor, LED (4 warna), dioda (1N4148, 1N4007, 1N5819, BAT54), saklar, GND, **transistor bipolar NPN dan PNP**, dan **MOSFET N-channel dan P-channel**.
-- **Transistor bipolar** (model Ebers-Moll, hFE dipilih atau diketik, bawaan 100): bekerja sebagai saklar (jenuh) maupun penguat. Inspektor menampilkan Vce, Ic, Vbe, dan Ib.
-- **MOSFET** (model hukum kuadrat level 1, k = 0,2 A/V², threshold Vth dipilih atau diketik, bawaan 2 V). Inspektor menampilkan Vds, Id, dan Vgs.
-- **Bentuk fisik seperti aslinya:** transistor dan MOSFET digambar sebagai kemasan TO-92 (badan plastik hitam bersisi datar dan setengah bulat, dengan tiga kaki logam sejajar berderet). Kaki tengah = Basis/Gate, kaki atas = Kolektor/Drain, kaki bawah = Emitor/Source (untuk putaran awal; putar dengan tombol R). Mode Skema menampilkan simbol standar dengan panah emitor.
-- **Panas dan ledakan**: tiap komponen punya suhu yang naik saat menyerap daya (indikator suhu kecil ada di panel Inspektor, tepat di bawah pengaturan nilai komponen yang dipilih). Rangkaian yang salah membuat komponen panas, lalu **meledak** (kilatan, percikan, asap) dan menjadi putus sampai rangkaian diperbaiki dan **Reset Simulasi** ditekan. Contoh kesalahan: korsleting baterai (kutub + langsung ke −), LED tanpa resistor, resistor berdaya kecil di tegangan besar, Elco/Tantalum terbalik, kapasitor melewati tegangan kerjanya, transistor langsung ke baterai tanpa beban, tegangan gate MOSFET lebih dari 20 V. LED atau dioda yang dipasang terbalik tidak meledak: arusnya nyaris nol, jadi hanya tidak menyala.
+- Komponen: baterai, sumber AC sinus, resistor, kapasitor, induktor, LED (4 warna), dioda (1N4148, 1N4007, 1N5819, BAT54), saklar, GND, dan **transistor**.
+- **Transistor: satu komponen untuk semua jenis.** Pilih komponen "Transistor" di Pick Parts, lalu ganti **Kode** di panel Inspektor (seperti memilih tipe dioda). Jenis (NPN, PNP, MOSFET N, MOSFET P), kemasan (TO-92 atau TO-220), **urutan kaki**, bentuk fisik, dan parameter listrik mengikuti kode komponen aslinya (tabel di bawah). Model: BJT Ebers-Moll (hFE per kode) dan MOSFET hukum kuadrat level 1 (Vth dan k per kode). Inspektor menampilkan Vce, Ic, Vbe, Ib (BJT) atau Vds, Id, Vgs (MOSFET).
+- **Bentuk fisik seperti aslinya:** TO-92 = badan plastik hitam bersisi datar dan ujung setengah bulat; TO-220 = badan kotak dengan pelat logam berlubang. Tiga kaki logam sejajar berderet, bertuliskan kode komponen. Urutan kaki dari atas ke bawah pada gambar sama dengan urutan kiri ke kanan bila komponen dilihat dari sisi datar/depannya (putar dengan tombol R). Mode Skema menampilkan simbol standar dengan panah emitor.
+- **Panas dan ledakan**: tiap komponen punya suhu yang naik saat menyerap daya (indikator suhu kecil ada di panel Inspektor, tepat di bawah pengaturan nilai komponen yang dipilih). Rangkaian yang salah membuat komponen panas, lalu **meledak** (kilatan, percikan, asap) dan menjadi putus sampai rangkaian diperbaiki dan **Reset Simulasi** ditekan. Contoh kesalahan: korsleting baterai (kutub + langsung ke −), LED tanpa resistor, resistor berdaya kecil di tegangan besar, Elco/Tantalum terbalik, kapasitor melewati tegangan kerjanya, transistor langsung ke baterai tanpa beban, tegangan gate MOSFET melebihi batas komponennya. LED atau dioda yang dipasang terbalik tidak meledak: arusnya nyaris nol, jadi hanya tidak menyala.
 - **Tipe kapasitor**: Elco (elektrolit), Keramik, Tantalum, dan Film/Mylar, dipilih lewat selector di panel Inspektor. Kapasitansi diketik manual (bawaan 10 µF). **Elco dan Tantalum berkutub** (pin 1 = +): bila dipasang terbalik, tegangannya terjepit sekitar −1 V, arus mengalir, dan muncul peringatan. Keramik dan Film tidak berkutub.
 - **Nama pin**: tekan sebuah pin untuk melihat namanya (+ / −, Anoda / Katoda, Basis / Kolektor / Emitor, Gate / Drain / Source, dan seterusnya) sesuai komponen aslinya.
-- **Pick parts**: menu pemilih komponen dengan pencarian dan kategori (Daya, Pasif, Semikonduktor, Kontrol), plus daftar komponen yang terakhir dipakai.
-- **Tampilan Gambar / Skema**: mode Gambar menampilkan komponen berbentuk fisik (resistor dengan gelang warna sesuai nilai, LED yang menyala, dioda, baterai, kapasitor sesuai tipe, saklar, transistor dan MOSFET TO-92); mode Skema menampilkan simbol diagram sirkuit.
+- **Pick parts**: menu pemilih komponen dengan pencarian (termasuk kode transistor) dan kategori (Daya, Pasif, Semikonduktor, Kontrol), plus daftar komponen yang terakhir dipakai.
+- **Tampilan Gambar / Skema**: mode Gambar menampilkan komponen berbentuk fisik (resistor dengan gelang warna sesuai nilai, LED yang menyala, dioda, baterai, kapasitor sesuai tipe, saklar, transistor TO-92 dan TO-220); mode Skema menampilkan simbol diagram sirkuit.
 - Nilai komponen lewat selector preset atau ketik bebas (akhiran SI: p, n, u, m, k, M, G).
 - Editor: seret komponen, kabel (termasuk sambungan T), putar, hapus, undo (Ctrl/Cmd+Z), zoom dan geser tampilan.
 - Pembacaan tegangan, arus, dan daya per komponen.
 - **Osiloskop digital** seperti aslinya: layar 10 x 8 div, **Volt/div** (10 mV sampai 50 V) dan **Time/div** (100 µs sampai 500 ms), pemicu (mode Auto / Normal / Single, tepi naik atau turun, level), **Posisi Y**, tombol Run/Stop, dan **Autoset**. Sinyal berulang tampil diam karena disinkronkan ke pemicu. Hasil ukur: Vpp, Max, Min, dan frekuensi.
-- Contoh rangkaian siap pakai (LED, RC, penyearah, saklar transistor NPN, saklar MOSFET N), simpan/muat (localStorage), tema terang/gelap.
+- Contoh rangkaian siap pakai (LED, RC, penyearah, saklar transistor NPN dengan BC547, saklar MOSFET N dengan BS170), simpan/muat (localStorage), tema terang/gelap.
+
+## Kode transistor yang tersedia
+Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari sisi datar TO-92 atau sisi depan TO-220). B/G = Basis/Gate, C/D = Kolektor/Drain, E/S = Emitor/Source. Nilai hFE, Vth, dan k adalah nilai tipikal lembar data (k diturunkan dari Rds(on)), bukan jaminan.
+
+| Kode | Jenis | Kemasan | Kaki (atas → bawah) | hFE atau Vth, k | Daya maks tanpa heatsink |
+|---|---|---|---|---|---|
+| 2N3904 | NPN | TO-92 | E · B · C | hFE 150 | 0,625 W |
+| BC547 | NPN | TO-92 | C · B · E | hFE 250 | 0,5 W |
+| BC337 | NPN | TO-92 | C · B · E | hFE 250 | 0,625 W |
+| PN2222A | NPN | TO-92 | E · B · C | hFE 200 | 0,625 W |
+| TIP31C | NPN daya | TO-220 | B · C · E | hFE 50 | 2 W |
+| 2N3906 | PNP | TO-92 | E · B · C | hFE 120 | 0,625 W |
+| BC557 | PNP | TO-92 | C · B · E | hFE 250 | 0,5 W |
+| TIP32C | PNP daya | TO-220 | B · C · E | hFE 50 | 2 W |
+| 2N7000 | MOSFET N | TO-92 | S · G · D | Vth 2,1 V, k 0,0127 | 0,4 W |
+| BS170 | MOSFET N | TO-92 | D · G · S | Vth 2,1 V, k 0,0127 | 0,83 W |
+| IRLZ44N | MOSFET N level logika | TO-220 | G · D · S | Vth 1,7 V, k 6,9 | 2 W |
+| IRF540N | MOSFET N | TO-220 | G · D · S | Vth 3 V, k 1,6 | 2 W |
+| IRF9540N | MOSFET P | TO-220 | G · D · S | Vth 3 V (kanal P), k 0,6 | 2 W |
+
+Contoh urutan kaki yang berbeda: 2N3904 (E-B-C) dan BC547 (C-B-E) sama-sama NPN TO-92 tetapi kaki kolektornya berlawanan; 2N7000 (S-G-D) dan BS170 (D-G-S) sama-sama MOSFET N TO-92 tetapi drain-sourcenya terbalik. Menyambung kabel berdasarkan nama kaki (bukan posisi) menghindari salah pasang.
 
 ## Batas komponen (model panas)
 Pada daya nominal, suhu naik 60 °C di atas suhu ruang (25 °C); pemanasan punya konstanta waktu sekitar 1,5 detik. Komponen meledak saat suhunya mencapai batas.
@@ -40,10 +60,9 @@ Pada daya nominal, suhu naik 60 °C di atas suhu ruang (25 °C); pemanasan punya
 | Dioda | 1 W | 150 °C | |
 | Kapasitor | 0,25 W | 105 °C | polaritas terbalik (Elco/Tantalum) dan tegangan melebihi batas (Elco 16 V, Keramik 50 V, Tantalum 10 V, Film 63 V) memanaskan cepat |
 | Baterai / Sumber AC | 2 W (rugi hambatan dalam 1 Ω × I²) | 100 °C | arus besar atau korsleting: sekitar 1,6 A saja sudah cukup lama-lama meledak |
-| Transistor bipolar | 0,3 W (Vce × Ic + Vbe × Ib) | 150 °C | |
-| MOSFET | 0,5 W (Vds × Id) | 150 °C | tegangan gate di atas 20 V menembus isolator gate dan memanaskan cepat |
+| Transistor (semua kode) | daya maks tanpa heatsink × 60/125 (BJT: Vce × Ic + Vbe × Ib; MOSFET: Vds × Id) | 150 °C | MOSFET: tegangan gate melebihi batas kodenya (16 V untuk IRLZ44N, 20 V lainnya) menembus isolator gate dan memanaskan cepat |
 
-Nilai ini perkiraan untuk tujuan belajar, bukan data lembar data komponen tertentu. Model tembus balik (reverse breakdown) LED dan dioda, efek Early pada BJT, dan dioda bodi MOSFET belum ada.
+Nilai ini perkiraan untuk tujuan belajar, bukan data lembar data komponen tertentu. Model tembus balik (reverse breakdown) LED dan dioda, efek Early pada BJT, tegangan Vceo/Vds maksimum, dan dioda bodi MOSFET belum ada.
 
 ## Menjalankan
 Buka `index.html` di browser (folder `assets/` harus ikut berada di sebelahnya), atau lewat GitHub Pages / InfinityFree (lihat di bawah).
