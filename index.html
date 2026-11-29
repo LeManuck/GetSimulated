@@ -5,7 +5,7 @@
 <title>GetSimulated - Simulator Rangkaian Elektronik</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Simulator rangkaian elektronik berbasis web interaktif dengan MNA solver dan transient simulation.">
-<link rel="stylesheet" href="assets/css/style.css?v=20261128-2">
+<link rel="stylesheet" href="assets/css/style.css?v=20261129">
 </head>
 <body>
 
@@ -17,7 +17,7 @@
       </svg>
     </div>
     <div class="brand-info">
-      <span class="brand-name">GetSimulated <span class="badge-ver">v1.11</span></span>
+      <span class="brand-name">GetSimulated <span class="badge-ver">v1.12</span></span>
       <span class="brand-sub">Simulator Rangkaian Elektronik</span>
     </div>
   </div>
@@ -165,7 +165,7 @@
       <button onclick="pick(0)" style="border:none; background:transparent; font-size:16px;">✕</button>
     </div>
     <div class="modal-body">
-      <input id="q" placeholder="Cari: resistor, LED, dioda, transistor, mosfet, baterai, saklar…" autocomplete="off">
+      <input id="q" placeholder="Cari: resistor, LED, dioda, transistor, 2N3904, IRF540, baterai, saklar…" autocomplete="off">
       <div id="cc" class="chips-bar"></div>
       <div id="pl"></div>
     </div>
@@ -198,7 +198,7 @@
           <li><b>Nama pin:</b> tekan sebuah pin untuk melihat namanya (misalnya + / − , Anoda / Katoda, atau Basis / Kolektor / Emitor).</li>
           <li><b>Menghapus:</b> pilih komponen atau kabel, lalu tekan Delete.</li>
           <li><b>Osiloskop:</b> pilih komponen untuk melihat tegangannya. Tekan Autoset agar skala menyesuaikan sinyal.</li>
-          <li><b>Transistor dan MOSFET:</b> tiga kaki berderet seperti aslinya. Kaki tengah = Basis / Gate, kaki atas = Kolektor / Drain, kaki bawah = Emitor / Source (putar dengan R). Coba contoh &ldquo;Transistor NPN sebagai saklar&rdquo; dan &ldquo;MOSFET N sebagai saklar&rdquo;.</li>
+          <li><b>Transistor:</b> satu komponen untuk semua jenis. Pilih komponennya, lalu ganti <b>Kode</b> (2N3904, BC547, TIP31C, 2N7000, IRF540N, dan lainnya) di panel kanan. Jenis (NPN/PNP/MOSFET), kemasan (TO-92/TO-220), urutan kaki, dan parameternya mengikuti komponen aslinya.</li>
           <li><b>Panas dan ledakan:</b> pilih komponen untuk melihat suhunya. Korsleting, LED tanpa resistor, atau kapasitor terbalik membuatnya panas lalu meledak. Perbaiki rangkaian, lalu tekan Reset Simulasi.</li>
         </ul>
       </div>
@@ -207,9 +207,9 @@
 </div>
 
 <!-- Urutan wajib: core (data + solver) -> scope -> editor -> app (UI + boot) -->
-<script src="assets/js/core.js?v=20261128-2"></script>
-<script src="assets/js/scope.js?v=20261128-2"></script>
-<script src="assets/js/editor.js?v=20261128-2"></script>
-<script src="assets/js/app.js?v=20261128-2"></script>
+<script src="assets/js/core.js?v=20261129"></script>
+<script src="assets/js/scope.js?v=20261129"></script>
+<script src="assets/js/editor.js?v=20261129"></script>
+<script src="assets/js/app.js?v=20261129"></script>
 </body>
 </html>
