@@ -6,6 +6,30 @@
 
 ---
 
+## 2026-12-01: Brain v1, otak AI terpisah (folder `brain/`) dengan workflow belajar terjadwal (Claude)
+**Permintaan** (pemilik repo): AI yang terus belajar elektronika (komponen, sifat, tipe, wiring) dari web, bisa mencoba sendiri di simulasi, dan terpisah dari simulator supaya perubahan di satu sisi tidak merepotkan sisi lain. Hosting gratis (InfinityFree hanya PHP, tanpa Node/Python/cron), jadi otak berjalan di GitHub Actions, bukan di server situs. API LLM gratis: Gemini (utama) dan Groq (cadangan).
+
+**Dilakukan** (branch `brain-v1`, BELUM digabung ke `main`; file baru: `brain/**`, `.github/workflows/brain-ci.yml`, `.github/workflows/learn.yml`; diubah: `.github/workflows/deploy.yml`, `LOG.md`; `assets/**`, `index.html`, `README.md` tidak diubah)
+- **`brain/src/sim.js`**: memuat `assets/js/core.js` apa adanya ke `node:vm` dengan DOM palsu, sehingga solver MNA berjalan tanpa browser dan tanpa menyalin atau mengubah `core.js`. Pemuat rangkaian meniru `exm()` di `editor.js` (komponen dan kabel berformat sama dengan `EX`).
+- **`brain/src/experiments.js`** (lab): 5 eksperimen yang membandingkan hasil solver dengan teori: pembagi tegangan, konstanta waktu RC, LED + resistor, BC547 sebagai saklar jenuh, dan LED tanpa resistor meledak. Dipakai sebagai smoke test CI dan sebagai bagian `experiments` di knowledge pack.
+- **`brain/src/llm.js`**: klien Gemini dan Groq dengan pindah penyedia otomatis saat limit atau galat, batas jumlah panggilan (`LLM_BUDGET`, bawaan 8; percobaan gagal ikut dihitung), tanpa key di URL atau log.
+- **`brain/src/wiki.js`, `extract.js`**: sumber v1 hanya Wikipedia (API resmi). LLM diminta mengekstrak fakta dengan kalimat sendiri; teks web diperlakukan sebagai data tidak terpercaya, dan keluaran divalidasi (skema, panjang, tanpa tautan atau markup, filter pola instruksi).
+- **`brain/src/store.js`, `learn.js`**: fakta digabung ke `brain/data/facts.json` dengan status `unverified` / `cross-checked` / `reviewed`; `assets/knowledge/pack.json` disusun sebagai kontrak data ke simulator dan hanya berubah bila isinya berubah. `topics.json` berisi 50 topik awal; tiap putaran memproses `MAX_TOPICS` (bawaan 3) topik yang paling lama belum dipelajari.
+- **`brain-ci.yml`**: menjalankan smoke test tiap push atau PR yang menyentuh `brain/**` atau `core.js` (tanpa secret). **`learn.yml`**: terjadwal harian 03:17 UTC dan manual; smoke test, belajar, commit hasil ke `main`, lalu memicu `deploy.yml` lewat `gh workflow run` (commit oleh `GITHUB_TOKEN` tidak memicu workflow lain). Secret opsional: `GEMINI_API_KEY`, `GROQ_API_KEY`.
+- **`deploy.yml`**: `brain/**` ditambahkan ke daftar yang tidak di-upload ke InfinityFree (kedua blok exclude). Selain itu tidak diubah.
+
+**Pengujian**
+- BELUM dijalankan. Dibuat lewat konektor GitHub tanpa Node dan tanpa jaringan, jadi smoke test dan `learn.js` belum pernah dieksekusi. Hasil pertama ada di tab **Actions → Brain CI** pada branch `brain-v1`.
+- Risiko yang paling mungkin: (1) asumsi bahwa `let/const` tingkat atas `core.js` tetap terlihat oleh `vm.runInContext` berikutnya di konteks yang sama (jika tidak, `sim.js` gagal saat memuat); (2) toleransi 5 eksperimen dihitung manual dan mungkin perlu disetel setelah angka sebenarnya terlihat; (3) eksperimen ledakan bergantung pada asumsi satu pembaruan panas per 160 langkah (16 ms waktu simulasi), yang bisa berbeda dari loop di `app.js`; (4) nama model default (`gemini-flash-latest`, `llama-3.3-70b-versatile`) diambil dari direktori pihak ketiga dan belum dicoba, ganti lewat `GEMINI_MODEL` / `GROQ_MODEL` bila ditolak; (5) bentuk jawaban API Wikipedia, Gemini, dan Groq ditulis dari ingatan dan belum dicoba.
+- `learn.yml` baru bisa dijalankan setelah digabung ke `main` (jadwal dan tombol Run workflow hanya membaca workflow dari branch bawaan).
+
+**Catatan / keterbatasan**
+- Belum ada: pemuat pack di simulator, telemetri dari pengguna, eksperimen yang dibuat otomatis oleh LLM, sumber selain Wikipedia. Konsekuensinya situs belum menampilkan apa pun dari pack.
+- "Belajar" di sini berarti knowledge base yang bertambah per batch, bukan melatih ulang model. Fakta dari web tetap `unverified` sampai dicek silang atau ditandai `reviewed` manual; eksperimen hanya membuktikan perilaku solver, bukan kebenaran fakta web.
+- Kuota gratis LLM kecil (Gemini dan Groq berubah tanpa pemberitahuan); `LLM_BUDGET` dan `MAX_TOPICS` mengatur pemakaian. Isi Wikipedia berlisensi CC BY-SA 4.0; tiap fakta menyimpan tautan sumber.
+
+---
+
 ## 2026-11-29: v1.12.0, Satu Komponen Transistor dengan Pilihan Kode Komponen Nyata (Claude)
 **Permintaan** (pemilik repo): transistor, MOSFET, dan sejenisnya digabung menjadi satu komponen seperti Dioda; selector-nya berisi kode komponen (bukan nilai threshold), dan kode itu menentukan urutan pinout, bentuk, dan sebagainya sesuai aslinya.
 
