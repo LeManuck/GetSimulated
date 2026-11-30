@@ -1,0 +1,61 @@
+# Brain belajar terjadwal: smoke test solver, belajar dari sumber web, commit hasilnya, lalu memicu deploy ulang.
+# Secret opsional (Settings > Secrets and variables > Actions): GEMINI_API_KEY, GROQ_API_KEY.
+# Tanpa secret, workflow tetap jalan (hanya menjalankan eksperimen).
+# Catatan: commit oleh GITHUB_TOKEN TIDAK memicu workflow lain, jadi deploy dipicu manual lewat `gh workflow run`.
+name: Brain belajar
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # tiap hari 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit knowledge pack
+  actions: write  # memicu deploy.yml
+
+concurrency:
+  group: brain
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Smoke test solver headless
+        working-directory: brain
+        run: node src/smoke.js
+
+      - name: Belajar
+        working-directory: brain
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MAX_TOPICS: '3'
+          LLM_BUDGET: '8'
+        run: node src/learn.js
+
+      - name: Commit hasil belajar
+        id: commit
+        run: |
+          git config user.name "getsimulated-brain[bot]"
+          git config user.email "brain-bot@users.noreply.github.com"
+          git add brain/data assets/knowledge
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "brain: perbarui knowledge pack"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy ulang ke InfinityFree
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
