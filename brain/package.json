@@ -1,0 +1,11 @@
+{
+  "name": "getsimulated-brain",
+  "private": true,
+  "type": "module",
+  "description": "Otak AI GetSimulated: belajar elektronika dari web, menguji lewat simulasi, menerbitkan knowledge pack.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "smoke": "node src/smoke.js",
+    "learn": "node src/learn.js"
+  }
+}
