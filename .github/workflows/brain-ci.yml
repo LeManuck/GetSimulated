@@ -1,0 +1,31 @@
+# Memastikan solver headless dan lab eksperimen brain masih lulus. Tidak butuh secret apa pun.
+name: Brain CI
+
+on:
+  push:
+    paths:
+      - 'brain/**'
+      - 'assets/js/core.js'
+      - '.github/workflows/brain-ci.yml'
+  pull_request:
+    paths:
+      - 'brain/**'
+      - 'assets/js/core.js'
+      - '.github/workflows/brain-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke test simulator headless
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Jalankan eksperimen
+        working-directory: brain
+        run: node src/smoke.js
