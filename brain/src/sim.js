@@ -42,7 +42,7 @@ export function createSim() {
   const ctx = vm.createContext(box);
   vm.runInContext(fs.readFileSync(CORE, 'utf8'), ctx, { filename: 'core.js' });
 
-  const g = vm.runInContext('({ S, step, heatAcc, heatStep, build, getNet: () => net })', ctx);
+  const g = vm.runInContext('({ S, step, heatAcc, heatStep, build, pwr, thp, TAMB, getNet: () => net })', ctx);
   const loader = vm.runInContext(LOADER, ctx);
   const S = g.S;
   let frame = 0;
@@ -73,5 +73,9 @@ export function createSim() {
     time: () => S.t,
     comps: () => S.comps,
     dead: () => S.comps.filter(c => c.dead),
+    // Suhu keadaan tunak (°C) dari daya sesaat saat ini, dan batas suhu rusak komponen; null bila tidak dimodelkan.
+    // Hanya bermakna untuk rangkaian DC (daya sesaat = daya rata-rata).
+    tss: c => { const th = g.thp(c); return th ? g.TAMB + g.pwr(c) * 60 / th.Pr : null; },
+    tmax: c => { const th = g.thp(c); return th ? th.Tmax : null; },
   };
 }
