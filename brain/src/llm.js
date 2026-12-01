@@ -1,18 +1,23 @@
-// Klien LLM dengan beberapa penyedia gratis, pindah otomatis bila satu kena limit, dan batas jumlah panggilan.
+// Klien LLM dengan beberapa penyedia gratis, pindah otomatis bila satu gagal, dan batas jumlah panggilan.
 // Penyedia aktif hanya yang API key-nya terisi (env): GEMINI_API_KEY, GROQ_API_KEY.
-// Urutan: LLM_ORDER (bawaan "gemini,groq"). Model bisa diganti: GEMINI_MODEL, GROQ_MODEL.
+// Urutan penyedia: LLM_ORDER (bawaan "gemini,groq").
+// Model: GEMINI_MODEL / GROQ_MODEL boleh berisi satu nama atau beberapa dipisah koma (dicoba berurutan).
 // Tidak ada key di URL atau log. Isi prompt dan jawaban tidak dicetak.
+//
+// Aturan hemat jatah (tiap percobaan, termasuk yang gagal, dihitung):
+//  - tidak ada pengulangan model yang sama; 404, 400, 5xx, atau timeout -> langsung model berikutnya
+//  - 404 -> model itu dilewati untuk sisa putaran
+//  - 429 (kuota habis) atau 401/403 (key salah) -> penyedia itu dilewati untuk sisa putaran
 
 export class BudgetExceeded extends Error {}
 
 class HttpError extends Error {
   constructor(status, body) {
-    super(`HTTP ${status}: ${String(body).slice(0, 200)}`);
+    super(`HTTP ${status}: ${String(body).replace(/\s+/g, ' ').slice(0, 200)}`);
     this.status = status;
   }
 }
 
-// Setiap percobaan (termasuk yang gagal) dihitung, karena penyedia gratis juga menghitung request yang gagal.
 export class Budget {
   constructor(max) { this.max = max; this.used = 0; }
   use() {
@@ -21,24 +26,25 @@ export class Budget {
   }
 }
 
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-
 async function post(url, headers, body) {
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json', ...headers },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60000),
+    signal: AbortSignal.timeout(40000),
   });
   if (!res.ok) throw new HttpError(res.status, await res.text());
   return res.json();
 }
 
+const csv = (v, def) => (v ? v.split(',').map(s => s.trim()).filter(Boolean) : def);
+
 const PROVIDERS = [
   {
     name: 'gemini',
     key: env => env.GEMINI_API_KEY,
-    model: env => env.GEMINI_MODEL || 'gemini-flash-latest', // alias; ganti lewat GEMINI_MODEL bila perlu
+    // alias "latest" supaya tidak ketinggalan saat model diganti; "lite" lebih jarang kena 503
+    models: env => csv(env.GEMINI_MODEL, ['gemini-flash-latest', 'gemini-flash-lite-latest']),
     async call(key, model, system, user) {
       const d = await post(
         `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
@@ -55,7 +61,8 @@ const PROVIDERS = [
   {
     name: 'groq',
     key: env => env.GROQ_API_KEY,
-    model: env => env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+    // nama model mengikuti daftar produksi di console.groq.com/docs/models
+    models: env => csv(env.GROQ_MODEL, ['openai/gpt-oss-20b', 'openai/gpt-oss-120b']),
     async call(key, model, system, user) {
       const d = await post(
         'https://api.groq.com/openai/v1/chat/completions',
@@ -83,6 +90,7 @@ function parseJson(text) {
 export function createLLM(budget, env = process.env) {
   const order = (env.LLM_ORDER || 'gemini,groq').split(',').map(s => s.trim());
   const list = order.map(n => PROVIDERS.find(p => p.name === n)).filter(p => p && p.key(env));
+  const skipProvider = new Set(), skipModel = new Set();
 
   return {
     available: list.length > 0,
@@ -90,20 +98,23 @@ export function createLLM(budget, env = process.env) {
     // Mengembalikan objek JSON, atau null bila semua penyedia gagal. Melempar BudgetExceeded bila jatah habis.
     async json(system, user) {
       for (const p of list) {
-        for (let attempt = 0; attempt < 2; attempt++) {
+        for (const model of p.models(env)) {
+          if (skipProvider.has(p.name)) break;
+          if (skipModel.has(`${p.name}:${model}`)) continue;
           budget.use();
           try {
-            const obj = parseJson(await p.call(p.key(env), p.model(env), system, user));
+            const obj = parseJson(await p.call(p.key(env), model, system, user));
             if (obj) {
-              console.log(`[llm] ${p.name} ok (${budget.used}/${budget.max})`);
+              console.log(`[llm] ${p.name}/${model} ok (${budget.used}/${budget.max})`);
               return obj;
             }
-            console.warn(`[llm] ${p.name}: jawaban bukan JSON valid`);
+            console.warn(`[llm] ${p.name}/${model}: jawaban bukan JSON valid`);
           } catch (e) {
-            console.warn(`[llm] ${p.name}: ${e.message}`);
-            // 429, 401, 403, 404, dst: coba penyedia berikutnya. Hanya galat jaringan atau 5xx yang diulang.
-            if (e instanceof HttpError && e.status < 500 && e.status !== 408) break;
-            await sleep(2000);
+            console.warn(`[llm] ${p.name}/${model}: ${e.message}`);
+            if (e instanceof HttpError) {
+              if (e.status === 404) skipModel.add(`${p.name}:${model}`);
+              if (e.status === 429 || e.status === 401 || e.status === 403) { skipProvider.add(p.name); break; }
+            }
           }
         }
       }
