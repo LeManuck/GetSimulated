@@ -6,6 +6,51 @@
 
 ---
 
+## 2026-12-01: Perbaikan bug tanda hambatan dalam baterai di solver (`core.js`), ditemukan oleh lab brain (Claude)
+**Masalah** (ditemukan CI Brain pada PR #1): eksperimen "LED tanpa resistor meledak" gagal (terukur: tidak ada komponen rusak setelah 3 detik waktu simulasi, dan eksperimen itu memakan sekitar 11 detik waktu nyata). Empat eksperimen lain lulus dengan angka sesuai teori.
+
+**Penyebab**: di `step()`, baris hambatan dalam baterai/sumber AC adalah `A[k][k] -= .01`. Dengan konvensi stamp di sini (`x[k]` = arus yang keluar dari kutub +, lihat baris KCL `A[b][k] -= 1`), itu menghasilkan tegangan terminal `V = E + 0,01 × I`, yaitu tegangan NAIK saat dibebani; seharusnya `E − 0,01 × I`. Pada beban ringan selisihnya mikroskopis (mA × 10 mΩ), jadi tidak terlihat. Pada korsleting + ke − besarnya tetap 900 A (hanya tandanya terbalik, jadi baterai tetap meledak). Tetapi LED langsung ke baterai tidak punya solusi stabil: Newton berosilasi 120 iterasi per langkah (lambat) dan arus akhir kecil, sehingga LED tidak pernah memanas. Ini berarti klaim "LED tanpa resistor meledak" di v1.10.0 sebenarnya tidak berlaku di versi sebelumnya (catatan v1.10.0 memang menyebut itu belum diuji).
+
+**Dilakukan** (branch `brain-v1`, belum ke `main`; file: `assets/js/core.js`, `index.html`, `brain/src/experiments.js`, `LOG.md`)
+- `core.js`: `A[k][k] -= .01` menjadi `A[k][k] += .01` (plus komentar penjelasan di tempatnya). Tidak ada perubahan lain di file itu. Efek yang diharapkan: tegangan terminal baterai turun sedikit saat dibebani (9 V dengan 10 Ω menjadi sekitar 8,991 V); arus korsleting yang ditampilkan kini +900 A (sebelumnya −900 A); LED langsung ke baterai konvergen ke sekitar 2,4 V dan sekitar 660 A sehingga baterai dan LED meledak; simulasi untuk kasus itu tidak lagi memakai 120 iterasi per langkah. Contoh rangkaian bawaan praktis tidak berubah (selisih di bawah 0,01%).
+- `index.html`: `?v=` pada CSS dan keempat skrip dinaikkan dari `20261129` ke `20261201` agar browser mengambil `core.js` baru.
+- `brain/src/experiments.js`: eksperimen baru `hambatan-dalam-baterai` (baterai 9 V dengan resistor 10 Ω, tegangan terminal harus sekitar 8,991 V; versi lama menghasilkan sekitar 9,009 V, jadi eksperimen ini mendeteksi bug yang sama secara langsung) dan diagnostik tambahan (arus dan suhu LED) pada eksperimen ledakan.
+
+**Pengujian**
+- BELUM dijalankan. Diagnosis dibuat dengan membaca kode (aljabar stamp dan perilaku Newton), bukan dengan menjalankannya; CI Brain pada PR #1 akan menunjukkan apakah perbaikan ini benar. Kalau eksperimen ledakan masih gagal, angka diagnostik di lognya menunjukkan arus dan suhu LED.
+- Di browser: mohon cek (1) contoh LED + resistor masih menyala normal dan tidak meledak; (2) LED langsung ke baterai tanpa resistor meledak dan simulasi tidak berat; (3) korsleting + ke − baterai masih meledak; (4) tegangan baterai dengan beban kecil (misalnya 10 Ω) sedikit di bawah 9 V.
+
+**Catatan / keterbatasan**
+- Mengedit `core.js` lewat konektor berarti menulis ulang seluruh file (tidak ada alat tambal); baris lain disalin apa adanya. Satu komentar di blok model BJT tidak sengaja tertulis ganda ("hFE dari tabel TR" dua kali); itu hanya komentar dan tidak memengaruhi kode.
+- Perubahan ini mengubah perilaku simulator, bukan hanya brain. Kalau ingin brain digabung tanpa perubahan solver, bagian `core.js` dan `index.html` bisa dibuang dari PR, tetapi eksperimen ledakan dan eksperimen hambatan dalam baterai akan gagal di CI.
+
+---
+
+## 2026-12-01: Brain v1, otak AI terpisah (folder `brain/`) dengan workflow belajar terjadwal (Claude)
+**Permintaan** (pemilik repo): AI yang terus belajar elektronika (komponen, sifat, tipe, wiring) dari web, bisa mencoba sendiri di simulasi, dan terpisah dari simulator supaya perubahan di satu sisi tidak merepotkan sisi lain. Hosting gratis (InfinityFree hanya PHP, tanpa Node/Python/cron), jadi otak berjalan di GitHub Actions, bukan di server situs. API LLM gratis: Gemini (utama) dan Groq (cadangan).
+
+**Dilakukan** (branch `brain-v1`, BELUM digabung ke `main`; file baru: `brain/**`, `.github/workflows/brain-ci.yml`, `.github/workflows/learn.yml`; diubah: `.github/workflows/deploy.yml`, `LOG.md`; `assets/**`, `index.html`, `README.md` tidak diubah)
+- **`brain/src/sim.js`**: memuat `assets/js/core.js` apa adanya ke `node:vm` dengan DOM palsu, sehingga solver MNA berjalan tanpa browser dan tanpa menyalin atau mengubah `core.js`. Pemuat rangkaian meniru `exm()` di `editor.js` (komponen dan kabel berformat sama dengan `EX`).
+- **`brain/src/experiments.js`** (lab): 5 eksperimen yang membandingkan hasil solver dengan teori: pembagi tegangan, konstanta waktu RC, LED + resistor, BC547 sebagai saklar jenuh, dan LED tanpa resistor meledak. Dipakai sebagai smoke test CI dan sebagai bagian `experiments` di knowledge pack.
+- **`brain/src/llm.js`**: klien Gemini dan Groq dengan pindah penyedia otomatis saat limit atau galat, batas jumlah panggilan (`LLM_BUDGET`, bawaan 8; percobaan gagal ikut dihitung), tanpa key di URL atau log.
+- **`brain/src/wiki.js`, `extract.js`**: sumber v1 hanya Wikipedia (API resmi). LLM diminta mengekstrak fakta dengan kalimat sendiri; teks web diperlakukan sebagai data tidak terpercaya, dan keluaran divalidasi (skema, panjang, tanpa tautan atau markup, filter pola instruksi).
+- **`brain/src/store.js`, `learn.js`**: fakta digabung ke `brain/data/facts.json` dengan status `unverified` / `cross-checked` / `reviewed`; `assets/knowledge/pack.json` disusun sebagai kontrak data ke simulator dan hanya berubah bila isinya berubah. `topics.json` berisi 50 topik awal; tiap putaran memproses `MAX_TOPICS` (bawaan 3) topik yang paling lama belum dipelajari.
+- **`brain-ci.yml`**: menjalankan smoke test tiap push atau PR yang menyentuh `brain/**` atau `core.js` (tanpa secret). **`learn.yml`**: terjadwal harian 03:17 UTC dan manual; smoke test, belajar, commit hasil ke `main`, lalu memicu `deploy.yml` lewat `gh workflow run` (commit oleh `GITHUB_TOKEN` tidak memicu workflow lain). Secret opsional: `GEMINI_API_KEY`, `GROQ_API_KEY`.
+- **`deploy.yml`**: `brain/**` ditambahkan ke daftar yang tidak di-upload ke InfinityFree (kedua blok exclude). Selain itu tidak diubah.
+
+**Pengujian**
+- BELUM dijalankan. Dibuat lewat konektor GitHub tanpa Node dan tanpa jaringan, jadi smoke test dan `learn.js` belum pernah dieksekusi. Hasil pertama ada di tab **Actions → Brain CI** pada branch `brain-v1`.
+- Risiko yang paling mungkin: (1) asumsi bahwa `let/const` tingkat atas `core.js` tetap terlihat oleh `vm.runInContext` berikutnya di konteks yang sama (jika tidak, `sim.js` gagal saat memuat); (2) toleransi 5 eksperimen dihitung manual dan mungkin perlu disetel setelah angka sebenarnya terlihat; (3) eksperimen ledakan bergantung pada asumsi satu pembaruan panas per 160 langkah (16 ms waktu simulasi), yang bisa berbeda dari loop di `app.js`; (4) nama model default (`gemini-flash-latest`, `llama-3.3-70b-versatile`) diambil dari direktori pihak ketiga dan belum dicoba, ganti lewat `GEMINI_MODEL` / `GROQ_MODEL` bila ditolak; (5) bentuk jawaban API Wikipedia, Gemini, dan Groq ditulis dari ingatan dan belum dicoba.
+- `learn.yml` baru bisa dijalankan setelah digabung ke `main` (jadwal dan tombol Run workflow hanya membaca workflow dari branch bawaan).
+- Pembaruan: CI pertama pada PR #1 menunjukkan asumsi (1) benar dan 4 dari 5 eksperimen lulus; kegagalan kelima ternyata bug solver, lihat entri di atas.
+
+**Catatan / keterbatasan**
+- Belum ada: pemuat pack di simulator, telemetri dari pengguna, eksperimen yang dibuat otomatis oleh LLM, sumber selain Wikipedia. Konsekuensinya situs belum menampilkan apa pun dari pack.
+- "Belajar" di sini berarti knowledge base yang bertambah per batch, bukan melatih ulang model. Fakta dari web tetap `unverified` sampai dicek silang atau ditandai `reviewed` manual; eksperimen hanya membuktikan perilaku solver, bukan kebenaran fakta web.
+- Kuota gratis LLM kecil (Gemini dan Groq berubah tanpa pemberitahuan); `LLM_BUDGET` dan `MAX_TOPICS` mengatur pemakaian. Isi Wikipedia berlisensi CC BY-SA 4.0; tiap fakta menyimpan tautan sumber.
+
+---
+
 ## 2026-11-29: v1.12.0, Satu Komponen Transistor dengan Pilihan Kode Komponen Nyata (Claude)
 **Permintaan** (pemilik repo): transistor, MOSFET, dan sejenisnya digabung menjadi satu komponen seperti Dioda; selector-nya berisi kode komponen (bukan nilai threshold), dan kode itu menentukan urutan pinout, bentuk, dan sebagainya sesuai aslinya.
 

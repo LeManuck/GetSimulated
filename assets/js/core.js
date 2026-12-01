@@ -440,7 +440,7 @@ const NV = 2 * .02585, isat = c => .01 / Math.exp(c.val / NV);
 const ISR = .01 / Math.exp(1 / NV); // dioda terbalik kapasitor berkutub: sekitar 1 V pada 10 mA
 
 // ---------- Model transistor ----------
-// BJT: Ebers-Moll (Is = 1e-14 A, Vt = 25,85 mV, hFE dari tabel TR, beta balik = 2). Keadaan sambungan (sudah dikali
+// BJT: Ebers-Moll (Is = 1e-14 A, Vt = 25,85 mV, hFE dari tabel TR, beta balik = 2, hFE dari tabel TR). Keadaan sambungan (sudah dikali
 // polaritas): c.q1 = Vbe, c.q2 = Vbc. Eksponen dilinierkan di atas 40 agar tidak meluap.
 // MOSFET: level 1 (hukum kuadrat) dengan k dan Vth dari tabel TR serta modulasi panjang kanal 0,02; simetris (drain dan
 // source bertukar bila tegangan terbalik). Keadaan: c.q1 = Vg - Vs, c.q2 = Vd - Vs (tegangan simpul asli).
@@ -544,7 +544,10 @@ function step() {
         const k = e.k;
         if (b >= 0) { A[b][k] -= 1; A[k][b] += 1; }
         if (a >= 0) { A[a][k] += 1; A[k][a] -= 1; }
-        A[k][k] -= .01;
+        // Hambatan dalam 10 mΩ: x[k] = arus yang keluar dari kutub +, jadi tegangan terminal = E − 0,01 × arus.
+        // (Tanda sebelumnya "-= .01" membuat tegangan terminal NAIK saat dibebani; tidak terlihat pada beban ringan,
+        // tetapi LED langsung ke baterai tidak punya solusi stabil dan tidak pernah memanas.)
+        A[k][k] += .01;
         A[k][N] = c.t == 'A' ? c.val * Math.sin(6.283185 * c.f * (S.t + dt)) : c.val;
       }
     }
