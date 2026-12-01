@@ -36,6 +36,25 @@ export const EXPERIMENTS = [
     },
   },
   {
+    id: 'hambatan-dalam-baterai',
+    covers: ['baterai', 'hambatan dalam', 'tegangan terminal'],
+    claim: 'Baterai 9 V dengan hambatan dalam 10 mΩ yang dibebani resistor 10 Ω: tegangan terminalnya turun sedikit di bawah 9 V (sekitar 8,991 V), tidak naik.',
+    run(sim) {
+      sim.load({
+        comps: [['V', 4, 9, 3, 9], ['R', 4, 6, 1, 10], ['G', 4, 9, 0]],
+        wires: [],
+      });
+      sim.run(0.01);
+      const r = sim.comps()[1];
+      const exp = 9 * 10 / (10 + 0.01);
+      return {
+        ok: near(r.v, exp, 0.0002),
+        measured: { v_terminal_V: r4(r.v) },
+        expected: { v_terminal_V: r4(exp) },
+      };
+    },
+  },
+  {
     id: 'konstanta-waktu-rc',
     covers: ['kapasitor', 'rc', 'konstanta waktu'],
     claim: 'Resistor 1 kΩ dan kapasitor 100 µF dari 9 V: kapasitor mencapai 63,2% tegangan setelah sekitar 0,1 detik (τ = R × C).',
@@ -109,9 +128,16 @@ export const EXPERIMENTS = [
       });
       sim.run(3, { heat: true, until: S => S.comps.some(c => c.dead) });
       const dead = sim.dead();
+      const led = sim.comps()[1];
       return {
         ok: dead.length >= 1,
-        measured: { komponen_rusak: dead.map(c => c.t), meledak_pada_detik: r4(sim.time()) },
+        measured: {
+          komponen_rusak: dead.map(c => c.t),
+          meledak_pada_detik: r4(sim.time()),
+          // diagnostik bila gagal: arus dan suhu LED di akhir
+          arus_led_A: r4(led.i),
+          suhu_led_C: r4(led.T),
+        },
         expected: { minimal_rusak: 1 },
       };
     },
