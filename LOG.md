@@ -6,30 +6,51 @@
 
 ---
 
+## 2026-12-01: Brain: perbaiki model LLM dan penanganan galat setelah run pertama "Brain belajar" (Claude)
+**Masalah** (dari log run "Brain belajar" #2 yang dikirim pemilik repo): kedua API key terbaca, tetapi tidak ada satu topik pun berhasil dipelajari (`brain/data/state.json` kosong, `pack.json` 0 fakta); run memakan 2 menit dan 8 jatah panggilan habis di 2 topik.
+- Gemini (`gemini-flash-latest`): HTTP 503 "high demand" berulang dan satu timeout.
+- Groq: HTTP 404, model `llama-3.3-70b-versatile` tidak ada atau tidak bisa diakses (nama itu saya ambil dari direktori pihak ketiga, bukan dari dokumentasi Groq).
+- Kode lama mengulang model yang sama setelah galat (termasuk 404) dan terus mencoba topik berikutnya walau jelas semua penyedia gagal, sehingga jatah terbuang.
+
+**Dilakukan** (langsung ke `main`; file: `brain/src/llm.js`, `brain/src/learn.js`, `LOG.md`; tidak menyentuh situs, `core.js`, atau workflow)
+- `llm.js`: tiap penyedia punya daftar model yang dicoba berurutan. Groq: `openai/gpt-oss-20b` lalu `openai/gpt-oss-120b` (nama dari daftar produksi di console.groq.com/docs/models). Gemini: `gemini-flash-latest` lalu `gemini-flash-lite-latest`. `GEMINI_MODEL` / `GROQ_MODEL` kini boleh berisi beberapa nama dipisah koma.
+- `llm.js`: tidak ada lagi pengulangan model yang sama dan tidak ada jeda tidur. 404, 400, 5xx, atau timeout langsung ke model berikutnya; 404 membuat model itu dilewati sepanjang putaran; 429 (kuota) atau 401/403 (key salah) membuat penyedia itu dilewati sepanjang putaran. Timeout per panggilan dari 60 detik menjadi 40 detik. Pesan galat dipadatkan jadi satu baris agar log mudah dibaca.
+- `learn.js`: berhenti bila 2 topik berturut-turut gagal (kemungkinan penyedia sedang gangguan) supaya jatah tidak terbuang; topik yang gagal tetap tidak ditandai sudah dipelajari.
+
+**Pengujian**
+- BELUM dijalankan. Smoke test Brain CI hanya menguji solver, bukan `llm.js` atau `learn.js`, jadi cara mengujinya adalah menjalankan lagi workflow "Brain belajar" (Actions → Run workflow) dan membaca log langkah "Belajar". Hasil yang diharapkan: baris `[llm] ... ok` dan `[learn] <topik>: N fakta lolos validasi`, lalu satu commit "brain: perbarui knowledge pack".
+- Risiko: (1) nama model Groq baru (`openai/gpt-oss-20b`) belum pernah dicoba dengan key ini, dan mode `response_format: json_object` pada model itu belum diverifikasi; (2) 503 Gemini bisa jadi lonjakan sementara sehingga run berikutnya berhasil tanpa perubahan apa pun, jadi keberhasilan belum tentu bukti bahwa perbaikan ini yang bekerja; (3) model "lite" Gemini bisa menghasilkan ekstraksi fakta yang lebih dangkal.
+
+**Catatan / keterbatasan**
+- Jatah gratis tetap kecil; `LLM_BUDGET` (bawaan 8) dan `MAX_TOPICS` (bawaan 3) di `learn.yml` mengaturnya. Dengan daftar model baru, satu topik bisa memakai sampai 4 percobaan (2 penyedia x 2 model) bila semua gagal.
+- Bila Groq masih menolak, daftar model yang valid untuk key itu bisa dilihat lewat endpoint `https://api.groq.com/openai/v1/models` (butuh key), lalu isi `GROQ_MODEL` lewat environment di `learn.yml`.
+
+---
+
 ## 2026-12-01: Perbaikan bug tanda hambatan dalam baterai di solver (`core.js`), ditemukan oleh lab brain (Claude)
 **Masalah** (ditemukan CI Brain pada PR #1): eksperimen "LED tanpa resistor meledak" gagal (terukur: tidak ada komponen rusak setelah 3 detik waktu simulasi, dan eksperimen itu memakan sekitar 11 detik waktu nyata). Empat eksperimen lain lulus dengan angka sesuai teori.
 
 **Penyebab**: di `step()`, baris hambatan dalam baterai/sumber AC adalah `A[k][k] -= .01`. Dengan konvensi stamp di sini (`x[k]` = arus yang keluar dari kutub +, lihat baris KCL `A[b][k] -= 1`), itu menghasilkan tegangan terminal `V = E + 0,01 × I`, yaitu tegangan NAIK saat dibebani; seharusnya `E − 0,01 × I`. Pada beban ringan selisihnya mikroskopis (mA × 10 mΩ), jadi tidak terlihat. Pada korsleting + ke − besarnya tetap 900 A (hanya tandanya terbalik, jadi baterai tetap meledak). Tetapi LED langsung ke baterai tidak punya solusi stabil: Newton berosilasi 120 iterasi per langkah (lambat) dan arus akhir kecil, sehingga LED tidak pernah memanas. Ini berarti klaim "LED tanpa resistor meledak" di v1.10.0 sebenarnya tidak berlaku di versi sebelumnya (catatan v1.10.0 memang menyebut itu belum diuji).
 
-**Dilakukan** (branch `brain-v1`, belum ke `main`; file: `assets/js/core.js`, `index.html`, `brain/src/experiments.js`, `LOG.md`)
+**Dilakukan** (branch `brain-v1`, digabung ke `main` lewat PR #1; file: `assets/js/core.js`, `index.html`, `brain/src/experiments.js`, `LOG.md`)
 - `core.js`: `A[k][k] -= .01` menjadi `A[k][k] += .01` (plus komentar penjelasan di tempatnya). Tidak ada perubahan lain di file itu. Efek yang diharapkan: tegangan terminal baterai turun sedikit saat dibebani (9 V dengan 10 Ω menjadi sekitar 8,991 V); arus korsleting yang ditampilkan kini +900 A (sebelumnya −900 A); LED langsung ke baterai konvergen ke sekitar 2,4 V dan sekitar 660 A sehingga baterai dan LED meledak; simulasi untuk kasus itu tidak lagi memakai 120 iterasi per langkah. Contoh rangkaian bawaan praktis tidak berubah (selisih di bawah 0,01%).
 - `index.html`: `?v=` pada CSS dan keempat skrip dinaikkan dari `20261129` ke `20261201` agar browser mengambil `core.js` baru.
 - `brain/src/experiments.js`: eksperimen baru `hambatan-dalam-baterai` (baterai 9 V dengan resistor 10 Ω, tegangan terminal harus sekitar 8,991 V; versi lama menghasilkan sekitar 9,009 V, jadi eksperimen ini mendeteksi bug yang sama secara langsung) dan diagnostik tambahan (arus dan suhu LED) pada eksperimen ledakan.
 
 **Pengujian**
-- BELUM dijalankan. Diagnosis dibuat dengan membaca kode (aljabar stamp dan perilaku Newton), bukan dengan menjalankannya; CI Brain pada PR #1 akan menunjukkan apakah perbaikan ini benar. Kalau eksperimen ledakan masih gagal, angka diagnostik di lognya menunjukkan arus dan suhu LED.
-- Di browser: mohon cek (1) contoh LED + resistor masih menyala normal dan tidak meledak; (2) LED langsung ke baterai tanpa resistor meledak dan simulasi tidak berat; (3) korsleting + ke − baterai masih meledak; (4) tegangan baterai dengan beban kecil (misalnya 10 Ω) sedikit di bawah 9 V.
+- Diagnosis dibuat dengan membaca kode (aljabar stamp dan perilaku Newton). CI Brain pada PR #1 kemudian lulus, dan run "Brain belajar" pertama melaporkan 6/6 eksperimen lulus: `hambatan-dalam-baterai` 8,991 V, `led-tanpa-resistor-meledak` meledak pada detik 0,016 dengan baterai dan LED sama-sama rusak, dan langkah eksperimen turun dari 11 detik menjadi hitungan detik.
+- Di browser BELUM diuji: mohon cek (1) contoh LED + resistor masih menyala normal dan tidak meledak; (2) LED langsung ke baterai tanpa resistor meledak dan simulasi tidak berat; (3) korsleting + ke − baterai masih meledak; (4) tegangan baterai dengan beban kecil (misalnya 10 Ω) sedikit di bawah 9 V.
 
 **Catatan / keterbatasan**
 - Mengedit `core.js` lewat konektor berarti menulis ulang seluruh file (tidak ada alat tambal); baris lain disalin apa adanya. Satu komentar di blok model BJT tidak sengaja tertulis ganda ("hFE dari tabel TR" dua kali); itu hanya komentar dan tidak memengaruhi kode.
-- Perubahan ini mengubah perilaku simulator, bukan hanya brain. Kalau ingin brain digabung tanpa perubahan solver, bagian `core.js` dan `index.html` bisa dibuang dari PR, tetapi eksperimen ledakan dan eksperimen hambatan dalam baterai akan gagal di CI.
+- Perubahan ini mengubah perilaku simulator, bukan hanya brain.
 
 ---
 
 ## 2026-12-01: Brain v1, otak AI terpisah (folder `brain/`) dengan workflow belajar terjadwal (Claude)
 **Permintaan** (pemilik repo): AI yang terus belajar elektronika (komponen, sifat, tipe, wiring) dari web, bisa mencoba sendiri di simulasi, dan terpisah dari simulator supaya perubahan di satu sisi tidak merepotkan sisi lain. Hosting gratis (InfinityFree hanya PHP, tanpa Node/Python/cron), jadi otak berjalan di GitHub Actions, bukan di server situs. API LLM gratis: Gemini (utama) dan Groq (cadangan).
 
-**Dilakukan** (branch `brain-v1`, BELUM digabung ke `main`; file baru: `brain/**`, `.github/workflows/brain-ci.yml`, `.github/workflows/learn.yml`; diubah: `.github/workflows/deploy.yml`, `LOG.md`; `assets/**`, `index.html`, `README.md` tidak diubah)
+**Dilakukan** (branch `brain-v1`, digabung ke `main` lewat PR #1; file baru: `brain/**`, `.github/workflows/brain-ci.yml`, `.github/workflows/learn.yml`; diubah: `.github/workflows/deploy.yml`, `LOG.md`; `assets/**`, `index.html`, `README.md` tidak diubah)
 - **`brain/src/sim.js`**: memuat `assets/js/core.js` apa adanya ke `node:vm` dengan DOM palsu, sehingga solver MNA berjalan tanpa browser dan tanpa menyalin atau mengubah `core.js`. Pemuat rangkaian meniru `exm()` di `editor.js` (komponen dan kabel berformat sama dengan `EX`).
 - **`brain/src/experiments.js`** (lab): 5 eksperimen yang membandingkan hasil solver dengan teori: pembagi tegangan, konstanta waktu RC, LED + resistor, BC547 sebagai saklar jenuh, dan LED tanpa resistor meledak. Dipakai sebagai smoke test CI dan sebagai bagian `experiments` di knowledge pack.
 - **`brain/src/llm.js`**: klien Gemini dan Groq dengan pindah penyedia otomatis saat limit atau galat, batas jumlah panggilan (`LLM_BUDGET`, bawaan 8; percobaan gagal ikut dihitung), tanpa key di URL atau log.
@@ -39,10 +60,8 @@
 - **`deploy.yml`**: `brain/**` ditambahkan ke daftar yang tidak di-upload ke InfinityFree (kedua blok exclude). Selain itu tidak diubah.
 
 **Pengujian**
-- BELUM dijalankan. Dibuat lewat konektor GitHub tanpa Node dan tanpa jaringan, jadi smoke test dan `learn.js` belum pernah dieksekusi. Hasil pertama ada di tab **Actions → Brain CI** pada branch `brain-v1`.
-- Risiko yang paling mungkin: (1) asumsi bahwa `let/const` tingkat atas `core.js` tetap terlihat oleh `vm.runInContext` berikutnya di konteks yang sama (jika tidak, `sim.js` gagal saat memuat); (2) toleransi 5 eksperimen dihitung manual dan mungkin perlu disetel setelah angka sebenarnya terlihat; (3) eksperimen ledakan bergantung pada asumsi satu pembaruan panas per 160 langkah (16 ms waktu simulasi), yang bisa berbeda dari loop di `app.js`; (4) nama model default (`gemini-flash-latest`, `llama-3.3-70b-versatile`) diambil dari direktori pihak ketiga dan belum dicoba, ganti lewat `GEMINI_MODEL` / `GROQ_MODEL` bila ditolak; (5) bentuk jawaban API Wikipedia, Gemini, dan Groq ditulis dari ingatan dan belum dicoba.
-- `learn.yml` baru bisa dijalankan setelah digabung ke `main` (jadwal dan tombol Run workflow hanya membaca workflow dari branch bawaan).
-- Pembaruan: CI pertama pada PR #1 menunjukkan asumsi (1) benar dan 4 dari 5 eksperimen lulus; kegagalan kelima ternyata bug solver, lihat entri di atas.
+- BELUM dijalankan saat dibuat (konektor GitHub tanpa Node dan tanpa jaringan). Setelah itu CI pertama pada PR #1 menunjukkan asumsi bahwa `let/const` tingkat atas `core.js` tetap terlihat di `vm` itu benar, dan 4 dari 5 eksperimen lulus; kegagalan kelima ternyata bug solver (lihat entri di atas).
+- Risiko yang tersisa: (1) toleransi eksperimen dihitung manual; (2) eksperimen ledakan bergantung pada asumsi satu pembaruan panas per 160 langkah (16 ms waktu simulasi), yang bisa berbeda dari loop di `app.js`; (3) bentuk jawaban API Wikipedia, Gemini, dan Groq ditulis dari ingatan; run pertama menunjukkan nama model Groq yang saya pilih salah (diperbaiki di entri teratas).
 
 **Catatan / keterbatasan**
 - Belum ada: pemuat pack di simulator, telemetri dari pengguna, eksperimen yang dibuat otomatis oleh LLM, sumber selain Wikipedia. Konsekuensinya situs belum menampilkan apa pun dari pack.
