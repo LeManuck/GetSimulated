@@ -1,3 +1,406 @@
 {
-  "facts": []
+  "facts": [
+    {
+      "id": "394a6e66708b",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Resistor adalah komponen pasif dua terminal yang berfungsi untuk memberikan hambatan listrik.",
+      "quantity": {
+        "value": 2,
+        "unit": "terminal"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "62e7850d8a88",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Resistor ideal mengikuti hukum Ohm di mana tegangan sebanding dengan arus dan resistansi.",
+      "quantity": {
+        "value": 0,
+        "unit": "V=I*R"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "c325c7dd9dd9",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "Total resistansi dari beberapa resistor yang disusun seri adalah jumlah dari nilai resistansi individual.",
+      "quantity": {
+        "value": 0,
+        "unit": "ohm"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "9dc71560e078",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "Total resistansi dari beberapa resistor yang disusun paralel adalah kebalikan dari jumlah kebalikan resistansinya.",
+      "quantity": {
+        "value": 0,
+        "unit": "ohm"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "d21e5c5d4c0c",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Daya yang dikonsumsi oleh resistor dapat dihitung dengan perkalian arus dan tegangan.",
+      "quantity": {
+        "value": 0,
+        "unit": "watt"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "96b29e3c66ba",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Melebihi batas disipasi daya rata-rata dapat merusak komponen dan mengubah resistansinya secara permanen.",
+      "quantity": {
+        "value": 0,
+        "unit": "watt"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "528511c9e47f",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Semua resistor memiliki batas rating tegangan maksimum yang dapat membatasi disipasi daya pada nilai tinggi.",
+      "quantity": {
+        "value": 0,
+        "unit": "volt"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "f6db07f71c9a",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Resistor daya biasanya memiliki rating daya satu watt atau lebih dan berukuran lebih besar.",
+      "quantity": {
+        "value": 1,
+        "unit": "watt"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "b07e83844d8d",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Resistor praktis memiliki induktansi seri dan kapasitansi paralel kecil yang penting pada frekuensi tinggi.",
+      "quantity": {
+        "value": 0,
+        "unit": "farad"
+      },
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "7bdf92a54054",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Kapasitor adalah komponen pasif dua terminal yang menyimpan energi listrik dengan mengumpulkan muatan pada dua permukaan berinsulasi.",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "246a27a7b924",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Arus tidak mengalir melalui dielektrik yang sempurna, tetapi terjadi aliran muatan melalui rangkaian sumber saat pengisian dan pengosongan.",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "5da3e1ccd6ad",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Kapasitor ideal tidak membuang energi, meskipun kapasitor di dunia nyata membuang sebagian kecil energi.",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "0baa8a2c9eef",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Kapasitor dapat memblokir arus searah sambil memungkinkan arus bolak-balik untuk melewatinya dalam suatu rangkaian.",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "4c821062ceca",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Bahan dielektrik yang umum digunakan meliputi kaca, keramik, film plastik, kertas, mika, udara, dan lapisan oksida.",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "c78357e34659",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Satuan kapasitansi mula-mula adalah jar yang setara dengan sekitar 1.11 nanofarad.",
+      "quantity": {
+        "value": 1.11,
+        "unit": "nanofarad"
+      },
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "61e442686f9d",
+      "component": "induktor",
+      "kind": "property",
+      "claim": "Induktor adalah komponen pasif dua terminal yang menyimpan energi di dalam medan magnet.",
+      "quantity": {
+        "value": 2,
+        "unit": "terminal"
+      },
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "8f5ae63c1ebc",
+      "component": "induktor",
+      "kind": "type",
+      "claim": "Sebagian besar induktor dibuat dari kawat terisolasi yang dililitkan membentuk sebuah kumparan.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "2c9994e01a3b",
+      "component": "induktor",
+      "kind": "behavior",
+      "claim": "Induktor menolak setiap perubahan arus yang mengalir melalui dirinya.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "163b2d997764",
+      "component": "induktor",
+      "kind": "property",
+      "claim": "Nilai induktansi pada komponen induktor umumnya berada dalam rentang 1 mikrohenry hingga 20 henry.",
+      "quantity": {
+        "value": 20,
+        "unit": "H"
+      },
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "d2020076fe79",
+      "component": "induktor",
+      "kind": "type",
+      "claim": "Inti magnetik yang terbuat dari besi atau ferit dapat ditambahkan ke dalam kumparan untuk memperbesar induktansi.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "6b2356c3f931",
+      "component": "induktor",
+      "kind": "wiring",
+      "claim": "Induktor dapat dipakai untuk menghambat arus bolak-balik sambil melewatkan arus searah.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "5040b5d022c8",
+      "component": "induktor",
+      "kind": "formula",
+      "claim": "Induktansi didefinisikan sebagai perbandingan antara fluks magnetik terhadap arus listrik.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "4ff4d14d5e0d",
+      "component": "induktor",
+      "kind": "behavior",
+      "claim": "Polaritas tegangan induksi pada induktor selalu melawan perubahan arus yang menciptakannya.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "e1adee576cd4",
+      "component": "induktor",
+      "kind": "formula",
+      "claim": "Tegangan yang diinduksi pada induktor sebanding dengan laju perubahan arus terhadap waktu.",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    },
+    {
+      "id": "50e49c4a0ac1",
+      "component": "induktor",
+      "kind": "behavior",
+      "claim": "Arus awal pada induktor bernilai nol saat lonjakan tegangan diterapkan karena arus tidak dapat berubah seketika.",
+      "quantity": {
+        "value": 0,
+        "unit": "A"
+      },
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01"
+    }
+  ]
 }

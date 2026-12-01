@@ -1,3 +1,16 @@
 {
-  "topics": {}
+  "topics": {
+    "en:Resistor": {
+      "last": "2026-12-01T14:36:02.277Z",
+      "facts": 9
+    },
+    "en:Capacitor": {
+      "last": "2026-12-01T14:36:02.277Z",
+      "facts": 6
+    },
+    "en:Inductor": {
+      "last": "2026-12-01T14:36:02.277Z",
+      "facts": 10
+    }
+  }
 }
