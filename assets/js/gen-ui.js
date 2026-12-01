@@ -32,7 +32,7 @@
     `;
     document.head.appendChild(css);
 
-    // ---------- pembantu DOM ----------
+    // ---------- pembantu DOM (anak yang berupa array diratakan) ----------
     const h = (tag, attrs, ...kids) => {
       const el = document.createElement(tag);
       for (const k in attrs || {}) {
@@ -122,7 +122,7 @@
         h('table', null,
           h('thead', null, h('tr', null, h('th', { text: 'Ref' }), h('th', { text: 'Komponen' }), h('th', { text: 'Nilai' }))),
           h('tbody', null, g.parts.map(p => h('tr', null, h('td', { text: p.ref }), h('td', { text: p.name }), h('td', { text: p.value }))))),
-        g.warnings.map(w => h('div', { class: 'gen-warn', text: w })),
+        ...g.warnings.map(w => h('div', { class: 'gen-warn', text: w })),
         h('div', { class: 'gen-note', text: 'Pola ini diuji otomatis di solver GetSimulated (nilai terukur harus cocok dengan perhitungan dan tidak ada komponen yang meledak) untuk beberapa contoh parameter. Parameter di luar contoh itu belum diuji satu per satu.' }));
     }
 
