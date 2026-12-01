@@ -1,0 +1,112 @@
+[
+  {
+    "id": "pembagi-tegangan",
+    "claim": "Resistor 1 kΩ dan 2 kΩ seri pada baterai 9 V: tegangan di titik tengah 6 V dan arus 3 mA.",
+    "covers": [
+      "resistor",
+      "pembagi tegangan",
+      "hukum ohm"
+    ],
+    "ok": true,
+    "measured": {
+      "v_tengah_V": 6,
+      "arus_A": 0.003
+    },
+    "expected": {
+      "v_tengah_V": 6,
+      "arus_A": 0.003
+    }
+  },
+  {
+    "id": "hambatan-dalam-baterai",
+    "claim": "Baterai 9 V dengan hambatan dalam 10 mΩ yang dibebani resistor 10 Ω: tegangan terminalnya turun sedikit di bawah 9 V (sekitar 8,991 V), tidak naik.",
+    "covers": [
+      "baterai",
+      "hambatan dalam",
+      "tegangan terminal"
+    ],
+    "ok": true,
+    "measured": {
+      "v_terminal_V": 8.991
+    },
+    "expected": {
+      "v_terminal_V": 8.991
+    }
+  },
+  {
+    "id": "konstanta-waktu-rc",
+    "claim": "Resistor 1 kΩ dan kapasitor 100 µF dari 9 V: kapasitor mencapai 63,2% tegangan setelah sekitar 0,1 detik (τ = R × C).",
+    "covers": [
+      "kapasitor",
+      "rc",
+      "konstanta waktu"
+    ],
+    "ok": true,
+    "measured": {
+      "tau_detik": 0.1001
+    },
+    "expected": {
+      "tau_detik": 0.1
+    }
+  },
+  {
+    "id": "led-dengan-resistor",
+    "claim": "LED merah (Vf sekitar 1,8 V) dengan resistor 330 Ω pada 9 V mengalirkan arus sekitar 21 mA.",
+    "covers": [
+      "led",
+      "resistor pembatas arus"
+    ],
+    "ok": true,
+    "measured": {
+      "arus_A": 0.0217
+    },
+    "expected": {
+      "arus_A": 0.0217
+    }
+  },
+  {
+    "id": "bc547-saklar-jenuh",
+    "claim": "BC547 sebagai saklar (basis lewat 10 kΩ, beban LED + 330 Ω pada 9 V) masuk jenuh: Vce di bawah 0,3 V dan arus kolektor sekitar 21 mA.",
+    "covers": [
+      "transistor",
+      "bjt",
+      "bc547",
+      "saklar transistor"
+    ],
+    "ok": true,
+    "measured": {
+      "vce_V": 0.07196,
+      "ic_A": 0.02148,
+      "ib_A": 0.0008263
+    },
+    "expected": {
+      "vce_maks_V": 0.3,
+      "ic_kisaran_A": [
+        0.015,
+        0.028
+      ]
+    }
+  },
+  {
+    "id": "led-tanpa-resistor-meledak",
+    "claim": "LED yang dipasang langsung ke baterai 9 V tanpa resistor membuat komponen terlalu panas dan meledak.",
+    "covers": [
+      "led",
+      "keselamatan",
+      "resistor pembatas arus"
+    ],
+    "ok": true,
+    "measured": {
+      "komponen_rusak": [
+        "V",
+        "D"
+      ],
+      "meledak_pada_detik": 0.016,
+      "arus_led_A": 0,
+      "suhu_led_C": 120
+    },
+    "expected": {
+      "minimal_rusak": 1
+    }
+  }
+]
