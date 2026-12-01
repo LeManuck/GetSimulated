@@ -3,7 +3,13 @@
 //  1. smoke test di CI: kalau gagal, berarti solver rusak (regresi) atau modelnya berubah;
 //  2. bagian "experiments" di knowledge pack: perilaku yang terbukti di simulator, bukan sekadar kata web.
 // Koordinat dan nomor pin sama dengan contoh rangkaian di EX (assets/js/core.js).
+//
+// Bagian kedua file ini (eksperimen "gen-*") menguji PEMBUAT RANGKAIAN (assets/js/generator.js): rangkaian yang
+// dihasilkan harus berperilaku sesuai perhitungannya di solver, tidak meledak, dan tidak terlalu panas.
+import { createRequire } from 'node:module';
 import { createSim } from './sim.js';
+
+const GEN = createRequire(import.meta.url)('../../assets/js/generator.js');
 
 const NV = 2 * 0.02585; // sama dengan konstanta dioda di core.js
 const near = (a, b, tol) => Number.isFinite(a) && Math.abs(a - b) <= tol * Math.abs(b);
@@ -143,6 +149,188 @@ export const EXPERIMENTS = [
     },
   },
 ];
+
+// ---------- Eksperimen pembuat rangkaian ----------
+// Tiap kasus: rangkaian dibuat oleh GEN.generate, dijalankan dengan model panas aktif, lalu diperiksa:
+//  (1) nilai terukur cocok dengan perhitungan pembuat, (2) tidak ada komponen yang meledak,
+//  (3) untuk rangkaian DC, suhu keadaan tunak semua komponen di bawah 90% suhu rusaknya.
+function hot(sim) {
+  const out = [];
+  for (const c of sim.comps()) {
+    const t = sim.tss(c), m = sim.tmax(c);
+    if (t != null && t > 0.9 * m) out.push({ jenis: c.t, suhu_C: r4(t), batas_C: m });
+  }
+  return out;
+}
+
+function genExperiment({ id, pattern, claim, covers, cases, measure }) {
+  return {
+    id,
+    covers,
+    claim,
+    run() {
+      const hasil = [];
+      for (const params of cases) {
+        const g = GEN.generate(pattern, params);
+        if (!g.ok) { hasil.push({ params, ok: false, error: g.error }); continue; }
+        const sim = createSim();
+        sim.load(g.spec);
+        const r = measure(sim, g, params);
+        const rusak = sim.dead().map(c => c.t);
+        const panas = r.dc ? hot(sim) : [];
+        hasil.push({
+          params,
+          ok: r.ok && rusak.length === 0 && panas.length === 0,
+          ...r.measured,
+          harapan: r.expected,
+          ...(rusak.length ? { rusak } : {}),
+          ...(panas.length ? { terlalu_panas: panas } : {}),
+        });
+      }
+      return {
+        ok: hasil.every(h => h.ok),
+        measured: hasil,
+        expected: 'nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas',
+      };
+    },
+  };
+}
+
+EXPERIMENTS.push(
+  genExperiment({
+    id: 'gen-led',
+    pattern: 'led',
+    covers: ['led', 'resistor pembatas arus', 'pembuat rangkaian'],
+    claim: 'Pembuat rangkaian LED + resistor menghasilkan rangkaian yang arusnya sesuai perhitungan dan tidak terlalu panas.',
+    cases: [
+      { vs: 9, i: 15, warna: 'merah' },
+      { vs: 5, i: 10, warna: 'hijau' },
+      { vs: 12, i: 20, warna: 'biru' },
+    ],
+    measure(sim, g) {
+      sim.run(0.05, { heat: true });
+      const led = sim.comps()[2];
+      return {
+        dc: true,
+        ok: near(led.i, g.expect.i, 0.05),
+        measured: { arus_A: r4(led.i) },
+        expected: { arus_A: r4(g.expect.i) },
+      };
+    },
+  }),
+  genExperiment({
+    id: 'gen-pembagi',
+    pattern: 'pembagi',
+    covers: ['pembagi tegangan', 'resistor', 'pembuat rangkaian'],
+    claim: 'Pembuat pembagi tegangan memilih pasangan resistor E12 yang tegangan keluarannya sesuai perhitungan.',
+    cases: [
+      { vin: 9, vout: 3.3, i: 1 },
+      { vin: 12, vout: 5, i: 2 },
+      { vin: 5, vout: 3.3, i: 0.5 },
+    ],
+    measure(sim, g) {
+      sim.run(0.02, { heat: true });
+      const r2 = sim.comps()[2];
+      return {
+        dc: true,
+        ok: near(r2.v, g.expect.vout, 0.01),
+        measured: { vout_V: r4(r2.v) },
+        expected: { vout_V: r4(g.expect.vout) },
+      };
+    },
+  }),
+  genExperiment({
+    id: 'gen-rc',
+    pattern: 'rc',
+    covers: ['kapasitor', 'rc', 'konstanta waktu', 'pembuat rangkaian'],
+    claim: 'Pembuat rangkaian RC menghasilkan konstanta waktu yang sesuai R × C.',
+    cases: [
+      { vs: 9, tau: 100, r: 1000 },
+      { vs: 5, tau: 50, r: 4700 },
+    ],
+    measure(sim, g, p) {
+      const C = sim.comps()[3];
+      const goal = p.vs * (1 - Math.exp(-1));
+      const maxSteps = Math.ceil((4 * g.expect.tau) / 1e-4);
+      let t = null;
+      for (let i = 0; i < maxSteps; i++) {
+        sim.step(true);
+        if (C.v >= goal) { t = sim.time(); break; }
+      }
+      return {
+        ok: t != null && near(t, g.expect.tau, 0.03),
+        measured: { tau_detik: r4(t) },
+        expected: { tau_detik: r4(g.expect.tau) },
+      };
+    },
+  }),
+  genExperiment({
+    id: 'gen-bjt',
+    pattern: 'bjt',
+    covers: ['transistor', 'bjt', 'bc547', 'saklar transistor', 'pembuat rangkaian'],
+    claim: 'Pembuat saklar BC547 menghasilkan transistor yang jenuh (Vce di bawah 0,3 V) dengan arus LED sesuai perhitungan.',
+    cases: [
+      { vs: 9, i: 15, warna: 'merah' },
+      { vs: 5, i: 10, warna: 'hijau' },
+    ],
+    measure(sim, g) {
+      sim.run(0.02, { heat: true });
+      const q = sim.comps()[4];
+      return {
+        dc: true,
+        ok: q.v > 0 && q.v < 0.3 && near(q.i, g.expect.ic, 0.1) && q.ib > 0,
+        measured: { vce_V: r4(q.v), ic_A: r4(q.i), ib_A: r4(q.ib) },
+        expected: { vce_maks_V: 0.3, ic_A: r4(g.expect.ic) },
+      };
+    },
+  }),
+  genExperiment({
+    id: 'gen-mosfet',
+    pattern: 'mosfet',
+    covers: ['mosfet', 'bs170', 'saklar mosfet', 'pembuat rangkaian'],
+    claim: 'Pembuat saklar MOSFET BS170 menghasilkan MOSFET yang menghantar penuh (Vds di bawah 0,5 V) dengan arus LED sesuai perhitungan.',
+    cases: [
+      { vs: 9, i: 15, warna: 'merah' },
+      { vs: 5, i: 10, warna: 'kuning' },
+    ],
+    measure(sim, g) {
+      sim.run(0.02, { heat: true });
+      const q = sim.comps()[3];
+      return {
+        dc: true,
+        ok: q.v > 0 && q.v < 0.5 && near(q.i, g.expect.id, 0.1),
+        measured: { vds_V: r4(q.v), id_A: r4(q.i) },
+        expected: { vds_maks_V: 0.5, id_A: r4(g.expect.id) },
+      };
+    },
+  }),
+  genExperiment({
+    id: 'gen-penyearah',
+    pattern: 'penyearah',
+    covers: ['penyearah', 'dioda', 'kapasitor', 'pembuat rangkaian'],
+    claim: 'Pembuat penyearah setengah gelombang menghasilkan tegangan keluaran sekitar Vpuncak − 0,75 V dengan riak sesuai perhitungan.',
+    cases: [
+      { vp: 5, f: 50, r: 1000, ripple: 10 },
+      { vp: 9, f: 60, r: 2200, ripple: 5 },
+    ],
+    measure(sim, g, p) {
+      const C = sim.comps()[3];
+      const total = 5000; // 0,5 detik
+      const win = Math.round(2 / (p.f * 1e-4)); // dua periode terakhir
+      let vmax = -Infinity, vmin = Infinity;
+      for (let i = 0; i < total; i++) {
+        sim.step(true);
+        if (i >= total - win) { vmax = Math.max(vmax, C.v); vmin = Math.min(vmin, C.v); }
+      }
+      const rip = (vmax - vmin) / vmax;
+      return {
+        ok: vmax > p.vp - 1.3 && vmax < p.vp - 0.3 && rip <= 1.6 * g.expect.ripple,
+        measured: { vmax_V: r4(vmax), riak: r4(rip) },
+        expected: { vmax_V: r4(g.expect.vmax), riak_maks: r4(1.6 * g.expect.ripple) },
+      };
+    },
+  }),
+);
 
 // Tiap eksperimen memakai simulator baru agar tidak ada keadaan yang bocor antar eksperimen
 export function runAll() {
