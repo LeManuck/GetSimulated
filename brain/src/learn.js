@@ -9,6 +9,7 @@ import { runAll } from './experiments.js';
 import { BRAIN, ROOT, readJson, writeJson, mergeFacts, buildPack } from './store.js';
 
 const MAX_TOPICS = Number(process.env.MAX_TOPICS || 3);
+const MAX_FAILS = 2; // berhenti bila sekian topik berturut-turut gagal (kemungkinan penyedia sedang gangguan)
 const budget = new Budget(Number(process.env.LLM_BUDGET || 8));
 const llm = createLLM(budget);
 const now = new Date().toISOString();
@@ -36,6 +37,7 @@ if (!llm.available) {
     .sort((a, b) => (state.topics[keyOf(a)]?.last || '').localeCompare(state.topics[keyOf(b)]?.last || ''))
     .slice(0, MAX_TOPICS);
 
+  let fails = 0;
   for (const t of queue) {
     try {
       const page = await fetchWikipedia(t.title, t.lang || 'en');
@@ -47,8 +49,13 @@ if (!llm.available) {
       const raw = await llm.json(SYSTEM, buildUser(page.title, page.text));
       if (!raw) {
         console.warn(`[learn] ${t.title}: LLM gagal, dicoba lagi di jadwal berikutnya`);
+        if (++fails >= MAX_FAILS) {
+          console.log(`[learn] ${MAX_FAILS} topik berturut-turut gagal; berhenti supaya jatah tidak terbuang`);
+          break;
+        }
         continue;
       }
+      fails = 0;
       const facts = validateFacts(raw);
       const { added, seen } = mergeFacts(store, facts, { title: `${page.title} (Wikipedia)`, url: page.url }, day);
       state.topics[keyOf(t)] = { last: now, facts: facts.length };
