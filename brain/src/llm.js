@@ -6,7 +6,7 @@
 //
 // Aturan hemat jatah (tiap percobaan, termasuk yang gagal, dihitung):
 //  - tidak ada pengulangan model yang sama; 404, 400, 5xx, atau timeout -> langsung model berikutnya
-//  - 404 -> model itu dilewati untuk sisa putaran
+//  - 404 (model tidak ada) atau 503 (kelebihan beban) -> model itu dilewati untuk sisa putaran
 //  - 429 (kuota habis) atau 401/403 (key salah) -> penyedia itu dilewati untuk sisa putaran
 
 export class BudgetExceeded extends Error {}
@@ -112,7 +112,7 @@ export function createLLM(budget, env = process.env) {
           } catch (e) {
             console.warn(`[llm] ${p.name}/${model}: ${e.message}`);
             if (e instanceof HttpError) {
-              if (e.status === 404) skipModel.add(`${p.name}:${model}`);
+              if (e.status === 404 || e.status === 503) skipModel.add(`${p.name}:${model}`);
               if (e.status === 429 || e.status === 401 || e.status === 403) { skipProvider.add(p.name); break; }
             }
           }
