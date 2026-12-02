@@ -200,16 +200,19 @@
           <li><b>Osiloskop:</b> pilih komponen untuk melihat tegangannya. Tekan Autoset agar skala menyesuaikan sinyal.</li>
           <li><b>Transistor:</b> satu komponen untuk semua jenis. Pilih komponennya, lalu ganti <b>Kode</b> (2N3904, BC547, TIP31C, 2N7000, IRF540N, dan lainnya) di panel kanan. Jenis (NPN/PNP/MOSFET), kemasan (TO-92/TO-220), urutan kaki, dan parameternya mengikuti komponen aslinya.</li>
           <li><b>Panas dan ledakan:</b> pilih komponen untuk melihat suhunya. Korsleting, LED tanpa resistor, atau kapasitor terbalik membuatnya panas lalu meledak. Perbaiki rangkaian, lalu tekan Reset Simulasi.</li>
+          <li><b>Buat Rangkaian:</b> tombol di header menghitung nilai komponen dari rumus desain (misalnya resistor untuk LED) lalu memasang rangkaiannya di kanvas.</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Urutan wajib: core (data + solver) -> scope -> editor -> app (UI + boot) -->
+<!-- Urutan wajib: core (data + solver) -> scope -> editor -> app (UI + boot). Pembuat rangkaian dimuat paling akhir. -->
 <script src="assets/js/core.js?v=20261201"></script>
 <script src="assets/js/scope.js?v=20261201"></script>
 <script src="assets/js/editor.js?v=20261201"></script>
 <script src="assets/js/app.js?v=20261201"></script>
+<script src="assets/js/generator.js?v=20261202"></script>
+<script src="assets/js/gen-ui.js?v=20261202"></script>
 </body>
 </html>
