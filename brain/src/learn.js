@@ -4,9 +4,9 @@
 import path from 'node:path';
 import { createLLM, Budget, BudgetExceeded } from './llm.js';
 import { fetchWikipedia } from './wiki.js';
-import { SYSTEM, buildUser, validateFacts } from './extract.js';
+import { SYSTEM, buildUser, validateFacts, cleanFact } from './extract.js';
 import { runAll } from './experiments.js';
-import { BRAIN, ROOT, readJson, writeJson, mergeFacts, buildPack } from './store.js';
+import { BRAIN, ROOT, readJson, writeJson, mergeFacts, cleanStore, buildPack } from './store.js';
 
 const MAX_TOPICS = Number(process.env.MAX_TOPICS || 3);
 const MAX_FAILS = 2; // berhenti bila sekian topik berturut-turut gagal (kemungkinan penyedia sedang gangguan)
@@ -27,6 +27,12 @@ const topics = readJson(P.topics, { topics: [] }).topics;
 const store = readJson(P.facts, { facts: [] });
 const state = readJson(P.state, { topics: {} });
 const keyOf = t => `${t.lang || 'en'}:${t.title}`;
+
+// Rapikan fakta lama (nama komponen baku, buang angka yang tidak tertulis di kalimatnya, gabung duplikat)
+const cleaned = cleanStore(store, cleanFact);
+if (cleaned.changed || cleaned.merged) {
+  console.log(`[learn] merapikan fakta lama: ${cleaned.changed} diubah, ${cleaned.merged} digabung`);
+}
 
 if (!llm.available) {
   console.log('[learn] tidak ada API key; hanya menjalankan eksperimen.');
@@ -70,7 +76,7 @@ if (!llm.available) {
   }
 }
 
-// Lab simulasi: buktikan perilaku dasar di solver
+// Lab simulasi: buktikan perilaku dasar di solver, termasuk pembuat rangkaian
 const experiments = runAll();
 for (const e of experiments) console.log(`[lab] ${e.ok ? 'lulus' : 'GAGAL'} ${e.id}`);
 

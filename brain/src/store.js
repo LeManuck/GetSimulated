@@ -53,6 +53,29 @@ export function mergeFacts(store, incoming, source, day) {
   return { added, seen };
 }
 
+// Merapikan semua fakta di penyimpanan memakai fungsi `clean` (ganti nama komponen, buang angka yang tidak tertulis di
+// kalimatnya). Id dihitung ulang karena bergantung pada nama komponen; fakta yang jadi kembar digabung (sumber digabung,
+// penanda "reviewed" dipertahankan). Aman dijalankan berulang: bila tidak ada yang berubah, tidak ada yang ditulis.
+export function cleanStore(store, clean) {
+  let changed = 0, merged = 0;
+  const byId = new Map();
+  for (const f of store.facts) {
+    const before = JSON.stringify([f.component, f.quantity]);
+    clean(f);
+    if (JSON.stringify([f.component, f.quantity]) !== before) changed++;
+    f.id = factId(f);
+    const old = byId.get(f.id);
+    if (!old) { byId.set(f.id, f); continue; }
+    merged++;
+    for (const s of f.sources) if (!old.sources.some(x => x.url === s.url)) old.sources.push(s);
+    if (f.first_seen < old.first_seen) old.first_seen = f.first_seen;
+    if (f.last_seen > old.last_seen) old.last_seen = f.last_seen;
+    if (f.reviewed) old.reviewed = true;
+  }
+  store.facts = [...byId.values()];
+  return { changed, merged };
+}
+
 export function buildPack(store, experiments) {
   const facts = store.facts
     .map(f => ({

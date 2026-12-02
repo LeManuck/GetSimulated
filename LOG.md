@@ -6,6 +6,33 @@
 
 ---
 
+## 2026-12-02: Pembuat rangkaian (tanpa LLM) dengan 6 pola, diuji otomatis di solver; plus perapian brain (Claude)
+**Permintaan** (pemilik repo): arah ke depan adalah alat otomatis (pembuat rangkaian, lalu penempatan dan router PCB) yang dibuat sendiri, bukan bergantung pada LLM. Dimulai dari pembuat rangkaian; brain dirapikan sekalian. Pembagian peran: algoritma untuk hal yang harus pasti benar (rumus desain, verifikasi), LLM hanya untuk belajar dan, nanti, bahasa bebas.
+
+**Dilakukan** (branch `generator-v1`, lewat PR; file baru: `assets/js/generator.js`, `assets/js/gen-ui.js`; diubah: `index.html`, `brain/src/sim.js`, `experiments.js`, `extract.js`, `store.js`, `learn.js`, `llm.js`, `brain/README.md`, `LOG.md`; `core.js`, `editor.js`, `app.js`, `scope.js`, `style.css`, `README.md` tidak diubah)
+- **`generator.js`**: pembuat rangkaian murni rumus, bisa dimuat sebagai skrip biasa di browser (`GEN` global) maupun lewat `require` di Node. `GEN.generate(id, params)` mengembalikan komponen dan kabel dalam format yang sama dengan `EX`, daftar komponen, langkah perhitungan, peringatan, dan nilai yang diharapkan. Nilai resistor dan kapasitor dibulatkan ke deret E12 (ke atas bila arus tidak boleh melebihi target, ke bawah untuk resistor basis). Tata letak tiap pola memakai koordinat yang sudah terbukti di contoh rangkaian; hanya nilai komponen yang berubah.
+- **6 pola:** `led` (LED + resistor, R = (Vs − Vf) / I), `pembagi` (pencarian pasangan E12 terbaik untuk Vout yang diminta), `rc` (τ = R × C), `bjt` (saklar BC547 untuk LED, hFE paksa 10), `mosfet` (saklar BS170 untuk LED, gate 100 kΩ ke GND), `penyearah` (setengah gelombang, C = 1 / (f × R × riak)).
+- **Pagar keamanan di pembuat:** parameter divalidasi dengan rentang; daya resistor di atas 0,4 W atau daya LED di atas 0,08 W ditolak (batas panas simulator: resistor 0,25 W, LED 0,06 W); arus lonjakan penyearah di atas 3 A ditolak (sumber AC simulator bisa meledak karena model panasnya I² × 1 Ω); MOSFET ditolak bila Vds perkiraan di atas 0,5 V.
+- **`gen-ui.js`**: tombol "Buat Rangkaian" di header (disisipkan sebelum dropdown contoh) membuka jendela berisi pilihan pola, form parameter, langkah perhitungan, tabel komponen, peringatan, dan tombol "Pasang di kanvas" (memuat rangkaian dengan cara yang sama seperti `exm()`, termasuk `snap()` sehingga bisa di-undo). Gaya memakai variabel warna `style.css` (ikut tema terang/gelap). Dimuat paling akhir dan dibungkus `try/catch`, jadi kegagalan file ini tidak mengganggu simulator.
+- **`index.html`**: dua tag skrip baru (`generator.js`, `gen-ui.js`, `?v=20261202`) setelah `app.js`, plus satu butir tips di Bantuan. Skrip lama tidak diubah.
+- **Eksperimen `gen-*` di `experiments.js`** (6 eksperimen, dua sampai tiga kasus parameter masing-masing): rangkaian dibuat oleh `GEN.generate`, dijalankan di solver headless dengan model panas aktif, lalu diperiksa: nilai terukur cocok dengan perhitungan pembuat (arus LED dalam 5%, Vout pembagi dalam 1%, τ dalam 3%, Vce dan Vds jenuh, riak dan Vmax penyearah), tidak ada komponen meledak, dan untuk rangkaian DC suhu keadaan tunak di bawah 90% suhu rusak. Ini membuat CI menguji pembuat dan solver sekaligus.
+- **`sim.js`**: ditambah `tss(c)` dan `tmax(c)` (suhu keadaan tunak dan batas rusak) untuk pemeriksaan suhu di atas.
+- **Perapian brain:** (1) `extract.js`: prompt meminta nama komponen bahasa Indonesia, `canon()` menyeragamkan nama (capacitor → kapasitor, light-emitting diode → led, dan seterusnya), `qtyOk()` hanya menerima angka di `quantity` bila angka itu tertulis di kalimat faktanya (membuang `0` dan angka karangan seperti "dua terminal"); (2) `store.js`: `cleanStore()` merapikan fakta lama (ganti nama, buang angka sampah, hitung ulang id, gabung duplikat dengan sumber digabung dan `reviewed` dipertahankan), dipanggil dari `learn.js` sebelum belajar; (3) `llm.js`: model yang kena 503 dilewati selama sisa putaran (di log run #3, Gemini utama hampir selalu 503 sehingga tiap topik memakai 2 panggilan).
+
+**Pengujian**
+- BELUM dijalankan. Dibuat lewat konektor GitHub tanpa Node dan tanpa browser. CI Brain pada PR akan menjalankan semua eksperimen termasuk `gen-*` dan menjadi uji pertama untuk pembuat dan solver; cek tab Actions pada PR sebelum merge.
+- `gen-ui.js` dan perubahan `index.html` belum pernah dijalankan di browser (hanya dibaca). Satu bug sudah ketahuan saat membaca ulang dan diperbaiki sebelum commit akhir (array peringatan harus diratakan sebelum `append`).
+- Risiko yang paling mungkin: (1) `generator.js` dimuat Node lewat `require` dan mengandalkan tidak ada `package.json` ber-`"type": "module"` di folder induknya (sekarang tidak ada); (2) rentang toleransi dihitung manual (Vmax penyearah antara Vpuncak − 1,3 V dan Vpuncak − 0,3 V, riak maksimum 1,6x perhitungan; drop dioda 1N4148 di simulator pada arus pengisian mungkin di luar rentang itu); (3) pemeriksaan suhu keadaan tunak memakai daya sesaat, bukan rata-rata, jadi hanya berlaku untuk rangkaian DC; (4) tata letak visual di kanvas (tabrakan label, rute kabel) tidak diperiksa kecuali lewat solver; (5) parameter di luar contoh uji (misalnya arus atau tegangan ekstrem) hanya dijaga oleh pagar di atas, bukan diuji satu per satu; (6) perapian fakta lama baru berjalan pada run "Brain belajar" berikutnya setelah merge, dan akan menghasilkan satu commit yang mengubah `facts.json` dan `pack.json` (nama komponen dan hilangnya angka sampah).
+- Di browser mohon coba setelah deploy: klik "Buat Rangkaian", hitung tiap pola dengan nilai bawaan, pasang ke kanvas, jalankan simulasi (LED harus menyala, Vout pembagi sesuai, RC mengisi, penyearah menghasilkan tegangan searah), lalu undo; coba nilai di luar rentang dan pastikan pesan galat tampil; cek console untuk error.
+
+**Catatan / keterbatasan**
+- Pembuat belum memakai `pack.json` dan belum memakai LLM; itu disengaja. Bahasa bebas ("buatkan lampu kedip") baru bisa dengan LLM di atas fondasi ini, dan hanya sebagai lapisan opsional.
+- BJT dan MOSFET dikunci ke BC547 dan BS170 karena tata letak kabel bergantung urutan kaki; kode lain butuh tata letak sendiri.
+- Fakta Wikipedia berbentuk kalimat dan tidak membantu penempatan atau router PCB. Untuk itu nanti perlu pustaka komponen terstruktur (footprint, pin, rating) dan format netlist; arah belajar brain sebaiknya bergeser ke sana.
+- `README.md` utama dan badge versi (v1.12) belum diperbarui untuk fitur ini.
+
+---
+
 ## 2026-12-01: Brain: perbaiki model LLM dan penanganan galat setelah run pertama "Brain belajar" (Claude)
 **Masalah** (dari log run "Brain belajar" #2 yang dikirim pemilik repo): kedua API key terbaca, tetapi tidak ada satu topik pun berhasil dipelajari (`brain/data/state.json` kosong, `pack.json` 0 fakta); run memakan 2 menit dan 8 jatah panggilan habis di 2 topik.
 - Gemini (`gemini-flash-latest`): HTTP 503 "high demand" berulang dan satu timeout.
@@ -18,8 +45,8 @@
 - `learn.js`: berhenti bila 2 topik berturut-turut gagal (kemungkinan penyedia sedang gangguan) supaya jatah tidak terbuang; topik yang gagal tetap tidak ditandai sudah dipelajari.
 
 **Pengujian**
-- BELUM dijalankan. Smoke test Brain CI hanya menguji solver, bukan `llm.js` atau `learn.js`, jadi cara mengujinya adalah menjalankan lagi workflow "Brain belajar" (Actions → Run workflow) dan membaca log langkah "Belajar". Hasil yang diharapkan: baris `[llm] ... ok` dan `[learn] <topik>: N fakta lolos validasi`, lalu satu commit "brain: perbarui knowledge pack".
-- Risiko: (1) nama model Groq baru (`openai/gpt-oss-20b`) belum pernah dicoba dengan key ini, dan mode `response_format: json_object` pada model itu belum diverifikasi; (2) 503 Gemini bisa jadi lonjakan sementara sehingga run berikutnya berhasil tanpa perubahan apa pun, jadi keberhasilan belum tentu bukti bahwa perbaikan ini yang bekerja; (3) model "lite" Gemini bisa menghasilkan ekstraksi fakta yang lebih dangkal.
+- Dijalankan lewat workflow "Brain belajar" #3 oleh pemilik repo: Gemini utama kena 503, fallback ke `gemini-flash-lite-latest` berhasil, 3 topik dipelajari (Resistor 9 fakta, Kapasitor 6, Induktor 10), pack berisi 25 fakta dan 6/6 eksperimen lulus, hasil ter-commit dan ter-deploy otomatis. Nama model Groq baru belum tercoba karena Gemini sudah berhasil.
+- Catatan dari pemeriksaan `facts.json` setelah run itu: LLM mengisi `quantity` dengan nilai 0 dan satuan karangan, nama komponen bercampur bahasa (capacitor vs induktor), dan model utama yang kena 503 tetap dicoba ulang tiap topik; diperbaiki di entri teratas.
 
 **Catatan / keterbatasan**
 - Jatah gratis tetap kecil; `LLM_BUDGET` (bawaan 8) dan `MAX_TOPICS` (bawaan 3) di `learn.yml` mengaturnya. Dengan daftar model baru, satu topik bisa memakai sampai 4 percobaan (2 penyedia x 2 model) bila semua gagal.
@@ -61,7 +88,7 @@
 
 **Pengujian**
 - BELUM dijalankan saat dibuat (konektor GitHub tanpa Node dan tanpa jaringan). Setelah itu CI pertama pada PR #1 menunjukkan asumsi bahwa `let/const` tingkat atas `core.js` tetap terlihat di `vm` itu benar, dan 4 dari 5 eksperimen lulus; kegagalan kelima ternyata bug solver (lihat entri di atas).
-- Risiko yang tersisa: (1) toleransi eksperimen dihitung manual; (2) eksperimen ledakan bergantung pada asumsi satu pembaruan panas per 160 langkah (16 ms waktu simulasi), yang bisa berbeda dari loop di `app.js`; (3) bentuk jawaban API Wikipedia, Gemini, dan Groq ditulis dari ingatan; run pertama menunjukkan nama model Groq yang saya pilih salah (diperbaiki di entri teratas).
+- Risiko yang tersisa: (1) toleransi eksperimen dihitung manual; (2) eksperimen ledakan bergantung pada asumsi satu pembaruan panas per 160 langkah (16 ms waktu simulasi), yang bisa berbeda dari loop di `app.js`; (3) bentuk jawaban API Wikipedia, Gemini, dan Groq ditulis dari ingatan; run pertama menunjukkan nama model Groq yang saya pilih salah (diperbaiki di entri atas).
 
 **Catatan / keterbatasan**
 - Belum ada: pemuat pack di simulator, telemetri dari pengguna, eksperimen yang dibuat otomatis oleh LLM, sumber selain Wikipedia. Konsekuensinya situs belum menampilkan apa pun dari pack.
