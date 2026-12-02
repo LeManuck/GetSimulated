@@ -1,95 +1,173 @@
 {
   "version": 1,
-  "generated": "2026-12-01T14:36:02.277Z",
+  "generated": "2026-12-02T05:25:58.819Z",
   "license": "Ringkasan fakta dari Wikipedia (CC BY-SA 4.0); tiap fakta menyertakan tautan sumbernya.",
   "stats": {
-    "facts": 25,
+    "facts": 42,
     "byStatus": {
-      "unverified": 25
+      "unverified": 42
     },
-    "experimentsOk": 6,
-    "experimentsTotal": 6
+    "experimentsOk": 12,
+    "experimentsTotal": 12
   },
   "facts": [
     {
-      "id": "246a27a7b924",
-      "component": "capacitor",
+      "id": "3aadf50f8d6e",
+      "component": "dioda zener",
       "kind": "behavior",
-      "claim": "Arus tidak mengalir melalui dielektrik yang sempurna, tetapi terjadi aliran muatan melalui rangkaian sumber saat pengisian dan pengosongan.",
+      "claim": "Dioda zener dengan tegangan breakdown 3.2 volt menunjukkan penurunan tegangan yang hampir sama pada berbagai arus balik.",
       "status": "unverified",
       "sources": [
         {
-          "title": "Capacitor (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Capacitor"
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
         }
       ]
     },
     {
-      "id": "4c821062ceca",
-      "component": "capacitor",
-      "kind": "type",
-      "claim": "Bahan dielektrik yang umum digunakan meliputi kaca, keramik, film plastik, kertas, mika, udara, dan lapisan oksida.",
-      "status": "unverified",
-      "sources": [
-        {
-          "title": "Capacitor (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Capacitor"
-        }
-      ]
-    },
-    {
-      "id": "7bdf92a54054",
-      "component": "capacitor",
+      "id": "a17803ea12e9",
+      "component": "dioda zener",
       "kind": "property",
-      "claim": "Kapasitor adalah komponen pasif dua terminal yang menyimpan energi listrik dengan mengumpulkan muatan pada dua permukaan berinsulasi.",
+      "claim": "Dioda zener dengan tegangan breakdown 5.6 volt memiliki koefisien suhu yang saling meniadakan antara efek zener dan avalanche.",
       "status": "unverified",
       "sources": [
         {
-          "title": "Capacitor (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Capacitor"
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
         }
       ]
     },
     {
-      "id": "0baa8a2c9eef",
-      "component": "capacitor",
-      "kind": "behavior",
-      "claim": "Kapasitor dapat memblokir arus searah sambil memungkinkan arus bolak-balik untuk melewatinya dalam suatu rangkaian.",
-      "status": "unverified",
-      "sources": [
-        {
-          "title": "Capacitor (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Capacitor"
-        }
-      ]
-    },
-    {
-      "id": "5da3e1ccd6ad",
-      "component": "capacitor",
-      "kind": "behavior",
-      "claim": "Kapasitor ideal tidak membuang energi, meskipun kapasitor di dunia nyata membuang sebagian kecil energi.",
-      "status": "unverified",
-      "sources": [
-        {
-          "title": "Capacitor (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Capacitor"
-        }
-      ]
-    },
-    {
-      "id": "c78357e34659",
-      "component": "capacitor",
+      "id": "d6793e53e066",
+      "component": "dioda zener",
       "kind": "property",
-      "claim": "Satuan kapasitansi mula-mula adalah jar yang setara dengan sekitar 1.11 nanofarad.",
+      "claim": "Dioda zener dirancang untuk mengalirkan arus listrik berlawanan arah dari anoda ke katoda saat tegangan melampaui ambang batas.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "a2d5b32adb8f",
+      "component": "dioda zener",
+      "kind": "behavior",
+      "claim": "Dioda zener mempertahankan tegangan terminalnya tetap mendekati tegangan breakdown zener pada berbagai arus balik.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "b64c10418904",
+      "component": "dioda zener",
+      "kind": "limit",
+      "claim": "Dioda zener permukaan hanya mampu menangani arus rendah karena energi didisipasikan di wilayah penipisan basis yang sangat kecil.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "ea561f4c2699",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Efek avalanche mendominasi pada dioda di atas 5.6 volt dan menunjukkan koefisien suhu positif.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "8539bea541c8",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Efek zener mendominasi pada dioda silikon hingga sekitar 5.6 volt dan menunjukkan koefisien suhu negatif.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "878c49ebf688",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Medan listrik pada dioda zener sangat tinggi mencapai sekitar 500 kV per meter bahkan untuk tegangan bias balik kecil.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "c64cb5c46a42",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Sambungan emitor-basis pada transistor NPN bipolar bertindak sebagai dioda zener dengan tegangan breakdown sekitar 6.8 V.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "4dc7a4701bcc",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Tegangan breakdown untuk dioda zener yang tersedia secara umum dapat bervariasi dari 1.2 V hingga 200 V.",
       "quantity": {
-        "value": 1.11,
-        "unit": "nanofarad"
+        "value": 200,
+        "unit": "V"
       },
       "status": "unverified",
       "sources": [
         {
-          "title": "Capacitor (Wikipedia)",
-          "url": "https://en.wikipedia.org/wiki/Capacitor"
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "205394fdd028",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Toleransi yang umum tersedia untuk dioda zener adalah sebesar 5 persen dan 10 persen.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "20560bd8b15b",
+      "component": "dioda zener",
+      "kind": "property",
+      "claim": "Wilayah penipisan yang terbentuk pada dioda zener sangat tipis yaitu kurang dari 1 mikrometer.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
         }
       ]
     },
@@ -98,10 +176,6 @@
       "component": "induktor",
       "kind": "behavior",
       "claim": "Arus awal pada induktor bernilai nol saat lonjakan tegangan diterapkan karena arus tidak dapat berubah seketika.",
-      "quantity": {
-        "value": 0,
-        "unit": "A"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -128,10 +202,6 @@
       "component": "induktor",
       "kind": "property",
       "claim": "Induktor adalah komponen pasif dua terminal yang menyimpan energi di dalam medan magnet.",
-      "quantity": {
-        "value": 2,
-        "unit": "terminal"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -236,14 +306,157 @@
       ]
     },
     {
+      "id": "568ae6668896",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Arus tidak mengalir melalui dielektrik yang sempurna, tetapi terjadi aliran muatan melalui rangkaian sumber saat pengisian dan pengosongan.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "118735aeedad",
+      "component": "kapasitor",
+      "kind": "type",
+      "claim": "Bahan dielektrik yang umum digunakan meliputi kaca, keramik, film plastik, kertas, mika, udara, dan lapisan oksida.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "e9ef66d5a3f3",
+      "component": "kapasitor",
+      "kind": "property",
+      "claim": "Kapasitor adalah komponen pasif dua terminal yang menyimpan energi listrik dengan mengumpulkan muatan pada dua permukaan berinsulasi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "bc0ae82c6f74",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor dapat memblokir arus searah sambil memungkinkan arus bolak-balik untuk melewatinya dalam suatu rangkaian.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "5d615cb51106",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor ideal tidak membuang energi, meskipun kapasitor di dunia nyata membuang sebagian kecil energi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "88c2b4223f78",
+      "component": "kapasitor",
+      "kind": "property",
+      "claim": "Satuan kapasitansi mula-mula adalah jar yang setara dengan sekitar 1.11 nanofarad.",
+      "quantity": {
+        "value": 1.11,
+        "unit": "nanofarad"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "5356ae4670f3",
+      "component": "led",
+      "kind": "wiring",
+      "claim": "Dioda pemancar cahaya memiliki batasan kelistrikan yang umumnya bekerja pada tegangan rendah dan menggunakan sumber daya arus searah.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ]
+    },
+    {
+      "id": "243b878fd2db",
+      "component": "led",
+      "kind": "behavior",
+      "claim": "Dioda pemancar cahaya tidak mampu memberikan pencahayaan yang stabil jika disuplai oleh sumber listrik arus bolak-balik atau arus searah berdenyut.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ]
+    },
+    {
+      "id": "a84183e86577",
+      "component": "led",
+      "kind": "behavior",
+      "claim": "Komponen dioda pemancar cahaya memancarkan cahaya ketika arus listrik mengalir melaluinya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ]
+    },
+    {
+      "id": "d8c3091d9844",
+      "component": "led",
+      "kind": "behavior",
+      "claim": "Tegangan kerja dioda pemancar cahaya meningkat seiring dengan semakin pendeknya panjang gelombang cahaya yang dipancarkan.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ]
+    },
+    {
+      "id": "4ffd198708e4",
+      "component": "led",
+      "kind": "property",
+      "claim": "Warna cahaya yang dihasilkan oleh dioda pemancar cahaya ditentukan oleh celah pita energi material semikonduktor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ]
+    },
+    {
       "id": "d21e5c5d4c0c",
       "component": "resistor",
       "kind": "formula",
       "claim": "Daya yang dikonsumsi oleh resistor dapat dihitung dengan perkalian arus dan tegangan.",
-      "quantity": {
-        "value": 0,
-        "unit": "watt"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -257,10 +470,6 @@
       "component": "resistor",
       "kind": "limit",
       "claim": "Melebihi batas disipasi daya rata-rata dapat merusak komponen dan mengubah resistansinya secara permanen.",
-      "quantity": {
-        "value": 0,
-        "unit": "watt"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -274,10 +483,6 @@
       "component": "resistor",
       "kind": "property",
       "claim": "Resistor adalah komponen pasif dua terminal yang berfungsi untuk memberikan hambatan listrik.",
-      "quantity": {
-        "value": 2,
-        "unit": "terminal"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -291,10 +496,6 @@
       "component": "resistor",
       "kind": "type",
       "claim": "Resistor daya biasanya memiliki rating daya satu watt atau lebih dan berukuran lebih besar.",
-      "quantity": {
-        "value": 1,
-        "unit": "watt"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -308,10 +509,6 @@
       "component": "resistor",
       "kind": "behavior",
       "claim": "Resistor ideal mengikuti hukum Ohm di mana tegangan sebanding dengan arus dan resistansi.",
-      "quantity": {
-        "value": 0,
-        "unit": "V=I*R"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -325,10 +522,6 @@
       "component": "resistor",
       "kind": "property",
       "claim": "Resistor praktis memiliki induktansi seri dan kapasitansi paralel kecil yang penting pada frekuensi tinggi.",
-      "quantity": {
-        "value": 0,
-        "unit": "farad"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -342,10 +535,6 @@
       "component": "resistor",
       "kind": "limit",
       "claim": "Semua resistor memiliki batas rating tegangan maksimum yang dapat membatasi disipasi daya pada nilai tinggi.",
-      "quantity": {
-        "value": 0,
-        "unit": "volt"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -359,10 +548,6 @@
       "component": "resistor",
       "kind": "wiring",
       "claim": "Total resistansi dari beberapa resistor yang disusun paralel adalah kebalikan dari jumlah kebalikan resistansinya.",
-      "quantity": {
-        "value": 0,
-        "unit": "ohm"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -376,10 +561,6 @@
       "component": "resistor",
       "kind": "wiring",
       "claim": "Total resistansi dari beberapa resistor yang disusun seri adalah jumlah dari nilai resistansi individual.",
-      "quantity": {
-        "value": 0,
-        "unit": "ohm"
-      },
       "status": "unverified",
       "sources": [
         {
@@ -499,6 +680,273 @@
       "expected": {
         "minimal_rusak": 1
       }
+    },
+    {
+      "id": "gen-led",
+      "claim": "Pembuat rangkaian LED + resistor menghasilkan rangkaian yang arusnya sesuai perhitungan dan tidak terlalu panas.",
+      "covers": [
+        "led",
+        "resistor pembatas arus",
+        "pembuat rangkaian"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "i": 15,
+            "warna": "merah"
+          },
+          "ok": true,
+          "arus_A": 0.01283,
+          "harapan": {
+            "arus_A": 0.01283
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "i": 10,
+            "warna": "hijau"
+          },
+          "ok": true,
+          "arus_A": 0.008808,
+          "harapan": {
+            "arus_A": 0.008808
+          }
+        },
+        {
+          "params": {
+            "vs": 12,
+            "i": 20,
+            "warna": "biru"
+          },
+          "ok": true,
+          "arus_A": 0.01908,
+          "harapan": {
+            "arus_A": 0.01908
+          }
+        }
+      ],
+      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+    },
+    {
+      "id": "gen-pembagi",
+      "claim": "Pembuat pembagi tegangan memilih pasangan resistor E12 yang tegangan keluarannya sesuai perhitungan.",
+      "covers": [
+        "pembagi tegangan",
+        "resistor",
+        "pembuat rangkaian"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vin": 9,
+            "vout": 3.3,
+            "i": 1
+          },
+          "ok": true,
+          "vout_V": 3.284,
+          "harapan": {
+            "vout_V": 3.284
+          }
+        },
+        {
+          "params": {
+            "vin": 12,
+            "vout": 5,
+            "i": 2
+          },
+          "ok": true,
+          "vout_V": 4.95,
+          "harapan": {
+            "vout_V": 4.95
+          }
+        },
+        {
+          "params": {
+            "vin": 5,
+            "vout": 3.3,
+            "i": 0.5
+          },
+          "ok": true,
+          "vout_V": 3.235,
+          "harapan": {
+            "vout_V": 3.235
+          }
+        }
+      ],
+      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+    },
+    {
+      "id": "gen-rc",
+      "claim": "Pembuat rangkaian RC menghasilkan konstanta waktu yang sesuai R × C.",
+      "covers": [
+        "kapasitor",
+        "rc",
+        "konstanta waktu",
+        "pembuat rangkaian"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "tau": 100,
+            "r": 1000
+          },
+          "ok": true,
+          "tau_detik": 0.1001,
+          "harapan": {
+            "tau_detik": 0.1
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "tau": 50,
+            "r": 4700
+          },
+          "ok": true,
+          "tau_detik": 0.0471,
+          "harapan": {
+            "tau_detik": 0.047
+          }
+        }
+      ],
+      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+    },
+    {
+      "id": "gen-bjt",
+      "claim": "Pembuat saklar BC547 menghasilkan transistor yang jenuh (Vce di bawah 0,3 V) dengan arus LED sesuai perhitungan.",
+      "covers": [
+        "transistor",
+        "bjt",
+        "bc547",
+        "saklar transistor",
+        "pembuat rangkaian"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "i": 15,
+            "warna": "merah"
+          },
+          "ok": true,
+          "vce_V": 0.04641,
+          "ic_A": 0.01517,
+          "ib_A": 0.001759,
+          "harapan": {
+            "vce_maks_V": 0.3,
+            "ic_A": 0.01506
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "i": 10,
+            "warna": "hijau"
+          },
+          "ok": true,
+          "vce_V": 0.04863,
+          "ic_A": 0.01055,
+          "ib_A": 0.001097,
+          "harapan": {
+            "vce_maks_V": 0.3,
+            "ic_A": 0.01036
+          }
+        }
+      ],
+      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+    },
+    {
+      "id": "gen-mosfet",
+      "claim": "Pembuat saklar MOSFET BS170 menghasilkan MOSFET yang menghantar penuh (Vds di bawah 0,5 V) dengan arus LED sesuai perhitungan.",
+      "covers": [
+        "mosfet",
+        "bs170",
+        "saklar mosfet",
+        "pembuat rangkaian"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "i": 15,
+            "warna": "merah"
+          },
+          "ok": true,
+          "vds_V": 0.07277,
+          "id_A": 0.0127,
+          "harapan": {
+            "vds_maks_V": 0.5,
+            "id_A": 0.01275
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "i": 10,
+            "warna": "kuning"
+          },
+          "ok": true,
+          "vds_V": 0.121,
+          "id_A": 0.008745,
+          "harapan": {
+            "vds_maks_V": 0.5,
+            "id_A": 0.008956
+          }
+        }
+      ],
+      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+    },
+    {
+      "id": "gen-penyearah",
+      "claim": "Pembuat penyearah setengah gelombang menghasilkan tegangan keluaran sekitar Vpuncak − 0,75 V dengan riak sesuai perhitungan.",
+      "covers": [
+        "penyearah",
+        "dioda",
+        "kapasitor",
+        "pembuat rangkaian"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vp": 5,
+            "f": 50,
+            "r": 1000,
+            "ripple": 10
+          },
+          "ok": true,
+          "vmax_V": 4.243,
+          "riak": 0.07803,
+          "harapan": {
+            "vmax_V": 4.25,
+            "riak_maks": 0.1455
+          }
+        },
+        {
+          "params": {
+            "vp": 9,
+            "f": 60,
+            "r": 2200,
+            "ripple": 5
+          },
+          "ok": true,
+          "vmax_V": 8.228,
+          "riak": 0.03796,
+          "harapan": {
+            "vmax_V": 8.25,
+            "riak_maks": 0.06734
+          }
+        }
+      ],
+      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
     }
   ]
 }

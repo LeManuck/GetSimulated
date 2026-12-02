@@ -108,5 +108,272 @@
     "expected": {
       "minimal_rusak": 1
     }
+  },
+  {
+    "id": "gen-led",
+    "claim": "Pembuat rangkaian LED + resistor menghasilkan rangkaian yang arusnya sesuai perhitungan dan tidak terlalu panas.",
+    "covers": [
+      "led",
+      "resistor pembatas arus",
+      "pembuat rangkaian"
+    ],
+    "ok": true,
+    "measured": [
+      {
+        "params": {
+          "vs": 9,
+          "i": 15,
+          "warna": "merah"
+        },
+        "ok": true,
+        "arus_A": 0.01283,
+        "harapan": {
+          "arus_A": 0.01283
+        }
+      },
+      {
+        "params": {
+          "vs": 5,
+          "i": 10,
+          "warna": "hijau"
+        },
+        "ok": true,
+        "arus_A": 0.008808,
+        "harapan": {
+          "arus_A": 0.008808
+        }
+      },
+      {
+        "params": {
+          "vs": 12,
+          "i": 20,
+          "warna": "biru"
+        },
+        "ok": true,
+        "arus_A": 0.01908,
+        "harapan": {
+          "arus_A": 0.01908
+        }
+      }
+    ],
+    "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+  },
+  {
+    "id": "gen-pembagi",
+    "claim": "Pembuat pembagi tegangan memilih pasangan resistor E12 yang tegangan keluarannya sesuai perhitungan.",
+    "covers": [
+      "pembagi tegangan",
+      "resistor",
+      "pembuat rangkaian"
+    ],
+    "ok": true,
+    "measured": [
+      {
+        "params": {
+          "vin": 9,
+          "vout": 3.3,
+          "i": 1
+        },
+        "ok": true,
+        "vout_V": 3.284,
+        "harapan": {
+          "vout_V": 3.284
+        }
+      },
+      {
+        "params": {
+          "vin": 12,
+          "vout": 5,
+          "i": 2
+        },
+        "ok": true,
+        "vout_V": 4.95,
+        "harapan": {
+          "vout_V": 4.95
+        }
+      },
+      {
+        "params": {
+          "vin": 5,
+          "vout": 3.3,
+          "i": 0.5
+        },
+        "ok": true,
+        "vout_V": 3.235,
+        "harapan": {
+          "vout_V": 3.235
+        }
+      }
+    ],
+    "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+  },
+  {
+    "id": "gen-rc",
+    "claim": "Pembuat rangkaian RC menghasilkan konstanta waktu yang sesuai R × C.",
+    "covers": [
+      "kapasitor",
+      "rc",
+      "konstanta waktu",
+      "pembuat rangkaian"
+    ],
+    "ok": true,
+    "measured": [
+      {
+        "params": {
+          "vs": 9,
+          "tau": 100,
+          "r": 1000
+        },
+        "ok": true,
+        "tau_detik": 0.1001,
+        "harapan": {
+          "tau_detik": 0.1
+        }
+      },
+      {
+        "params": {
+          "vs": 5,
+          "tau": 50,
+          "r": 4700
+        },
+        "ok": true,
+        "tau_detik": 0.0471,
+        "harapan": {
+          "tau_detik": 0.047
+        }
+      }
+    ],
+    "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+  },
+  {
+    "id": "gen-bjt",
+    "claim": "Pembuat saklar BC547 menghasilkan transistor yang jenuh (Vce di bawah 0,3 V) dengan arus LED sesuai perhitungan.",
+    "covers": [
+      "transistor",
+      "bjt",
+      "bc547",
+      "saklar transistor",
+      "pembuat rangkaian"
+    ],
+    "ok": true,
+    "measured": [
+      {
+        "params": {
+          "vs": 9,
+          "i": 15,
+          "warna": "merah"
+        },
+        "ok": true,
+        "vce_V": 0.04641,
+        "ic_A": 0.01517,
+        "ib_A": 0.001759,
+        "harapan": {
+          "vce_maks_V": 0.3,
+          "ic_A": 0.01506
+        }
+      },
+      {
+        "params": {
+          "vs": 5,
+          "i": 10,
+          "warna": "hijau"
+        },
+        "ok": true,
+        "vce_V": 0.04863,
+        "ic_A": 0.01055,
+        "ib_A": 0.001097,
+        "harapan": {
+          "vce_maks_V": 0.3,
+          "ic_A": 0.01036
+        }
+      }
+    ],
+    "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+  },
+  {
+    "id": "gen-mosfet",
+    "claim": "Pembuat saklar MOSFET BS170 menghasilkan MOSFET yang menghantar penuh (Vds di bawah 0,5 V) dengan arus LED sesuai perhitungan.",
+    "covers": [
+      "mosfet",
+      "bs170",
+      "saklar mosfet",
+      "pembuat rangkaian"
+    ],
+    "ok": true,
+    "measured": [
+      {
+        "params": {
+          "vs": 9,
+          "i": 15,
+          "warna": "merah"
+        },
+        "ok": true,
+        "vds_V": 0.07277,
+        "id_A": 0.0127,
+        "harapan": {
+          "vds_maks_V": 0.5,
+          "id_A": 0.01275
+        }
+      },
+      {
+        "params": {
+          "vs": 5,
+          "i": 10,
+          "warna": "kuning"
+        },
+        "ok": true,
+        "vds_V": 0.121,
+        "id_A": 0.008745,
+        "harapan": {
+          "vds_maks_V": 0.5,
+          "id_A": 0.008956
+        }
+      }
+    ],
+    "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+  },
+  {
+    "id": "gen-penyearah",
+    "claim": "Pembuat penyearah setengah gelombang menghasilkan tegangan keluaran sekitar Vpuncak − 0,75 V dengan riak sesuai perhitungan.",
+    "covers": [
+      "penyearah",
+      "dioda",
+      "kapasitor",
+      "pembuat rangkaian"
+    ],
+    "ok": true,
+    "measured": [
+      {
+        "params": {
+          "vp": 5,
+          "f": 50,
+          "r": 1000,
+          "ripple": 10
+        },
+        "ok": true,
+        "vmax_V": 4.243,
+        "riak": 0.07803,
+        "harapan": {
+          "vmax_V": 4.25,
+          "riak_maks": 0.1455
+        }
+      },
+      {
+        "params": {
+          "vp": 9,
+          "f": 60,
+          "r": 2200,
+          "ripple": 5
+        },
+        "ok": true,
+        "vmax_V": 8.228,
+        "riak": 0.03796,
+        "harapan": {
+          "vmax_V": 8.25,
+          "riak_maks": 0.06734
+        }
+      }
+    ],
+    "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
   }
 ]
