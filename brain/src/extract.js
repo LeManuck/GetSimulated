@@ -12,12 +12,80 @@ export function buildUser(topic, text) {
   const safe = text.replaceAll('<halaman>', '').replaceAll('</halaman>', '');
   return `Topik: ${topic}
 Ekstrak maksimal 12 fakta elektronika yang berguna untuk simulator rangkaian (sifat komponen, tipe, pemasangan/wiring, perilaku, rumus, batas, keselamatan).
-Format: {"facts":[{"component":"nama komponen singkat huruf kecil","kind":"property|type|wiring|behavior|formula|limit|safety","claim":"kalimat fakta","quantity":{"value":0,"unit":"satuan"}}]}
-Bidang "quantity" opsional, isi hanya bila ada angka yang tertulis jelas di teks.
+Format: {"facts":[{"component":"nama komponen","kind":"property|type|wiring|behavior|formula|limit|safety","claim":"kalimat fakta","quantity":{"value":0,"unit":"satuan"}}]}
+Aturan "component": nama komponen dalam BAHASA INDONESIA, huruf kecil, singkat (contoh: resistor, kapasitor, induktor, dioda, led, transistor, mosfet, baterai, penguat operasional).
+Aturan "quantity": OPSIONAL. Sertakan hanya bila ada angka yang tertulis jelas di teks DAN angka itu muncul dalam kalimat "claim" yang kamu tulis. Bila tidak ada angka, jangan sertakan "quantity" sama sekali (jangan isi 0).
 
 <halaman>
 ${safe}
 </halaman>`;
+}
+
+// Nama komponen baku (bahasa Indonesia). Nama lain yang tidak ada di sini hanya dirapikan (huruf kecil, spasi tunggal).
+const CANON = {
+  capacitor: 'kapasitor',
+  'electrolytic capacitor': 'kapasitor elektrolit',
+  'ceramic capacitor': 'kapasitor keramik',
+  'tantalum capacitor': 'kapasitor tantalum',
+  inductor: 'induktor',
+  diode: 'dioda',
+  'zener diode': 'dioda zener',
+  'schottky diode': 'dioda schottky',
+  'flyback diode': 'dioda flyback',
+  'light-emitting diode': 'led',
+  'light emitting diode': 'led',
+  'bipolar junction transistor': 'transistor bipolar',
+  bjt: 'transistor bipolar',
+  'darlington transistor': 'transistor darlington',
+  'operational amplifier': 'penguat operasional',
+  'op-amp': 'penguat operasional',
+  opamp: 'penguat operasional',
+  battery: 'baterai',
+  'electric battery': 'baterai',
+  potentiometer: 'potensiometer',
+  transformer: 'transformator',
+  relay: 'relai',
+  fuse: 'sekring',
+  thermistor: 'termistor',
+  photoresistor: 'fotoresistor',
+  'voltage regulator': 'regulator tegangan',
+  'voltage divider': 'pembagi tegangan',
+  'logic gate': 'gerbang logika',
+  rectifier: 'penyearah',
+  oscilloscope: 'osiloskop',
+  'crystal oscillator': 'osilator kristal',
+  'heat sink': 'heatsink',
+  heatsink: 'heatsink',
+  'low-pass filter': 'filter lolos rendah',
+  'high-pass filter': 'filter lolos tinggi',
+  'rc circuit': 'rangkaian rc',
+  'rl circuit': 'rangkaian rl',
+  'rlc circuit': 'rangkaian rlc',
+  'pull-up resistor': 'resistor pull-up',
+  'h-bridge': 'jembatan h',
+  'pulse-width modulation': 'pwm',
+  'analog-to-digital converter': 'adc',
+};
+
+export const canon = name => {
+  const k = String(name).toLowerCase().replace(/\s+/g, ' ').trim();
+  return CANON[k] || k;
+};
+
+// Angka di "quantity" hanya dipercaya bila benar-benar tertulis di kalimat fakta ("satu watt" atau "dua terminal"
+// tidak lolos; "20 henry" lolos). Mencegah LLM mengisi 0 atau angka karangan.
+export function qtyOk(q, claim) {
+  if (!q || !Number.isFinite(q.value) || q.value === 0 || typeof q.unit !== 'string') return false;
+  const num = String(q.value).replace('.', '[.,]');
+  if (!/^[\d[\].,\\-]+$/.test(num)) return false; // notasi ilmiah (1e-9) tidak dipakai
+  return new RegExp(`(^|[^\\d.,])${num}(?!\\d)`).test(claim);
+}
+
+// Merapikan satu fakta (dipakai untuk fakta baru dan fakta lama di penyimpanan)
+export function cleanFact(f) {
+  f.component = canon(f.component);
+  if (f.quantity && !qtyOk(f.quantity, f.claim)) delete f.quantity;
+  return f;
 }
 
 const oneLine = s => (typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : '');
@@ -30,7 +98,7 @@ export function validateFacts(raw, max = 12) {
   for (const f of arr) {
     if (out.length >= max) break;
     if (!f || typeof f !== 'object') continue;
-    const component = oneLine(f.component).toLowerCase();
+    const component = canon(oneLine(f.component));
     const claim = oneLine(f.claim);
     if (!KINDS.includes(f.kind)) continue;
     if (component.length < 2 || component.length > 40) continue;
@@ -38,8 +106,9 @@ export function validateFacts(raw, max = 12) {
     if (BAD.test(component + ' ' + claim)) continue;
     const fact = { component, kind: f.kind, claim };
     const q = f.quantity;
-    if (q && Number.isFinite(q.value) && typeof q.unit === 'string' && q.unit.trim().length <= 12) {
-      fact.quantity = { value: q.value, unit: q.unit.trim() };
+    if (q && typeof q.unit === 'string' && q.unit.trim().length <= 12) {
+      const cand = { value: q.value, unit: q.unit.trim() };
+      if (qtyOk(cand, claim)) fact.quantity = cand;
     }
     out.push(fact);
   }
