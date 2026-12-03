@@ -1,16 +1,188 @@
 {
   "version": 1,
-  "generated": "2026-12-02T05:25:58.819Z",
+  "generated": "2026-12-03T05:33:18.948Z",
   "license": "Ringkasan fakta dari Wikipedia (CC BY-SA 4.0); tiap fakta menyertakan tautan sumbernya.",
   "stats": {
-    "facts": 42,
+    "facts": 61,
     "byStatus": {
-      "unverified": 42
+      "unverified": 61
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
   },
   "facts": [
+    {
+      "id": "631bfc15179f",
+      "component": "dioda",
+      "kind": "property",
+      "claim": "Contoh dioda 1N4007 yang digunakan sebagai dioda flyback menghasilkan potensial sekitar -1,4 V saat diuji.",
+      "quantity": {
+        "value": -1.4,
+        "unit": "V"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "8c57c1615e6c",
+      "component": "dioda",
+      "kind": "wiring",
+      "claim": "Dioda flyback dipasang paralel terbalik melintasi beban induktif untuk mencegah lonjakan tegangan saat sakelar dibuka.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "0ce6e9156508",
+      "component": "dioda",
+      "kind": "wiring",
+      "claim": "Dioda flyback harus dihubungkan sedekat mungkin secara fisik dengan induktor untuk meminimalkan radiasi elektromagnetik.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "769fb3933d43",
+      "component": "dioda",
+      "kind": "property",
+      "claim": "Dioda flyback juga dikenal sebagai dioda snubber, commutating, freewheeling, suppressor, clamp, atau catch.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "2183ad8be2b7",
+      "component": "dioda",
+      "kind": "type",
+      "claim": "Dioda Schottky lebih disukai pada aplikasi konverter daya pensakelaran karena memiliki kejatuhan tegangan maju terendah sekitar 0,2 V.",
+      "quantity": {
+        "value": 0.2,
+        "unit": "V"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "1057b65dbf42",
+      "component": "dioda",
+      "kind": "behavior",
+      "claim": "Dioda schottky memiliki kecepatan pemulihan terbalik yang sangat cepat karena merupakan perangkat pembawa mayoritas.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "40871fef45f9",
+      "component": "dioda",
+      "kind": "property",
+      "claim": "Dioda schottky terbentuk dari sambungan antara logam dan bahan semikonduktor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "72d840a7d2f0",
+      "component": "dioda",
+      "kind": "formula",
+      "claim": "Persamaan diferensial untuk arus saat dioda terpasang adalah -L dI/dt = R1 * I + VD.",
+      "quantity": {
+        "value": 1,
+        "unit": "1"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "eb996b866145",
+      "component": "dioda",
+      "kind": "property",
+      "claim": "Sisi logam pada dioda schottky berfungsi sebagai anoda sedangkan semikonduktor tipe-n bertindak sebagai katoda.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "f14bf267e5a8",
+      "component": "dioda",
+      "kind": "limit",
+      "claim": "Tegangan balik untuk dioda schottky berbasis silikon umumnya adalah 50 V atau kurang.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "9a8b73c4f829",
+      "component": "dioda",
+      "kind": "property",
+      "claim": "Tegangan maju dioda schottky berkisar antara 150 hingga 450 mV.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "eef6f6c723f7",
+      "component": "dioda",
+      "kind": "behavior",
+      "claim": "Tegangan pada induktor dibatasi oleh tegangan maju dioda yang berkisar antara 0,7 hingga 1,5 volt.",
+      "quantity": {
+        "value": 1.5,
+        "unit": "V"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
     {
       "id": "3aadf50f8d6e",
       "component": "dioda zener",
@@ -566,6 +738,97 @@
         {
           "title": "Resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "ee484ff3a55c",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "Arus kecil yang dimasukkan pada satu terminal transistor dapat mengontrol arus yang jauh lebih besar di antara dua terminal lainnya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "7e7e62bf9d45",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "Arus kolektor-emitor pada transistor dapat dianggap dikendalikan oleh arus basis-emitor atau oleh tegangan basis-emitor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "ee71ea541359",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "Dalam operasi tipikal transistor, sambungan basis-emitor diberi bias maju sedangkan sambungan basis-kolektor diberi bias mundur.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "22e00496c5c0",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "Transistor sambungan bipolar diklasifikasikan sebagai perangkat pembawa muatan minoritas karena sebagian besar arus kolektor berasal dari pembawa muatan yang diinjeksikan.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "7bce13539d65",
+      "component": "transistor",
+      "kind": "type",
+      "claim": "Transistor sambungan bipolar memiliki dua jenis konfigurasi yaitu PNP dan NPN berdasarkan jenis doping pada tiga wilayah terminal utamanya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "fe5ba8d6a2d8",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "Wilayah emitor pada transistor biasanya didoping secara berat dibandingkan dengan dua lapisan lainnya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "a7f9b078000f",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "Wilayah kolektor pada transistor didoping lebih ringan daripada wilayah basis.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
         }
       ]
     }

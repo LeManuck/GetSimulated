@@ -23,6 +23,18 @@
     "en:Zener diode": {
       "last": "2026-12-02T05:25:58.819Z",
       "facts": 12
+    },
+    "en:Schottky diode": {
+      "last": "2026-12-03T05:33:18.948Z",
+      "facts": 5
+    },
+    "en:Flyback diode": {
+      "last": "2026-12-03T05:33:18.948Z",
+      "facts": 7
+    },
+    "en:Bipolar junction transistor": {
+      "last": "2026-12-03T05:33:18.948Z",
+      "facts": 7
     }
   }
 }
