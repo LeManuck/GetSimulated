@@ -1,16 +1,16 @@
-// GetSimulated: antarmuka pembuat rangkaian. Menambah tombol "Buat Rangkaian" di header dan jendela berisi form parameter,
-// hasil perhitungan, daftar komponen, serta tombol untuk memasang rangkaian ke kanvas.
-// Logika perhitungan ada di generator.js (GEN). File ini dimuat paling akhir dan dibungkus try/catch, jadi bila ada
-// kesalahan, simulator tetap berjalan normal.
+// GetSimulated: circuit generator UI. Adds a "Generate Circuit" button to the header and a dialog with the parameter form,
+// calculation steps, parts list, and a button that places the circuit on the canvas.
+// The calculation logic lives in generator.js (GEN). This file is loaded last and wrapped in try/catch, so if anything
+// fails the simulator keeps working normally.
 (function () {
   'use strict';
   try {
     if (typeof GEN === 'undefined' || typeof S === 'undefined' || typeof exm === 'undefined') return;
 
     const pats = GEN.list();
-    let last = null; // hasil perhitungan terakhir yang siap dipasang
+    let last = null; // latest calculation result that is ready to be placed
 
-    // ---------- gaya (memakai variabel warna dari style.css supaya ikut tema terang/gelap) ----------
+    // ---------- styles (use the colour variables from style.css so they follow the light/dark theme) ----------
     const css = document.createElement('style');
     css.textContent = `
       #gen-modal{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
@@ -32,7 +32,7 @@
     `;
     document.head.appendChild(css);
 
-    // ---------- pembantu DOM (anak yang berupa array diratakan) ----------
+    // ---------- DOM helper (array children are flattened) ----------
     const h = (tag, attrs, ...kids) => {
       const el = document.createElement(tag);
       for (const k in attrs || {}) {
@@ -45,7 +45,7 @@
       return el;
     };
 
-    // ---------- memasang spesifikasi ke kanvas (sama dengan exm() di editor.js) ----------
+    // ---------- place a spec on the canvas (same as exm() in editor.js) ----------
     function loadSpec(spec) {
       snap();
       S.comps = []; S.wires = []; S.links = {};
@@ -62,24 +62,24 @@
       ui();
     }
 
-    // ---------- jendela ----------
+    // ---------- dialog ----------
     const sel = h('select', { id: 'gen-pat' }, pats.map(p => h('option', { value: p.id, text: p.title })));
     const desc = h('div', { class: 'gen-desc' });
     const form = h('div', { class: 'prop-group' });
     const out = h('div', { class: 'gen-out' });
-    const btnHitung = h('button', { class: 'pri', text: 'Hitung' });
-    const btnPasang = h('button', { text: 'Pasang di kanvas' });
-    btnPasang.hidden = true;
+    const btnCalc = h('button', { class: 'pri', text: loc('Calculate') });
+    const btnPlace = h('button', { text: loc('Place on canvas') });
+    btnPlace.hidden = true;
 
     const modal = h('div', { id: 'gen-modal', hidden: '' },
-      h('div', { class: 'modal-box', role: 'dialog', 'aria-label': 'Pembuat rangkaian' },
+      h('div', { class: 'modal-box', role: 'dialog', 'aria-label': loc('Circuit generator') },
         h('div', { class: 'modal-header' },
-          h('h3', { text: 'Pembuat Rangkaian' }),
-          h('button', { text: '✕', 'aria-label': 'Tutup', style: 'border:none;background:transparent;font-size:16px', onclick: () => { modal.hidden = true; } })),
+          h('h3', { text: loc('Circuit Generator') }),
+          h('button', { text: '✕', 'aria-label': loc('Close'), style: 'border:none;background:transparent;font-size:16px', onclick: () => { modal.hidden = true; } })),
         h('div', { class: 'modal-body' },
-          h('div', { class: 'gen-row' }, h('label', { for: 'gen-pat', text: 'Pola rangkaian' }), sel),
+          h('div', { class: 'gen-row' }, h('label', { for: 'gen-pat', text: loc('Circuit pattern') }), sel),
           desc, form,
-          h('div', { class: 'gen-actions' }, btnHitung, btnPasang),
+          h('div', { class: 'gen-actions' }, btnCalc, btnPlace),
           out)));
     modal.addEventListener('pointerdown', e => { if (e.target === modal) modal.hidden = true; });
     document.body.appendChild(modal);
@@ -100,52 +100,52 @@
       }));
       out.replaceChildren();
       last = null;
-      btnPasang.hidden = true;
+      btnPlace.hidden = true;
     }
 
-    function hitung() {
+    function calculate() {
       const pat = pats.find(p => p.id === sel.value);
       const params = {};
       pat.params.forEach(pr => { params[pr.id] = document.getElementById('gen-' + pr.id).value; });
       const g = GEN.generate(pat.id, params);
       out.replaceChildren();
       last = null;
-      btnPasang.hidden = true;
+      btnPlace.hidden = true;
       if (!g.ok) {
         out.append(h('div', { class: 'gen-warn', text: g.error }));
         return;
       }
       last = g;
-      btnPasang.hidden = false;
+      btnPlace.hidden = false;
       out.append(
         h('div', { class: 'gen-calc' }, g.calc.map(l => h('div', { text: l }))),
         h('table', null,
-          h('thead', null, h('tr', null, h('th', { text: 'Ref' }), h('th', { text: 'Komponen' }), h('th', { text: 'Nilai' }))),
+          h('thead', null, h('tr', null, h('th', { text: 'Ref' }), h('th', { text: loc('Component') }), h('th', { text: loc('Value') }))),
           h('tbody', null, g.parts.map(p => h('tr', null, h('td', { text: p.ref }), h('td', { text: p.name }), h('td', { text: p.value }))))),
         ...g.warnings.map(w => h('div', { class: 'gen-warn', text: w })),
-        h('div', { class: 'gen-note', text: 'Pola ini diuji otomatis di solver GetSimulated (nilai terukur harus cocok dengan perhitungan dan tidak ada komponen yang meledak) untuk beberapa contoh parameter. Parameter di luar contoh itu belum diuji satu per satu.' }));
+        h('div', { class: 'gen-note', text: loc('Each pattern is tested automatically in the GetSimulated solver (measured values must match the calculation and no component may explode) for several example parameter sets. Parameters outside those examples have not been tested one by one.') }));
     }
 
-    function pasang() {
+    function place() {
       if (!last) return;
       loadSpec(last.spec);
       modal.hidden = true;
-      note('Rangkaian "' + last.title + '" dipasang');
+      note(loc('Circuit "{title}" placed', { title: last.title }));
     }
 
     sel.addEventListener('change', renderForm);
-    btnHitung.addEventListener('click', hitung);
-    btnPasang.addEventListener('click', pasang);
+    btnCalc.addEventListener('click', calculate);
+    btnPlace.addEventListener('click', place);
     addEventListener('keydown', e => { if (e.key === 'Escape') modal.hidden = true; });
     renderForm();
 
-    // ---------- tombol di header ----------
-    const tombol = h('button', { id: 'btn-gen', title: 'Buat rangkaian otomatis dari rumus desain' },
-      h('span', { text: '✨' }), h('span', { text: 'Buat Rangkaian' }));
-    tombol.addEventListener('click', () => { modal.hidden = false; });
+    // ---------- header button ----------
+    const button = h('button', { id: 'btn-gen', title: loc('Generate a circuit automatically from design formulas') },
+      h('span', { text: '✨' }), h('span', { text: loc('Generate Circuit') }));
+    button.addEventListener('click', () => { modal.hidden = false; });
     const ex = document.getElementById('ex');
-    if (ex && ex.parentNode) ex.parentNode.insertBefore(tombol, ex);
+    if (ex && ex.parentNode) ex.parentNode.insertBefore(button, ex);
   } catch (e) {
-    console.warn('Pembuat rangkaian tidak aktif:', e);
+    console.warn('Circuit generator is not active:', e);
   }
 })();
