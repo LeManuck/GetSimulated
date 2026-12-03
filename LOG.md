@@ -6,6 +6,24 @@
 
 ---
 
+## 2026-12-03: Dropdown "Contoh rangkaian" disembunyikan, digantikan tombol "Buat Rangkaian" (Claude)
+**Permintaan** (pemilik repo): karena pembuat rangkaian sudah bisa dipakai, opsi contoh rangkaian tidak diperlukan lagi.
+
+**Dilakukan** (langsung ke `main`; file: `index.html`, `LOG.md`; tidak ada file JS atau CSS yang diubah)
+- `index.html`: `<select id="ex">` diberi `hidden` dan `style="display:none"`, dengan komentar penjelasan. Elemennya sengaja TIDAK dihapus: `app.js` mengisinya saat startup, dan menghapus elemen yang diacu kode bisa membuat startup gagal (error pada `null`). Menyembunyikan tidak berisiko dan bisa dibalikkan dengan menghapus dua atribut itu. `gen-ui.js` menyisipkan tombol "Buat Rangkaian" tepat sebelum elemen itu, sehingga posisinya di header tidak berubah.
+- Butir tips "Buat Rangkaian" di Bantuan ditambah daftar pola yang tersedia.
+- `EX` di `core.js` TIDAK diubah dan masih dipakai: kanvas awal memuat contoh pertama (LED + resistor) saat startup, sehingga layar tidak kosong.
+
+**Pengujian**
+- BELUM diuji di browser. Dibuat lewat konektor GitHub; dicek dengan membaca bahwa `hidden` dan `display:none` tidak memengaruhi `insertBefore` di `gen-ui.js` dan tidak mengubah kode yang mengisi `#ex`. Mohon cek: header tidak lagi menampilkan "Contoh rangkaian…", tombol "Buat Rangkaian" tetap muncul, kanvas awal tetap berisi rangkaian LED + resistor, dan console tanpa error.
+- Hasil CI Brain untuk PR pembuat rangkaian belum saya lihat; entri 2026-12-02 di bawah masih berlaku apa adanya (pembuat dan antarmukanya belum terbukti di browser).
+
+**Catatan / keterbatasan**
+- Yang hilang bagi pengguna: akses satu klik tanpa form ke lima contoh lama. Keenam pola pembuat mencakup semuanya (LED + resistor, pengisian RC, penyearah, saklar BC547, saklar BS170) plus pembagi tegangan, tetapi nilai komponennya dihitung dari parameter, jadi rangkaian yang dihasilkan bisa sedikit berbeda dari contoh lama (misalnya resistor dibulatkan ke deret E12).
+- Penghapusan penuh (dropdown, pengisiannya di `app.js`, dan kemungkinan `EX`) belum dilakukan; perlu membaca `app.js` dulu dan memastikan kanvas awal tidak bergantung pada `EX`.
+
+---
+
 ## 2026-12-02: Pembuat rangkaian (tanpa LLM) dengan 6 pola, diuji otomatis di solver; plus perapian brain (Claude)
 **Permintaan** (pemilik repo): arah ke depan adalah alat otomatis (pembuat rangkaian, lalu penempatan dan router PCB) yang dibuat sendiri, bukan bergantung pada LLM. Dimulai dari pembuat rangkaian; brain dirapikan sekalian. Pembagian peran: algoritma untuk hal yang harus pasti benar (rumus desain, verifikasi), LLM hanya untuk belajar dan, nanti, bahasa bebas.
 
@@ -46,7 +64,7 @@
 
 **Pengujian**
 - Dijalankan lewat workflow "Brain belajar" #3 oleh pemilik repo: Gemini utama kena 503, fallback ke `gemini-flash-lite-latest` berhasil, 3 topik dipelajari (Resistor 9 fakta, Kapasitor 6, Induktor 10), pack berisi 25 fakta dan 6/6 eksperimen lulus, hasil ter-commit dan ter-deploy otomatis. Nama model Groq baru belum tercoba karena Gemini sudah berhasil.
-- Catatan dari pemeriksaan `facts.json` setelah run itu: LLM mengisi `quantity` dengan nilai 0 dan satuan karangan, nama komponen bercampur bahasa (capacitor vs induktor), dan model utama yang kena 503 tetap dicoba ulang tiap topik; diperbaiki di entri teratas.
+- Catatan dari pemeriksaan `facts.json` setelah run itu: LLM mengisi `quantity` dengan nilai 0 dan satuan karangan, nama komponen bercampur bahasa (capacitor vs induktor), dan model utama yang kena 503 tetap dicoba ulang tiap topik; diperbaiki di entri 2026-12-02.
 
 **Catatan / keterbatasan**
 - Jatah gratis tetap kecil; `LLM_BUDGET` (bawaan 8) dan `MAX_TOPICS` (bawaan 3) di `learn.yml` mengaturnya. Dengan daftar model baru, satu topik bisa memakai sampai 4 percobaan (2 penyedia x 2 model) bila semua gagal.
