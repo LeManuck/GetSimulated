@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>GetSimulated - Simulator Rangkaian Elektronik</title>
+<title data-i18n="GetSimulated - Electronic Circuit Simulator">GetSimulated - Electronic Circuit Simulator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Simulator rangkaian elektronik berbasis web interaktif dengan MNA solver dan transient simulation.">
+<meta name="description" content="Interactive web-based electronic circuit simulator with an MNA solver and transient simulation.">
 <link rel="stylesheet" href="assets/css/style.css?v=20261201">
 </head>
 <body>
@@ -18,41 +18,42 @@
     </div>
     <div class="brand-info">
       <span class="brand-name">GetSimulated <span class="badge-ver">v1.12</span></span>
-      <span class="brand-sub">Simulator Rangkaian Elektronik</span>
+      <span class="brand-sub" data-i18n="Electronic Circuit Simulator">Electronic Circuit Simulator</span>
     </div>
   </div>
 
   <div class="sim-controls">
-    <button id="run" class="pri" title="Jalankan / Jeda Simulasi (Spasi)">
-      <span id="run-icon">⏸</span> <span id="run-label">Jeda</span>
+    <button id="run" class="pri" data-i18n-title="Run / Pause Simulation (Space)" title="Run / Pause Simulation (Space)">
+      <span id="run-icon">⏸</span> <span id="run-label">Pause</span>
     </button>
     <div class="sim-clock" id="clock-pill">
       <div class="dot"></div>
       <span id="clock-text">0.00s</span>
     </div>
-    <select id="dt" title="Resolusi Langkah Waktu (dt)">
-      <option value="1e-5">10µs (Lambat)</option>
-      <option value="1e-4" selected>100µs (Normal)</option>
-      <option value="1e-3">1ms (Cepat)</option>
+    <select id="dt" data-i18n-title="Time step resolution (dt)" title="Time step resolution (dt)">
+      <option value="1e-5" data-i18n="10µs (Slow)">10µs (Slow)</option>
+      <option value="1e-4" selected data-i18n="100µs (Normal)">100µs (Normal)</option>
+      <option value="1e-3" data-i18n="1ms (Fast)">1ms (Fast)</option>
     </select>
   </div>
 
   <div class="nav-actions">
-    <!-- Dropdown contoh disembunyikan: digantikan tombol "Buat Rangkaian" (gen-ui.js). Elemennya TETAP ada karena
-         app.js mengisinya saat startup dan memuat contoh pertama ke kanvas awal; hapus hanya bersama kodenya di app.js. -->
-    <select id="ex" title="Buka Rangkaian Contoh" hidden style="display:none">
-      <option value="">Contoh rangkaian…</option>
+    <!-- The examples dropdown is hidden: the "Generate Circuit" button (gen-ui.js) replaces it. The element must stay
+         because app.js fills it at startup and loads the first example onto the initial canvas; remove it only
+         together with that code in app.js. -->
+    <select id="ex" title="Open an example circuit" hidden style="display:none">
+      <option value="">Example circuits…</option>
     </select>
-    <button id="vw" title="Ganti Tampilan Fisik / Skematik">
+    <button id="vw" data-i18n-title="Toggle picture / schematic view" title="Toggle picture / schematic view">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-      <span id="vw-label">Gambar</span>
+      <span id="vw-label">Picture</span>
     </button>
-    <button id="th" title="Ganti Tema Terang/Gelap">
+    <button id="th" data-i18n-title="Toggle light / dark theme" title="Toggle light / dark theme">
       <svg id="th-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
       </svg>
     </button>
-    <button id="btn-help" title="Pintasan Keyboard & Bantuan">?</button>
+    <button id="btn-help" data-i18n-title="Keyboard shortcuts & help" title="Keyboard shortcuts & help">?</button>
   </div>
 </header>
 
@@ -60,12 +61,12 @@
   <!-- LEFT TOOLBAR / DOCK -->
   <aside id="tb">
     <div class="tb-sec">
-      <div class="sec-title">Alat Kerja</div>
+      <div class="sec-title" data-i18n="Tools">Tools</div>
       <div class="tool-grid" id="main-tools"></div>
     </div>
 
     <div class="tb-sec" style="margin-top: 6px;">
-      <div class="sec-title">Komponen</div>
+      <div class="sec-title" data-i18n="Components">Components</div>
       <button class="pri" style="width: 100%; min-height: 40px; font-weight: 600;" onclick="pick(1)">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         Pick Parts
@@ -73,19 +74,19 @@
     </div>
 
     <div class="tb-sec" style="margin-top: 6px;">
-      <div class="sec-title">Terakhir Dipakai</div>
+      <div class="sec-title" data-i18n="Recently used">Recently used</div>
       <div id="rc" style="display: flex; flex-direction: column; gap: 4px;"></div>
     </div>
 
     <div class="tb-sec" style="margin-top: auto;">
-      <div class="sec-title">Proyek</div>
+      <div class="sec-title" data-i18n="Project">Project</div>
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-        <button onclick="undo()" title="Undo langkah sebelumnya (Ctrl+Z)">↶ Undo</button>
-        <button onclick="redo()" title="Redo langkah setelahnya (Ctrl+Y)">↷ Redo</button>
-        <button onclick="save()" title="Simpan ke browser">⇩ Simpan</button>
-        <button onclick="load()" title="Muat dari browser">⇧ Muat</button>
+        <button onclick="undo()" data-i18n-title="Undo the previous step (Ctrl+Z)" title="Undo the previous step (Ctrl+Z)">↶ Undo</button>
+        <button onclick="redo()" data-i18n-title="Redo the next step (Ctrl+Y)" title="Redo the next step (Ctrl+Y)">↷ Redo</button>
+        <button onclick="save()" data-i18n-title="Save in the browser" title="Save in the browser" data-i18n="⇩ Save">⇩ Save</button>
+        <button onclick="load()" data-i18n-title="Load from the browser" title="Load from the browser" data-i18n="⇧ Load">⇧ Load</button>
       </div>
-      <button onclick="build();note('Simulasi direset')" style="width: 100%; margin-top: 6px;" title="Reset rangkaian (komponen rusak diganti baru)">⟲ Reset Simulasi</button>
+      <button onclick="build();note(loc('Simulation reset'))" style="width: 100%; margin-top: 6px;" data-i18n-title="Reset the circuit (failed components are replaced with new ones)" title="Reset the circuit (failed components are replaced with new ones)" data-i18n="⟲ Reset Simulation">⟲ Reset Simulation</button>
     </div>
   </aside>
 
@@ -94,9 +95,9 @@
     <canvas id="cv"></canvas>
     <div id="st"></div>
     <div class="zm">
-      <button onclick="zoom(1.2)" title="Perbesar (+)">+</button>
-      <button onclick="zoom(0.83)" title="Perkecil (−)">−</button>
-      <button onclick="V.z=1;V.x=V.y=0" title="Reset Tampilan (Tengah)">⌂</button>
+      <button onclick="zoom(1.2)" data-i18n-title="Zoom in (+)" title="Zoom in (+)">+</button>
+      <button onclick="zoom(0.83)" data-i18n-title="Zoom out (−)" title="Zoom out (−)">−</button>
+      <button onclick="V.z=1;V.x=V.y=0" data-i18n-title="Reset view (centre)" title="Reset view (centre)">⌂</button>
     </div>
   </section>
 
@@ -107,7 +108,7 @@
       <div class="card-header">
         <span class="card-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          Osiloskop Digital
+          <span data-i18n="Digital Oscilloscope">Digital Oscilloscope</span>
         </span>
         <span id="dso-comp-badge" style="font-size: 11px; color: var(--mu);">-</span>
       </div>
@@ -125,25 +126,25 @@
           <select id="sc-vdiv"></select>
           <label for="sc-tdiv">Time/div</label>
           <select id="sc-tdiv"></select>
-          <label for="sc-mode">Pemicu</label>
+          <label for="sc-mode" data-i18n="Trigger">Trigger</label>
           <select id="sc-mode">
             <option value="auto">Auto</option>
             <option value="normal">Normal</option>
             <option value="single">Single</option>
           </select>
-          <label for="sc-edge">Tepi</label>
+          <label for="sc-edge" data-i18n="Edge">Edge</label>
           <select id="sc-edge">
-            <option value="0">Naik ↑</option>
-            <option value="1">Turun ↓</option>
+            <option value="0" data-i18n="Rising ↑">Rising ↑</option>
+            <option value="1" data-i18n="Falling ↓">Falling ↓</option>
           </select>
         </div>
         <div class="sc-slider">
-          <label for="sc-lv">Level</label>
+          <label for="sc-lv" data-i18n="Level">Level</label>
           <input type="range" id="sc-lv" min="-4" max="4" step="0.05" value="0">
           <span id="sc-lv-v">0V</span>
         </div>
         <div class="sc-slider">
-          <label for="sc-pos">Posisi Y</label>
+          <label for="sc-pos" data-i18n="Y position">Y position</label>
           <input type="range" id="sc-pos" min="-4" max="4" step="0.1" value="0">
           <span id="sc-pos-v">0 div</span>
         </div>
@@ -162,12 +163,12 @@
     <div class="modal-header">
       <h3>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        Pilih Komponen (Part Picker)
+        <span data-i18n="Pick Component (Part Picker)">Pick Component (Part Picker)</span>
       </h3>
       <button onclick="pick(0)" style="border:none; background:transparent; font-size:16px;">✕</button>
     </div>
     <div class="modal-body">
-      <input id="q" placeholder="Cari: resistor, LED, dioda, transistor, 2N3904, IRF540, baterai, saklar…" autocomplete="off">
+      <input id="q" data-i18n-ph="Search: resistor, LED, diode, transistor, 2N3904, IRF540, battery, switch…" placeholder="Search: resistor, LED, diode, transistor, 2N3904, IRF540, battery, switch…" autocomplete="off">
       <div id="cc" class="chips-bar"></div>
       <div id="pl"></div>
     </div>
@@ -178,43 +179,47 @@
 <div id="modal-help" hidden>
   <div class="modal-box" style="max-width: 480px;">
     <div class="modal-header">
-      <h3>Bantuan</h3>
+      <h3 data-i18n="Help">Help</h3>
       <button onclick="$('#modal-help').hidden=true" style="border:none; background:transparent; font-size:16px;">✕</button>
     </div>
     <div class="modal-body">
       <table class="shortcut-table">
-        <tr><td><kbd>V</kbd></td><td>Alat Pilih</td></tr>
-        <tr><td><kbd>R</kbd></td><td>Putar komponen</td></tr>
-        <tr><td><kbd>Delete</kbd></td><td>Hapus yang terpilih</td></tr>
-        <tr><td><kbd>Spasi</kbd></td><td>Jalankan / jeda simulasi</td></tr>
+        <tr><td><kbd>V</kbd></td><td data-i18n="Select tool">Select tool</td></tr>
+        <tr><td><kbd>R</kbd></td><td data-i18n="Rotate component">Rotate component</td></tr>
+        <tr><td><kbd>Delete</kbd></td><td data-i18n="Delete selection">Delete selection</td></tr>
+        <tr><td><kbd data-i18n="Space">Space</kbd></td><td data-i18n="Run / pause simulation">Run / pause simulation</td></tr>
         <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
         <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Redo</td></tr>
-        <tr><td><kbd>Esc</kbd></td><td>Tutup atau batalkan</td></tr>
-        <tr><td><kbd>Scroll</kbd></td><td>Zoom kanvas</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td data-i18n="Close or cancel">Close or cancel</td></tr>
+        <tr><td><kbd>Scroll</kbd></td><td data-i18n="Zoom canvas">Zoom canvas</td></tr>
       </table>
       <div class="guide-box">
-        <strong>Tips:</strong>
+        <strong data-i18n="Tips:">Tips:</strong>
         <ul class="guide-list">
-          <li><b>Kabel:</b> seret dari pin satu komponen ke pin komponen lain.</li>
-          <li><b>Menekuk kabel:</b> klik kabelnya, lalu seret titik di tengah garis. Seret ujung kabel untuk memindahkannya ke pin lain.</li>
-          <li><b>Nama pin:</b> tekan sebuah pin untuk melihat namanya (misalnya + / − , Anoda / Katoda, atau Basis / Kolektor / Emitor).</li>
-          <li><b>Menghapus:</b> pilih komponen atau kabel, lalu tekan Delete.</li>
-          <li><b>Osiloskop:</b> pilih komponen untuk melihat tegangannya. Tekan Autoset agar skala menyesuaikan sinyal.</li>
-          <li><b>Transistor:</b> satu komponen untuk semua jenis. Pilih komponennya, lalu ganti <b>Kode</b> (2N3904, BC547, TIP31C, 2N7000, IRF540N, dan lainnya) di panel kanan. Jenis (NPN/PNP/MOSFET), kemasan (TO-92/TO-220), urutan kaki, dan parameternya mengikuti komponen aslinya.</li>
-          <li><b>Panas dan ledakan:</b> pilih komponen untuk melihat suhunya. Korsleting, LED tanpa resistor, atau kapasitor terbalik membuatnya panas lalu meledak. Perbaiki rangkaian, lalu tekan Reset Simulasi.</li>
-          <li><b>Buat Rangkaian:</b> tombol di header menghitung nilai komponen dari rumus desain (misalnya resistor untuk LED) lalu memasang rangkaiannya di kanvas. Pola yang tersedia: LED + resistor, pembagi tegangan, pengisian RC, saklar BC547, saklar BS170, dan penyearah.</li>
+          <li data-i18n-html="<b>Wires:</b> drag from one component's pin to another component's pin."></li>
+          <li data-i18n-html="<b>Bending a wire:</b> click the wire, then drag the point in the middle of a segment. Drag a wire end to move it to another pin."></li>
+          <li data-i18n-html="<b>Pin names:</b> press a pin to see its name (for example + / −, Anode / Cathode, or Base / Collector / Emitter)."></li>
+          <li data-i18n-html="<b>Deleting:</b> select a component or wire, then press Delete."></li>
+          <li data-i18n-html="<b>Oscilloscope:</b> select a component to see its voltage. Press Autoset so the scale fits the signal."></li>
+          <li data-i18n-html="<b>Transistor:</b> one component for every kind. Select it, then change the <b>Code</b> (2N3904, BC547, TIP31C, 2N7000, IRF540N and more) in the right panel. The kind (NPN/PNP/MOSFET), package (TO-92/TO-220), leg order and parameters follow the real part."></li>
+          <li data-i18n-html="<b>Heat and explosions:</b> select a component to see its temperature. A short circuit, an LED without a resistor, or a reversed capacitor makes it hot and then it explodes. Fix the circuit, then press Reset Simulation."></li>
+          <li data-i18n-html="<b>Generate Circuit:</b> the header button calculates component values from design formulas (for example the resistor for an LED) and places the circuit on the canvas. Available patterns: LED + resistor, voltage divider, RC charging, BC547 switch, BS170 switch and rectifier."></li>
         </ul>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Urutan wajib: core (data + solver) -> scope -> editor -> app (UI + boot). Pembuat rangkaian dimuat paling akhir. -->
-<script src="assets/js/core.js?v=20261201"></script>
-<script src="assets/js/scope.js?v=20261201"></script>
-<script src="assets/js/editor.js?v=20261201"></script>
-<script src="assets/js/app.js?v=20261201"></script>
-<script src="assets/js/generator.js?v=20261202"></script>
-<script src="assets/js/gen-ui.js?v=20261202"></script>
+<!-- Required load order: i18n -> language dictionary -> parts -> core (tables + solver) -> scope -> editor -> app (UI + boot).
+     The circuit generator is loaded last. -->
+<script src="assets/js/i18n.js?v=20261204"></script>
+<script src="assets/js/lang-id.js?v=20261204"></script>
+<script src="assets/js/parts.js?v=20261204"></script>
+<script src="assets/js/core.js?v=20261204"></script>
+<script src="assets/js/scope.js?v=20261204"></script>
+<script src="assets/js/editor.js?v=20261204"></script>
+<script src="assets/js/app.js?v=20261204"></script>
+<script src="assets/js/generator.js?v=20261204"></script>
+<script src="assets/js/gen-ui.js?v=20261204"></script>
 </body>
 </html>
