@@ -38,7 +38,9 @@
   </div>
 
   <div class="nav-actions">
-    <select id="ex" title="Buka Rangkaian Contoh">
+    <!-- Dropdown contoh disembunyikan: digantikan tombol "Buat Rangkaian" (gen-ui.js). Elemennya TETAP ada karena
+         app.js mengisinya saat startup dan memuat contoh pertama ke kanvas awal; hapus hanya bersama kodenya di app.js. -->
+    <select id="ex" title="Buka Rangkaian Contoh" hidden style="display:none">
       <option value="">Contoh rangkaian…</option>
     </select>
     <button id="vw" title="Ganti Tampilan Fisik / Skematik">
@@ -200,7 +202,7 @@
           <li><b>Osiloskop:</b> pilih komponen untuk melihat tegangannya. Tekan Autoset agar skala menyesuaikan sinyal.</li>
           <li><b>Transistor:</b> satu komponen untuk semua jenis. Pilih komponennya, lalu ganti <b>Kode</b> (2N3904, BC547, TIP31C, 2N7000, IRF540N, dan lainnya) di panel kanan. Jenis (NPN/PNP/MOSFET), kemasan (TO-92/TO-220), urutan kaki, dan parameternya mengikuti komponen aslinya.</li>
           <li><b>Panas dan ledakan:</b> pilih komponen untuk melihat suhunya. Korsleting, LED tanpa resistor, atau kapasitor terbalik membuatnya panas lalu meledak. Perbaiki rangkaian, lalu tekan Reset Simulasi.</li>
-          <li><b>Buat Rangkaian:</b> tombol di header menghitung nilai komponen dari rumus desain (misalnya resistor untuk LED) lalu memasang rangkaiannya di kanvas.</li>
+          <li><b>Buat Rangkaian:</b> tombol di header menghitung nilai komponen dari rumus desain (misalnya resistor untuk LED) lalu memasang rangkaiannya di kanvas. Pola yang tersedia: LED + resistor, pembagi tegangan, pengisian RC, saklar BC547, saklar BS170, dan penyearah.</li>
         </ul>
       </div>
     </div>
