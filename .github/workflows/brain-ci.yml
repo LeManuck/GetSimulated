@@ -1,16 +1,16 @@
-# Memastikan solver headless dan lab eksperimen brain masih lulus. Tidak butuh secret apa pun.
-name: Brain CI
+# Verifies that the headless solver and the experiment lab still pass. Needs no secrets.
+name: Simulator CI
 
 on:
   push:
     paths:
       - 'brain/**'
-      - 'assets/js/core.js'
+      - 'assets/js/**'
       - '.github/workflows/brain-ci.yml'
   pull_request:
     paths:
       - 'brain/**'
-      - 'assets/js/core.js'
+      - 'assets/js/**'
       - '.github/workflows/brain-ci.yml'
   workflow_dispatch:
 
@@ -19,13 +19,15 @@ permissions:
 
 jobs:
   smoke:
-    name: Smoke test simulator headless
+    name: Headless simulator smoke test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Jalankan eksperimen
+      - name: Syntax check browser scripts
+        run: for f in assets/js/*.js; do node --check "$f" || exit 1; done
+      - name: Run experiments
         working-directory: brain
         run: node src/smoke.js

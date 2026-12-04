@@ -1,24 +1,24 @@
-# Brain belajar terjadwal: smoke test solver, belajar dari sumber web, commit hasilnya, lalu memicu deploy ulang.
-# Secret opsional (Settings > Secrets and variables > Actions): GEMINI_API_KEY, GROQ_API_KEY.
-# Tanpa secret, workflow tetap jalan (hanya menjalankan eksperimen).
-# Catatan: commit oleh GITHUB_TOKEN TIDAK memicu workflow lain, jadi deploy dipicu manual lewat `gh workflow run`.
-name: Brain belajar
+# Scheduled knowledge update: solver smoke test, collect facts from public sources, commit the result, redeploy.
+# Optional secrets (Settings > Secrets and variables > Actions): GEMINI_API_KEY, GROQ_API_KEY.
+# Without secrets the workflow still runs (it only executes the experiments).
+# Note: commits made with GITHUB_TOKEN do NOT trigger other workflows, so the deploy is started explicitly with `gh workflow run`.
+name: Knowledge update
 
 on:
   schedule:
-    - cron: '17 3 * * *' # tiap hari 03:17 UTC
+    - cron: '17 3 * * *' # daily at 03:17 UTC
   workflow_dispatch:
 
 permissions:
-  contents: write # commit knowledge pack
-  actions: write  # memicu deploy.yml
+  contents: write # commit the knowledge pack
+  actions: write  # trigger deploy.yml
 
 concurrency:
-  group: brain
+  group: knowledge
   cancel-in-progress: false
 
 jobs:
-  learn:
+  update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -27,11 +27,11 @@ jobs:
         with:
           node-version: 20
 
-      - name: Smoke test solver headless
+      - name: Headless simulator smoke test
         working-directory: brain
         run: node src/smoke.js
 
-      - name: Belajar
+      - name: Collect facts
         working-directory: brain
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -40,21 +40,21 @@ jobs:
           LLM_BUDGET: '8'
         run: node src/learn.js
 
-      - name: Commit hasil belajar
+      - name: Commit results
         id: commit
         run: |
-          git config user.name "getsimulated-brain[bot]"
-          git config user.email "brain-bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add brain/data assets/knowledge
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "brain: perbarui knowledge pack"
+            git commit -m "chore(data): refresh knowledge pack"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Deploy ulang ke InfinityFree
+      - name: Redeploy to InfinityFree
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}

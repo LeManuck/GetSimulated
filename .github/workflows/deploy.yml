@@ -1,12 +1,12 @@
-# Deploy otomatis ke InfinityFree lewat FTP setiap ada push ke main.
-# Butuh tiga Repository secret: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-# (Settings > Secrets and variables > Actions). Detail FTP ada di panel InfinityFree > Manage > FTP Details.
-name: Deploy ke InfinityFree
+# Automatic deploy to InfinityFree over FTP on every push to main.
+# Needs three repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# (Settings > Secrets and variables > Actions). FTP details are in the InfinityFree panel > Manage > FTP Details.
+name: Deploy to InfinityFree
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: # tombol "Run workflow" di tab Actions
+  workflow_dispatch: # "Run workflow" button in the Actions tab
 
 concurrency:
   group: deploy
@@ -14,15 +14,15 @@ concurrency:
 
 jobs:
   deploy:
-    name: Upload lewat FTP
+    name: Upload over FTP
     runs-on: ubuntu-latest
     steps:
-      - name: Ambil kode terbaru
+      - name: Check out the latest code
         uses: actions/checkout@v4
 
-      - name: Upload ke InfinityFree
+      - name: Upload to InfinityFree
         id: ftp1
-        continue-on-error: true # FTP InfinityFree kadang gagal sesaat, lihat langkah coba ulang di bawah
+        continue-on-error: true # InfinityFree FTP sometimes fails briefly; see the retry steps below
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -39,11 +39,11 @@ jobs:
             README.md
             LOG.md
 
-      - name: Tunggu sebelum coba ulang
+      - name: Wait before retrying
         if: steps.ftp1.outcome == 'failure'
         run: sleep 20
 
-      - name: Coba ulang upload
+      - name: Retry upload
         if: steps.ftp1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:

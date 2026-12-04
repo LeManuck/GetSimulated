@@ -1,5 +1,5 @@
-// GetSimulated: editor. Interaksi kanvas (zoom, geser, pilih, kabel), undo/redo, simpan/muat, dan pintasan keyboard.
-// Memakai variabel global dari core.js dan scope.js.
+// GetSimulated: editor. Canvas interaction (zoom, pan, select, wires), undo/redo, save/load and keyboard shortcuts.
+// Uses globals from core.js and scope.js.
 
 const dseg = (px, py, x1, y1, x2, y2) => {
   const dx = x2 - x1, dy = y2 - y1, l = dx * dx + dy * dy;
@@ -7,8 +7,8 @@ const dseg = (px, py, x1, y1, x2, y2) => {
   return Math.hypot(px - x1 - t * dx, py - y1 - t * dy);
 };
 
-// Garis-garis kaki dan badan transistor (koordinat lokal dalam piksel, sebelum diputar) untuk deteksi klik;
-// cukup lebar untuk kemasan TO-92 maupun TO-220
+// Leg and body lines of a transistor (local coordinates in pixels, before rotation) used for hit testing;
+// wide enough for both the TO-92 and TO-220 packages
 const HIT3 = [[0, -24, 40, -24], [0, 0, 40, 0], [0, 24, 40, 24], [62, -34, 62, 34], [44, 0, 100, 0]];
 
 const hit = (px, py) => S.comps.find(c => {
@@ -54,7 +54,7 @@ function setTool(t) {
   ui();
 }
 
-// Pegangan kabel terpilih: ujung 1/2 (pin), titik tekuk, dan titik tengah tiap garis lurus
+// Handles of the selected wire: end 1/2 (pins), bend points, and the midpoint of every straight segment
 const R_END = 11, R_MID = 9;
 function wireHandle(px, py) {
   const L = S.links[S.sw];
@@ -76,7 +76,7 @@ cv.addEventListener('pointerdown', e => {
   const gy = Math.round(py / G);
   S.ptag = null;
 
-  // Mode menaruh komponen (setelah Pick Parts)
+  // Placement mode (after Pick Parts)
   if (S.tool != 'sel') {
     snap();
     const c = { id: ++S.nid, t: S.tool, x: gx, y: gy, r: S.rot, val: S.pv ?? T[S.tool].v, f: T[S.tool].f, on: true, ct: dct(S.tool) };
@@ -88,7 +88,7 @@ cv.addEventListener('pointerdown', e => {
     return;
   }
 
-  // 0. Kabel terpilih: pegangan ujung / tekukan / titik tengah diutamakan
+  // 0. Selected wire: its end / bend / midpoint handles take priority
   if (S.sw != null) {
     const h = wireHandle(px, py);
     if (h) {
@@ -99,7 +99,7 @@ cv.addEventListener('pointerdown', e => {
     }
   }
 
-  // 1. Tekan di pin komponen -> tampilkan nama pin dan mulai tarik kabel baru
+  // 1. Press on a component pin -> show the pin name and start dragging a new wire
   const th = near(px, py);
   if (th) {
     S.sel = null;
@@ -110,7 +110,7 @@ cv.addEventListener('pointerdown', e => {
     return;
   }
 
-  // 2. Tekan di komponen -> pilih dan siap digeser
+  // 2. Press on a component -> select it and get ready to drag
   const c = hit(px, py);
   if (c) {
     const chg = c !== S.sel;
@@ -122,7 +122,7 @@ cv.addEventListener('pointerdown', e => {
     return;
   }
 
-  // 3. Tekan di kabel -> pilih; area kosong -> geser tampilan
+  // 3. Press on a wire -> select it; empty area -> pan the view
   const w = S.wires.find(w => dseg(px, py, w[0][0] * G, w[0][1] * G, w[1][0] * G, w[1][1] * G) < 10);
   S.sel = null;
   S.sw = w ? w[2] : null;
@@ -148,7 +148,7 @@ addEventListener('pointermove', e => {
     }
     return;
   }
-  // Menggeser ujung kabel: pratinjau rute otomatis ke pin tujuan
+  // Dragging a wire end: preview the automatic route to the target pin
   const we = S.we;
   if (we) {
     const [px, py] = wp(e);
@@ -164,7 +164,7 @@ addEventListener('pointermove', e => {
     }
     return;
   }
-  // Menyeret titik tengah: sisipkan titik tekuk baru lalu lanjut menggesernya
+  // Dragging a midpoint: insert a new bend point and keep dragging it
   const wm = S.wm;
   if (wm) {
     const [px, py] = wp(e);
@@ -178,7 +178,7 @@ addEventListener('pointermove', e => {
     S.wm = null;
     return;
   }
-  // Menggeser titik tekuk
+  // Dragging a bend point
   const wc = S.wc;
   if (wc) {
     const [px, py] = wp(e);
@@ -211,18 +211,18 @@ addEventListener('pointermove', e => {
 });
 
 addEventListener('pointerup', () => {
-  // Nama pin tetap terlihat sebentar setelah pin dilepas
+  // The pin name stays visible for a moment after the pin is released
   if (S.ptag && S.ptag.until === Infinity) S.ptag.until = performance.now() + 2500;
   const w = S.wd, we = S.we, wc = S.wc;
   S.wd = S.we = S.wc = S.wm = null;
   S.drag = S.pan = null;
 
-  // Kabel baru dari pin ke pin
+  // New wire from pin to pin
   if (w && w.tg) {
     const a = { c: w.c.id, t: w.t };
     const b = w.tg.c != null ? { c: w.tg.c, t: w.tg.t } : { p: w.tg.p };
     const pa = lp(a), pb = lp(b);
-    if (K(pa) == K(pb)) { note('Sudah terhubung'); return; }
+    if (K(pa) == K(pb)) { note(loc('Already connected')); return; }
     snap();
     const id = ++S.nid;
     S.links[id] = { a, b };
@@ -231,12 +231,12 @@ addEventListener('pointerup', () => {
     S.sel = null;
     build();
     ui();
-    note('Kabel tersambung');
+    note(loc('Wire connected'));
   } else if (w) {
-    note('Lepas di pin komponen tujuan untuk menyambung');
+    note(loc('Release on the target component pin to connect'));
   }
 
-  // Ujung kabel dipindah ke pin lain: kabel diroute ulang otomatis
+  // Wire end moved to another pin: the wire is re-routed automatically
   if (we) {
     const L = S.links[we.lid];
     if (!L) return;
@@ -244,22 +244,22 @@ addEventListener('pointerup', () => {
       const spec = we.tg.c != null ? { c: we.tg.c, t: we.tg.t } : { p: we.tg.p };
       const key = we.end == 0 ? 'a' : 'b', old = L[key];
       const same = old.c != null ? (old.c == spec.c && old.t == spec.t) : (spec.c == null && old.p[0] == spec.p[0] && old.p[1] == spec.p[1]);
-      if (same) { note('Ujung kabel tetap di pin semula'); return; }
+      if (same) { note(loc('The wire end stays on its original pin')); return; }
       const trial = { a: L.a, b: L.b };
       trial[key] = spec;
-      if (K(lp(trial.a)) == K(lp(trial.b))) { note('Kedua ujung kabel tidak boleh di pin yang sama'); return; }
+      if (K(lp(trial.a)) == K(lp(trial.b))) { note(loc('Both wire ends cannot be on the same pin')); return; }
       snap();
       L[key] = spec;
       reroute([we.lid]);
       build();
       ui();
-      note('Kabel dipindah ke pin baru');
+      note(loc('Wire moved to the new pin'));
     } else {
-      note('Lepas di pin tujuan untuk memindah kabel');
+      note(loc('Release on the target pin to move the wire'));
     }
   }
 
-  // Titik tekuk selesai digeser: titik yang kembali lurus menyatu lagi
+  // Bend point finished dragging: a point that is straight again merges back
   if (wc) {
     const L = S.links[wc.lid];
     if (L && wc.s) {
@@ -287,11 +287,11 @@ const note = t => {
 function restore(j) {
   const o = JSON.parse(j);
   S.comps = o.c;
-  S.comps.forEach(migrate); // simpanan lama: transistor jenis U/M/N diubah menjadi 'Q' dengan kode komponen setara
+  S.comps.forEach(migrate); // old saves: transistor kinds U/M/N become 'Q' with the equivalent part code
   S.links = o.l || {};
   S.nid = Math.max(S.nid, o.n || 0);
   S.comps.forEach(c => { if (c.id == null) c.id = ++S.nid; });
-  // Simpanan lama: segmen kabel tunggal diubah menjadi tautan dengan ujung bebas
+  // Old saves: single wire segments become links with free ends
   (o.w || []).forEach(w => {
     if (w[2] == null || !S.links[w[2]]) {
       const id = ++S.nid;
@@ -321,9 +321,9 @@ function undo() {
     S.R.push(state());
     if (S.R.length > 50) S.R.shift();
     restore(S.U.pop());
-    note('Undo');
+    note(loc('Undo'));
   } else {
-    note('Tidak ada yang bisa di-undo');
+    note(loc('Nothing to undo'));
   }
 }
 
@@ -332,28 +332,28 @@ function redo() {
     S.U.push(state());
     if (S.U.length > 50) S.U.shift();
     restore(S.R.pop());
-    note('Redo');
+    note(loc('Redo'));
   } else {
-    note('Tidak ada yang bisa di-redo');
+    note(loc('Nothing to redo'));
   }
 }
 
 function save() {
   try {
     localStorage.setItem('getsim', state());
-    note('Rangkaian tersimpan di browser');
+    note(loc('Circuit saved in the browser'));
   } catch (e) {
-    note('Gagal menyimpan');
+    note(loc('Save failed'));
   }
 }
 
 function load() {
   try {
     const j = localStorage.getItem('getsim');
-    if (j) { snap(); restore(j); note('Rangkaian berhasil dimuat'); }
-    else note('Belum ada simpanan');
+    if (j) { snap(); restore(j); note(loc('Circuit loaded')); }
+    else note(loc('No saved circuit yet'));
   } catch (e) {
-    note('Gagal memuat');
+    note(loc('Load failed'));
   }
 }
 
@@ -372,7 +372,7 @@ function del() {
     rebuildWires();
     build();
     ui();
-    note('Komponen dihapus');
+    note(loc('Component deleted'));
   } else if (S.sw != null) {
     snap();
     delete S.links[S.sw];
@@ -380,9 +380,9 @@ function del() {
     rebuildWires();
     build();
     ui();
-    note('Kabel dihapus');
+    note(loc('Wire deleted'));
   } else {
-    note('Pilih komponen atau kabel terlebih dahulu untuk dihapus');
+    note(loc('Select a component or wire to delete first'));
   }
 }
 

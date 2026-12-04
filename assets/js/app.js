@@ -1,24 +1,25 @@
-// GetSimulated: aplikasi. Toolbar, Pick Parts, panel Inspektor, gambar kanvas, loop simulasi, dan boot.
-// Dimuat paling akhir; memakai variabel global dari core.js, scope.js, dan editor.js.
+// GetSimulated: application. Toolbar, Pick Parts, inspector panel, canvas drawing, simulation loop and boot.
+// Loaded last; uses globals from i18n.js, core.js, scope.js and editor.js.
 
-// Render Tools (kabel dibuat dengan seret dari pin, jadi tidak ada alat Kabel)
+// Tools (wires are created by dragging from a pin, so there is no Wire tool)
 const TOOLS = [
-  ['sel', 'Pilih', 'V'],
-  ['rot', 'Putar', 'R'],
-  ['del', 'Hapus', 'Del']
+  ['sel', 'Select', 'V'],
+  ['rot', 'Rotate', 'R'],
+  ['del', 'Delete', 'Del']
 ];
 
 $('#main-tools').innerHTML = TOOLS.map(([k, n, kbd]) => {
+  n = loc(n);
   if (k == 'rot') {
-    return `<button class="tool-btn" onclick="rot()" title="Putar Komponen Terpilih (R)">${ico(k, 18)}<span>${n}</span><kbd>${kbd}</kbd></button>`;
+    return `<button class="tool-btn" onclick="rot()" title="${loc('Rotate selected component (R)')}">${ico(k, 18)}<span>${n}</span><kbd>${kbd}</kbd></button>`;
   }
   if (k == 'del') {
-    return `<button class="tool-btn" onclick="del()" title="Hapus Komponen / Kabel Terpilih (Del)">${ico(k, 18)}<span>${n}</span><kbd>${kbd}</kbd></button>`;
+    return `<button class="tool-btn" onclick="del()" title="${loc('Delete selected component / wire (Del)')}">${ico(k, 18)}<span>${n}</span><kbd>${kbd}</kbd></button>`;
   }
   return `<button class="tool-btn" data-k="${k}" onclick="setTool('${k}')" title="${n} (${kbd})">${ico(k, 18)}<span>${n}</span><kbd>${kbd}</kbd></button>`;
 }).join('');
 
-$('#ex').innerHTML = '<option value="">Contoh rangkaian…</option>' + EX.map((e, i) => `<option value="${i}">${e[0]}</option>`).join('');
+$('#ex').innerHTML = `<option value="">${loc('Example circuits…')}</option>` + EX.map((e, i) => `<option value="${i}">${e[0]}</option>`).join('');
 $('#ex').onchange = e => { if (e.target.value !== '') exm(+e.target.value); e.target.value = ''; };
 
 $('#dt').onchange = e => S.dt = +e.target.value;
@@ -33,7 +34,7 @@ $('#th').onclick = () => {
   d.dataset.theme = cur === 'dark' ? 'light' : 'dark';
 };
 
-// Kontrol osiloskop
+// Oscilloscope controls
 $('#sc-vdiv').innerHTML = VD.map(v => `<option value="${v}">${fmt(v, 'V')}</option>`).join('');
 $('#sc-tdiv').innerHTML = TD.map(v => `<option value="${v}">${fmt(v, 's')}</option>`).join('');
 $('#sc-vdiv').onchange = e => { SC.vdiv = +e.target.value; scopeUi(); };
@@ -49,59 +50,62 @@ $('#sc-run').onclick = () => {
 };
 $('#sc-auto').onclick = scopeAuto;
 
-const CATS = ['Semua', 'Daya', 'Pasif', 'Semikonduktor', 'Kontrol'];
+// Category keys are English identifiers; they are translated only when displayed
+const CATS = ['All', 'Power', 'Passive', 'Semiconductor', 'Control'];
 
-// Satukan varian LED dan Dioda menjadi 1 entri per komponen di daftar pemilihan; semua transistor juga 1 entri
-const PARTS = [
-  ['V', 'Baterai', 'Daya', 'baterai battery aki dc catu daya sumber tegangan power'],
-  ['A', 'Sumber AC', 'Daya', 'ac sinus generator listrik bolak balik power'],
-  ['G', 'GND', 'Daya', 'ground tanah referensi nol'],
-  ['R', 'Resistor', 'Pasif', 'hambatan ohm resistance'],
-  ['C', 'Kapasitor', 'Pasif', 'kondensator capacitor farad elco elektrolit electrolytic keramik ceramic tantalum film mylar mkt'],
-  ['L', 'Induktor', 'Pasif', 'kumparan inductor coil henry'],
-  ['D', 'LED', 'Semikonduktor', 'lampu led light diode emisi cahaya merah kuning hijau biru'],
-  ['J', 'Dioda', 'Semikonduktor', 'diode penyearah 1n4148 1n4007 schottky 1n5819 bat54'],
-  ['S', 'Saklar', 'Kontrol', 'switch tombol on off saklar switch'],
-  ['Q', 'Transistor', 'Semikonduktor', 'transistor bjt mosfet fet npn pnp n-channel p-channel 2n3904 2n3906 bc547 bc557 bc337 pn2222a tip31 tip32 2n7000 bs170 irlz44 irf540 irf9540 saklar penguat amplifier basis kolektor emitor gate drain source']
+// One picker entry per component kind: all LED colours and all diode codes live behind a single LED / Diode entry, and
+// every transistor behind a single Transistor entry. [kind, name, category, search keywords].
+// Search matches the displayed name and category, the English keywords and their translation.
+const PICKER = [
+  ['V', 'Battery', 'Power', 'battery dc power supply voltage source'],
+  ['A', 'AC source', 'Power', 'ac sine generator alternating power'],
+  ['G', 'GND', 'Power', 'ground reference zero'],
+  ['R', 'Resistor', 'Passive', 'resistance ohm resistance'],
+  ['C', 'Capacitor', 'Passive', 'capacitor farad electrolytic ceramic tantalum film mylar mkt'],
+  ['L', 'Inductor', 'Passive', 'coil inductor henry'],
+  ['D', 'LED', 'Semiconductor', 'light led diode emitting red yellow green blue'],
+  ['J', 'Diode', 'Semiconductor', 'diode rectifier 1n4148 1n4007 schottky 1n5819 bat54'],
+  ['S', 'Switch', 'Control', 'switch button on off'],
+  ['Q', 'Transistor', 'Semiconductor', 'transistor bjt mosfet fet npn pnp n-channel p-channel 2n3904 2n3906 bc547 bc557 bc337 pn2222a tip31 tip32 2n7000 bs170 irlz44 irf540 irf9540 switch amplifier base collector emitter gate drain source']
 ];
 
-let Q = '', CT = 'Semua';
+let Q = '', CT = 'All';
 
 function pick(o) {
   $('#pk').hidden = !o;
   if (o) {
     $('#q').value = Q = '';
-    CT = 'Semua';
+    CT = 'All';
     rp();
     setTimeout(() => $('#q').focus(), 50);
   }
 }
 
 function rp() {
-  $('#cc').innerHTML = CATS.map(c => `<button class="${c == CT ? 'on' : ''}" onclick="CT='${c}';rp()">${c}</button>`).join('');
+  $('#cc').innerHTML = CATS.map(c => `<button class="${c == CT ? 'on' : ''}" onclick="CT='${c}';rp()">${loc(c)}</button>`).join('');
   const q = Q.toLowerCase().trim();
-  const L = PARTS.map((p, i) => [p, i]).filter(([p]) => (CT == 'Semua' || p[2] == CT) && (!q || (p[1] + ' ' + p[2] + ' ' + p[3]).toLowerCase().includes(q)));
-  $('#pl').innerHTML = L.length ? L.map(([p, i]) => `
+  const list = PICKER.map((p, i) => [p, i]).filter(([p]) => (CT == 'All' || p[2] == CT) && (!q || (loc(p[1]) + ' ' + loc(p[2]) + ' ' + p[3] + ' ' + loc(p[3])).toLowerCase().includes(q)));
+  $('#pl').innerHTML = list.length ? list.map(([p, i]) => `
     <button class="part-card" onclick="usePart(${i})">
       ${ico(p[0], 24)}
       <div class="part-card-info">
-        <b>${p[1]}</b>
-        <small>${p[2]}</small>
+        <b>${loc(p[1])}</b>
+        <small>${loc(p[2])}</small>
       </div>
-    </button>`).join('') : '<p style="color:var(--mu); padding:10px;">Tidak ada komponen yang cocok.</p>';
+    </button>`).join('') : `<p style="color:var(--mu); padding:10px;">${loc('No matching components.')}</p>`;
 }
 
 function rcb() {
   $('#rc').innerHTML = S.rc.map(i => {
-    const p = PARTS[i];
-    return `<button class="part-recent-btn" onclick="usePart(${i})">${ico(p[0], 18)} <span>${p[1]}</span> <small>${p[2]}</small></button>`;
+    const p = PICKER[i];
+    return `<button class="part-recent-btn" onclick="usePart(${i})">${ico(p[0], 18)} <span>${loc(p[1])}</span> <small>${loc(p[2])}</small></button>`;
   }).join('');
 }
 
 function usePart(i) {
-  const p = PARTS[i];
+  const p = PICKER[i];
   S.tool = p[0];
-  S.pv = null; // Default value based on component
+  S.pv = null; // default value comes from the component kind
   S.wd = null;
   S.rc = [i, ...S.rc.filter(x => x != i)].slice(0, 4);
   pick(0);
@@ -116,21 +120,21 @@ $('#modal-help').onclick = e => { if (e.target.id == 'modal-help') $('#modal-hel
 $('#vw').onclick = () => { S.real = !S.real; ui(); };
 
 const pinName = e => {
-  if (e.c == null) return 'titik di kabel lain';
+  if (e.c == null) return loc('point on another wire');
   const c = cb(e.c);
   return c ? `${T[c.t].n} (${pinInfo(c, e.t)[0]})` : '?';
 };
 
-// Kelompok kode transistor di selector Inspektor
-const KG = [['npn', 'Transistor NPN'], ['pnp', 'Transistor PNP'], ['nmos', 'MOSFET N-channel'], ['pmos', 'MOSFET P-channel']];
+// Transistor code groups in the inspector selector
+const KG = [['npn', 'NPN transistor'], ['pnp', 'PNP transistor'], ['nmos', 'N-channel MOSFET'], ['pmos', 'P-channel MOSFET']];
 
 function ui() {
   document.querySelectorAll('#main-tools [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k == S.tool));
   $('#run-icon').textContent = S.run ? '⏸' : '▶';
-  $('#run-label').textContent = S.run ? 'Jeda' : 'Jalan';
+  $('#run-label').textContent = S.run ? loc('Pause') : loc('Run');
   $('#run').classList.toggle('pri', S.run);
   $('#clock-pill').classList.toggle('paused', !S.run);
-  $('#vw-label').textContent = S.real ? 'Gambar' : 'Skema';
+  $('#vw-label').textContent = S.real ? loc('Picture') : loc('Schematic');
 
   const c = S.sel, w = S.sw, p = $('#pn');
 
@@ -141,93 +145,93 @@ function ui() {
         <div class="card-header">
           <span class="card-title">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Panduan Cepat
+            ${loc('Quick Guide')}
           </span>
         </div>
         <div class="guide-box">
-          Tekan <strong>Pick Parts</strong> untuk memilih komponen, lalu klik di kanvas untuk menaruhnya.
+          ${loc('Press <strong>Pick Parts</strong> to choose a component, then click the canvas to place it.')}
           <ul class="guide-list">
-            <li><b>Tekan dan seret dari pin</b> (titik biru di ujung komponen) ke pin komponen lain untuk menyambung kabel.</li>
-            <li>Klik kabel untuk memilihnya: <b>seret titik tengah garis untuk menekuk</b>, atau seret ujungnya ke pin lain. Tekan <strong>Hapus (Del)</strong> untuk menghapus.</li>
-            <li>Rangkaian yang salah (korsleting, kapasitor terbalik, tanpa resistor) membuat komponen <b>panas lalu meledak</b>.</li>
-            <li>Pilih <b>Transistor</b> lalu ganti kodenya (2N3904, BC547, IRF540N, dan lainnya) di panel ini; urutan kaki dan kemasan mengikuti komponen aslinya.</li>
+            <li>${loc('<b>Press and drag from a pin</b> (the blue dot at the end of a component) to another component\'s pin to connect a wire.')}</li>
+            <li>${loc('Click a wire to select it: <b>drag the midpoint of a segment to bend it</b>, or drag its end to another pin. Press <strong>Delete (Del)</strong> to remove it.')}</li>
+            <li>${loc('A faulty circuit (short circuit, reversed capacitor, no resistor) makes components <b>overheat and explode</b>.')}</li>
+            <li>${loc('Choose <b>Transistor</b>, then change its code (2N3904, BC547, IRF540N and more) in this panel; leg order and package follow the real part.')}</li>
           </ul>
         </div>
       </div>`;
     return;
   }
 
-  // Selected Wire Inspector
+  // Selected wire inspector
   if (!c && w != null) {
-    $('#dso-comp-badge').textContent = 'Kabel';
-    const L = S.links[w];
+    $('#dso-comp-badge').textContent = loc('Wire');
+    const lk = S.links[w];
     p.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <span class="card-title">${ico('wire', 18)} Kabel Terpilih</span>
-          <span style="font-size:11px; padding:2px 8px; border-radius:999px; background:var(--ac-subtle); color:var(--ac); font-weight:600;">Kabel</span>
+          <span class="card-title">${ico('wire', 18)} ${loc('Selected Wire')}</span>
+          <span style="font-size:11px; padding:2px 8px; border-radius:999px; background:var(--ac-subtle); color:var(--ac); font-weight:600;">${loc('Wire')}</span>
         </div>
         <div class="guide-box">
-          ${L ? `Dari: <b>${pinName(L.a)}</b><br>Ke: <b>${pinName(L.b)}</b>` : 'Segmen kabel dari simpanan lama.'}
+          ${lk ? `${loc('From:')} <b>${pinName(lk.a)}</b><br>${loc('To:')} <b>${pinName(lk.b)}</b>` : loc('Wire segment from an old save.')}
           <small style="color:var(--mu); display:block; margin-top:8px;">
-            Seret titik di tengah garis untuk menekuk kabel. Seret ujung kabel ke pin lain untuk memindahkannya.
+            ${loc('Drag the point in the middle of a segment to bend the wire. Drag a wire end to another pin to move it.')}
           </small>
         </div>
         <div style="margin-top:12px;">
           <button style="width:100%; border-color:var(--er); color:var(--er); font-weight:600;" onclick="del()">
-            Hapus Kabel (Del)
+            ${loc('Delete Wire (Del)')}
           </button>
         </div>
       </div>`;
     return;
   }
 
-  // Selected Component Inspector
+  // Selected component inspector
   const t = T[c.t];
   $('#dso-comp-badge').textContent = c.t == 'Q' ? tp(c) === TR[c.ct] ? c.ct : TR_DEF : t.n;
-  const labelPreset = c.t == 'D' ? 'Warna LED' : c.t == 'J' ? 'Tipe Dioda' : 'Nilai Preset';
+  const labelPreset = c.t == 'D' ? loc('LED colour') : c.t == 'J' ? loc('Diode type') : loc('Preset value');
 
   let h = `
     <div class="card">
       <div class="card-header">
         <span class="card-title">${ico(c.t, 18)} ${t.n}</span>
-        <span style="font-size:11px; padding:2px 8px; border-radius:999px; background:var(--ac-subtle); color:var(--ac); font-weight:600;">Terpilih</span>
+        <span style="font-size:11px; padding:2px 8px; border-radius:999px; background:var(--ac-subtle); color:var(--ac); font-weight:600;">${loc('Selected')}</span>
       </div>`;
 
   if (c.dead) {
-    h += `<div class="dead-box"><b>💥 Komponen rusak</b><br>${t.n} ${c.t == 'Q' ? c.ct + ' ' : ''}${c.why}.<br>Perbaiki rangkaian, lalu tekan <b>Reset Simulasi</b>.</div>`;
+    h += `<div class="dead-box"><b>${loc('💥 Component failed')}</b><br>${t.n} ${c.t == 'Q' ? c.ct + ' ' : ''}${c.why}.<br>${loc('Fix the circuit, then press <b>Reset Simulation</b>.')}</div>`;
   }
   h += '<div class="prop-group">';
 
   if (c.t == 'S') {
     h += `<button class="${c.on ? 'on' : ''}" style="width:100%; min-height:36px;" onclick="S.sel.on=!S.sel.on;ui()">
-            Status: ${c.on ? 'Tertutup (ON / Terhubung)' : 'Terbuka (OFF / Putus)'}
+            ${c.on ? loc('Status: Closed (ON / Connected)') : loc('Status: Open (OFF / Disconnected)')}
           </button>`;
   } else if (c.t == 'C') {
-    // Kapasitor: selector hanya untuk tipe; kapasitansi diketik manual (bawaan 10µF)
+    // Capacitor: the selector is only for the type; the capacitance is typed manually (default 10 µF)
     const ck = capKey(c);
     h += `<div class="prop-row">
-            <label>Tipe</label>
+            <label>${loc('Type')}</label>
             <select id="ctp">
               ${Object.keys(CAPT).map(k => `<option value="${k}" ${k == ck ? 'selected' : ''}>${CAPT[k].n}</option>`).join('')}
             </select>
           </div>
           <div class="prop-row">
-            <label>Kapasitansi</label>
-            <input id="iv" value="${fmt(c.val, '')}" placeholder="Contoh: 10u, 470n, 100p">
+            <label>${loc('Capacitance')}</label>
+            <input id="iv" value="${fmt(c.val, '')}" placeholder="${loc('Example: 10u, 470n, 100p')}">
             <span style="font-weight:600; min-width:20px;">${t.u}</span>
           </div>`;
   } else if (c.t == 'Q') {
-    // Transistor: pilih kode komponen nyata; jenis, kemasan, urutan kaki, dan parameter mengikuti kodenya
+    // Transistor: pick a real part code; kind, package, leg order and parameters follow the code
     const P = tp(c), key = TR[c.ct] ? c.ct : TR_DEF;
     h += `<div class="prop-row">
-            <label>Kode</label>
+            <label>${loc('Code')}</label>
             <select id="qtp">
-              ${KG.map(([k, n]) => `<optgroup label="${n}">${Object.keys(TR).filter(x => TR[x].k == k).map(x => `<option value="${x}" ${x == key ? 'selected' : ''}>${x}</option>`).join('')}</optgroup>`).join('')}
+              ${KG.map(([k, n]) => `<optgroup label="${loc(n)}">${Object.keys(TR).filter(x => TR[x].k == k).map(x => `<option value="${x}" ${x == key ? 'selected' : ''}>${x}</option>`).join('')}</optgroup>`).join('')}
             </select>
           </div>
           <div class="temp-note" style="padding-left:0; margin:0;">
-            ${P.d}.<br>Kemasan ${P.pk == 'TO220' ? 'TO-220' : 'TO-92'} · kaki atas ke bawah: <b>${P.o.split('').join(' · ')}</b> · ${isB(c) ? 'hFE ' + P.bf : 'Vth ' + P.vt + ' V'}
+            ${P.d}.<br>${loc('Package')} ${P.pk == 'TO220' ? 'TO-220' : 'TO-92'} · ${loc('legs top to bottom:')} <b>${P.o.split('').join(' · ')}</b> · ${isB(c) ? 'hFE ' + P.bf : 'Vth ' + P.vt + ' V'}
           </div>`;
   } else if (c.t != 'G') {
     const m = t.p.includes(c.val);
@@ -235,17 +239,17 @@ function ui() {
             <label>${labelPreset}</label>
             <select id="sv">
               ${t.p.map((v, i) => `<option value="${v}" ${v == c.val ? 'selected' : ''}>${t.nm ? t.nm[i] + ' ' : ''}${fmt(v, t.u)}</option>`).join('')}
-              <option value="x" ${m ? '' : 'selected'}>Kustom</option>
+              <option value="x" ${m ? '' : 'selected'}>${loc('Custom')}</option>
             </select>
           </div>
           <div class="prop-row">
-            <label>Input Nilai</label>
-            <input id="iv" value="${fmt(c.val, '')}" placeholder="Contoh: 10k, 4.7u">
+            <label>${loc('Value input')}</label>
+            <input id="iv" value="${fmt(c.val, '')}" placeholder="${loc('Example: 10k, 4.7u')}">
             <span style="font-weight:600; min-width:20px;">${t.u}</span>
           </div>`;
     if (c.t == 'A') {
       h += `<div class="prop-row">
-              <label>Frekuensi</label>
+              <label>${loc('Frequency')}</label>
               <select id="fv">
                 ${t.fp.map(v => `<option value="${v}" ${v == c.f ? 'selected' : ''}>${fmt(v, 'Hz')}</option>`).join('')}
               </select>
@@ -253,10 +257,10 @@ function ui() {
     }
   }
 
-  // Indikator suhu kecil di dekat pengaturan nilai komponen (diperbarui tiap bingkai di loop())
+  // Small temperature indicator next to the value controls (updated every frame in loop())
   if (thp(c)) {
-    h += `<div class="temp-row" title="Suhu komponen">
-            <label>Suhu</label>
+    h += `<div class="temp-row" title="${loc('Component temperature')}">
+            <label>${loc('Temperature')}</label>
             <div class="temp-bar"><i id="tf"></i></div>
             <b id="tt">${Math.round(c.T ?? TAMB)}°C</b>
           </div>
@@ -267,20 +271,20 @@ function ui() {
   if (c.t != 'G') {
     h += `
       <div class="dmm-grid">
-        <div class="dmm-card"><small>Tegangan (V)</small><b id="rv">0V</b></div>
-        <div class="dmm-card"><small>Arus (I)</small><b id="ri">0A</b></div>
-        <div class="dmm-card"><small>Daya (P)</small><b id="rp">0W</b></div>
+        <div class="dmm-card"><small>${loc('Voltage (V)')}</small><b id="rv">0V</b></div>
+        <div class="dmm-card"><small>${loc('Current (I)')}</small><b id="ri">0A</b></div>
+        <div class="dmm-card"><small>${loc('Power (P)')}</small><b id="rp">0W</b></div>
       </div>`;
     if (is3(c)) {
-      // Transistor: tegangan dan arus di kartu adalah Vce / Ic atau Vds / Id; sisanya di baris ini
+      // Transistor: the card voltage and current are Vce / Ic or Vds / Id; the rest goes in this line
       h += '<div class="temp-note" id="tx" style="padding-left:0; margin:-6px 0 10px;"></div>';
     }
   }
 
   h += `
     <div style="display:flex; gap:6px; margin-top:10px;">
-      <button style="flex:1;" onclick="rot()" title="Putar 90° (R)">↻ Putar (R)</button>
-      <button style="flex:1; border-color:var(--er); color:var(--er); font-weight:600;" onclick="del()" title="Hapus (Del)">Hapus (Del)</button>
+      <button style="flex:1;" onclick="rot()" title="${loc('Rotate 90° (R)')}">${loc('↻ Rotate (R)')}</button>
+      <button style="flex:1; border-color:var(--er); color:var(--er); font-weight:600;" onclick="del()" title="${loc('Delete (Del)')}">${loc('Delete (Del)')}</button>
     </div>
   </div>`;
 
@@ -301,7 +305,7 @@ function ui() {
   }
   if ($('#fv')) $('#fv').onchange = e => { c.f = +e.target.value; ui(); };
   if ($('#ctp')) $('#ctp').onchange = e => { snap(); c.ct = e.target.value; ui(); };
-  // Mengganti kode transistor menggeser posisi kaki, jadi kabel yang menempel diroute ulang dan simulasi diulang
+  // Changing the transistor code moves the legs, so attached wires are re-routed and the simulation restarts
   if ($('#qtp')) $('#qtp').onchange = e => { snap(); c.ct = e.target.value; reroute(linksOf(c.id)); build(); ui(); };
 }
 
@@ -317,7 +321,7 @@ new ResizeObserver(fit).observe(sc);
 const LED = c => c.val >= 2.8 ? '77,163,255' : c.val >= 2.05 ? '67,224,107' : c.val >= 1.95 ? '255,200,30' : '255,59,59';
 const BC = ['#111', '#7a4a21', '#d32f2f', '#f57c00', '#fbc02d', '#2e7d32', '#1976d2', '#7b1fa2', '#808080', '#fff'];
 
-// Kepala panah (garis terbuka) dengan ujung di (x, y) menghadap arah (ux, uy); menambah ke path yang sedang dibuat
+// Open arrow head with its tip at (x, y) pointing in direction (ux, uy); appends to the path being built
 function arw(x, y, ux, uy) {
   const nx = -uy, ny = ux;
   cx.moveTo(x - ux * 9 + nx * 4.5, y - uy * 9 + ny * 4.5);
@@ -325,12 +329,12 @@ function arw(x, y, ux, uy) {
   cx.lineTo(x - ux * 9 - nx * 4.5, y - uy * 9 - ny * 4.5);
 }
 
-// Simbol skema transistor. Kaki fisik berderet (atas, tengah, bawah) menurut kode komponen, jadi simbol standar digambar
-// di sebelah kanan dan tiap pin disambung ke terminal yang sesuai lewat garis siku. Peran kaki dari atas ke bawah:
-// c = kontrol (B/G), u = sisi atas simbol (C/D), d = sisi bawah simbol (E/S).
-//   'ucd'  kontrol di tengah, C/D di atas  -> simbol standar
-//   'dcu'  kontrol di tengah, E/S di atas  -> simbol dicerminkan vertikal
-//   'cud'  kontrol di atas (mis. B-C-E atau G-D-S) -> simbol digeser ke atas, jalur C/D dan kontrol bersilangan satu kali
+// Transistor schematic symbol. The physical legs sit in a row (top, middle, bottom) according to the part code, so the
+// standard symbol is drawn on the right and each pin is joined to the matching terminal with right-angle lines.
+// Leg roles from top to bottom: c = control (B/G), u = upper side of the symbol (C/D), d = lower side (E/S).
+//   'ucd'  control in the middle, C/D on top  -> standard symbol
+//   'dcu'  control in the middle, E/S on top  -> symbol mirrored vertically
+//   'cud'  control on top (e.g. B-C-E or G-D-S) -> symbol shifted up, the C/D and control paths cross once
 function sch3(c) {
   const o = tp(c).o, role = ch => 'BG'.includes(ch) ? 'c' : 'CD'.includes(ch) ? 'u' : 'd';
   const r = role(o[0]) + role(o[1]) + role(o[2]);
@@ -386,7 +390,7 @@ function real(c, L, m) {
   const rr = (x, y, w, h, r, f) => {
     cx.beginPath(); cx.roundRect(x, y, w, h, r); cx.fillStyle = f; cx.fill();
   };
-  // Tulisan tegak (diputar balik) agar tetap terbaca saat komponen diputar
+  // Upright text (counter-rotated) so it stays readable when the component is rotated
   const up = (s, x, y, col, px) => {
     cx.save(); cx.translate(x, y); cx.rotate(-c.r * Math.PI / 2);
     cx.font = `bold ${px}px system-ui`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
@@ -424,22 +428,22 @@ function real(c, L, m) {
     const lbl = (s, x, col, px) => up(s, x, 0, col, px);
     const ck = capKey(c);
     if (ck == 'elco') {
-      // Elco: silinder biru, pita (−) di sisi pin 2, tanda (+) di sisi pin 1
+      // Electrolytic: blue cylinder, (−) stripe on the pin 2 side, (+) mark on the pin 1 side
       ld(m - 12, m + 12); rr(m - 12, -11, 24, 22, 4, '#1e3a8a'); cx.shadowBlur = 0;
       rr(m + 6, -11, 6, 22, [0, 4, 4, 0], '#cfd8e8');
       lbl('−', m + 9, '#1e3a8a', 11);
       lbl('+', m - 6, '#e2e8f0', 11);
     } else if (ck == 'cer') {
-      // Keramik: cakram oranye
+      // Ceramic: orange disc
       ld(m - 6, m + 6); rr(m - 6, -11, 12, 22, 6, '#e0a84a'); cx.shadowBlur = 0;
       rr(m - 3, -7, 2, 14, 1, 'rgba(255,255,255,.4)');
     } else if (ck == 'tan') {
-      // Tantalum: manik kuning, pita gelap dan tanda (+) di sisi pin 1
+      // Tantalum: yellow bead, dark stripe and (+) mark on the pin 1 side
       ld(m - 9, m + 9); rr(m - 9, -9, 18, 18, 7, '#f0b429'); cx.shadowBlur = 0;
       rr(m - 9, -9, 6, 18, [7, 0, 0, 7], '#3b2a05');
       lbl('+', m - 6, '#ffffff', 10);
     } else {
-      // Film / Mylar: kotak merah
+      // Film / Mylar: red box
       ld(m - 9, m + 9); rr(m - 9, -11, 18, 22, 3, '#d9452f'); cx.shadowBlur = 0;
       rr(m - 9, -11, 4, 22, [3, 0, 0, 3], 'rgba(255,255,255,.3)');
     }
@@ -462,10 +466,10 @@ function real(c, L, m) {
     cx.moveTo(m, 0); cx.lineTo(m + k, -12); cx.stroke();
     cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(m + k, -12, 3, 0, 7); cx.fill();
   } else if (t == 'Q') {
-    // Kemasan nyata. Tiga kaki logam sejajar berderet (atas, tengah, bawah; urutannya mengikuti kode komponen) masuk ke
-    // badan plastik hitam bertuliskan kode komponen.
-    //   TO-92 : badan sisi kaki datar dan ujung setengah bulat.
-    //   TO-220: badan kotak dengan pelat logam berlubang di ujungnya.
+    // Real package. Three parallel metal legs in a row (top, middle, bottom; order follows the part code) enter a black
+    // plastic body labelled with the part code.
+    //   TO-92 : body with a flat leg side and a half-round end.
+    //   TO-220: box body with a metal tab with a hole at the end.
     const t220 = tp(c).pk == 'TO220', code = TR[c.ct] ? c.ct : TR_DEF;
     cx.save(); cx.shadowBlur = 0; cx.strokeStyle = '#b6bcc8'; cx.lineWidth = 2.6; cx.lineCap = 'round';
     cx.beginPath();
@@ -515,7 +519,7 @@ function draw() {
     }
   }
 
-  // Wires (seluruh rute satu kabel tersorot bersama)
+  // Wires (the whole route of one wire is highlighted together)
   const sw = S.sw, dim = !!S.we;
   S.wires.forEach(w => {
     const isSel = sw != null && w[2] === sw;
@@ -538,7 +542,7 @@ function draw() {
     cx.globalAlpha = 1;
   });
 
-  // Pegangan kabel terpilih: ujung 1 & 2 (pin), titik tekuk, titik tengah tiap garis lurus
+  // Handles of the selected wire: ends 1 & 2 (pins), bend points, midpoint of every straight segment
   const SL = S.sw != null ? S.links[S.sw] : null;
   if (SL && SL.pts && !S.we) {
     const P = SL.pts, n = P.length;
@@ -566,10 +570,10 @@ function draw() {
     cx.translate(c.x * G, c.y * G);
     cx.rotate(c.r * Math.PI / 2);
 
-    // Pusat badan (untuk cahaya panas dan tanda rusak): transistor punya badan di sebelah kanan kaki
+    // Body centre (for the heat glow and the failed mark): a transistor's body is to the right of its legs
     const bm = is3(c) ? bmx(c) : m;
 
-    // Cahaya oranye di belakang komponen yang mulai panas (makin terang makin dekat batas rusak)
+    // Orange glow behind a component that is getting hot (brighter closer to the failure limit)
     const th = thp(c);
     const hh = th && !c.dead ? Math.min(1, Math.max(0, ((c.T ?? TAMB) - 55) / (th.Tmax - 55))) : 0;
     if (hh > 0) {
@@ -596,7 +600,7 @@ function draw() {
       cx.moveTo(2 * G, 0); cx.lineTo(L, 0);
     } else if (c.t == 'C') {
       if (ctype(c).pol) {
-        // Berkutub: plat lurus (+) di pin 1, plat lengkung (−) di pin 2
+        // Polarized: straight plate (+) at pin 1, curved plate (−) at pin 2
         cx.moveTo(0, 0); cx.lineTo(m - 3, 0);
         cx.moveTo(m - 3, -12); cx.lineTo(m - 3, 12);
         cx.moveTo(m + 3, -12); cx.quadraticCurveTo(m + 9, 0, m + 3, 12);
@@ -653,7 +657,7 @@ function draw() {
       cx.fillText('+', m - 14, -6);
     }
 
-    // Komponen yang sudah meledak: gosong dengan tanda silang
+    // A component that has exploded: charred, with a cross
     if (c.dead) {
       cx.save();
       cx.fillStyle = 'rgba(15,15,15,.8)';
@@ -670,12 +674,12 @@ function draw() {
 
     if (c.t == 'G') continue;
 
-    // Component Text Labels with semi-transparent Pill Badges
+    // Component text labels on semi-transparent pill badges
     const d = D[c.r];
     const t3 = is3(c);
     let tx, ty, hz;
     if (t3) {
-      // Transistor: label di atas badan (ikut berputar), jauh dari kaki; TO-220 lebih tinggi sehingga labelnya lebih jauh
+      // Transistor: label above the body (rotates with it), away from the legs; TO-220 is taller so its label sits higher
       const q = tp(c).pk == 'TO220' ? lw(c, 70, -56) : lw(c, 60, -44);
       tx = q[0]; ty = q[1]; hz = true;
     } else {
@@ -687,8 +691,8 @@ function draw() {
     }
     const nI = T[c.t].nm ? T[c.t].p.indexOf(c.val) : -1;
     const pre = c.t == 'C' ? ctype(c).s + ' ' : nI >= 0 ? T[c.t].nm[nI] + ' ' : '';
-    const l1 = c.dead ? 'RUSAK' : t3 ? (TR[c.ct] ? c.ct : TR_DEF) : c.t == 'S' ? (c.on ? 'ON' : 'OFF') : pre + fmt(c.val, T[c.t].u) + (c.t == 'A' ? ' ' + fmt(c.f, 'Hz') : '');
-    const l2 = c.dead ? 'meledak' : fmt(c.v, 'V') + '  ' + fmt(c.i, 'A');
+    const l1 = c.dead ? loc('FAILED') : t3 ? (TR[c.ct] ? c.ct : TR_DEF) : c.t == 'S' ? (c.on ? 'ON' : 'OFF') : pre + fmt(c.val, T[c.t].u) + (c.t == 'A' ? ' ' + fmt(c.f, 'Hz') : '');
+    const l2 = c.dead ? loc('exploded') : fmt(c.v, 'V') + '  ' + fmt(c.i, 'A');
 
     cx.font = '600 11.5px ui-monospace, "SF Mono", Consolas, monospace';
 
@@ -700,7 +704,7 @@ function draw() {
     const boxX = hz ? tx - boxW / 2 : tx - 4;
     const boxY = ty - 12;
 
-    // Draw clean background pill so labels never clash with wires
+    // Draw a clean background pill so labels never clash with wires
     cx.save();
     cx.fillStyle = isDark ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.9)';
     cx.strokeStyle = isDark ? 'rgba(51, 65, 85, 0.5)' : 'rgba(226, 232, 240, 0.85)';
@@ -721,7 +725,7 @@ function draw() {
     cx.restore();
   }
 
-  // Terminals (halo di semua pin saat menarik kabel)
+  // Terminals (halo on every pin while dragging a wire)
   for (const c of S.comps) {
     for (const p of term(c)) {
       if (S.wd || S.we) {
@@ -754,7 +758,7 @@ function draw() {
     }
   }
 
-  // Cincin pin saat kursor di atas pin, dan pratinjau kabel saat menarik
+  // Ring on a pin under the cursor, and the wire preview while dragging
   cx.strokeStyle = ac;
   cx.lineWidth = 2;
   if (S.hv && !S.wd) {
@@ -786,7 +790,7 @@ function draw() {
     }
   }
 
-  // Pratinjau saat ujung kabel digeser ke pin lain
+  // Preview while a wire end is dragged to another pin
   const we = S.we;
   if (we && S.links[we.lid]) {
     const L = S.links[we.lid], other = we.end == 0 ? L.pts[L.pts.length - 1] : L.pts[0];
@@ -810,7 +814,7 @@ function draw() {
     }
   }
 
-  // Efek ledakan: kilatan, percikan api, dan asap
+  // Explosion effects: flash, sparks and smoke
   for (const p of S.fx) {
     const f = p.life / p.max;
     cx.save();
@@ -835,7 +839,7 @@ function draw() {
     cx.restore();
   }
 
-  // Nama pin: muncul saat pin ditekan (dan pin tujuan saat menyambung), tetap terlihat sebentar setelah dilepas
+  // Pin names: shown while a pin is pressed (and the target pin while connecting), and for a moment after release
   const tags = [], pt = S.ptag;
   if (pt && S.comps.includes(pt.c) && performance.now() < pt.until) tags.push([pt.c, pt.t]);
   if (S.wd && S.wd.tg && S.wd.tg.c != null) { const tc = cb(S.wd.tg.c); if (tc) tags.push([tc, S.wd.tg.t]); }
@@ -844,7 +848,7 @@ function draw() {
     const [name, pol] = pinInfo(tc, ti), p = term(tc)[ti];
     cx.save();
     cx.translate(p[0] * G, p[1] * G);
-    cx.scale(1 / V.z, 1 / V.z); // ukuran tetap saat zoom
+    cx.scale(1 / V.z, 1 / V.z); // constant size when zooming
     cx.font = '600 11px system-ui, -apple-system, sans-serif';
     const bw = cx.measureText(name).width + 16;
     cx.fillStyle = pol > 0 ? '#ef4444' : pol < 0 ? '#2563eb' : '#475569';
@@ -879,16 +883,16 @@ function loop() {
   // Update clock
   $('#clock-text').textContent = fmt(S.t, 's');
 
-  // Status & Warning badge
+  // Status & warning badge
   const hot = S.comps.some(c => !c.dead && thp(c) && (c.T ?? TAMB) > .8 * thp(c).Tmax);
-  const w = !net ? 'Tambahkan komponen GND agar simulasi berjalan' :
-            S.comps.some(c => c.dead) ? 'Ada komponen rusak. Perbaiki rangkaian, lalu tekan Reset Simulasi' :
-            S.comps.some(c => c.t == 'D' && c.i > .03) ? 'Peringatan: LED kelebihan arus (>30mA)' :
-            S.comps.some(c => c.t == 'C' && ctype(c).pol && c.v < -.5) ? 'Peringatan: kapasitor berkutub terpasang terbalik' :
-            hot ? 'Peringatan: ada komponen hampir rusak karena panas' : '';
+  const w = !net ? loc('Add a GND component so the simulation can run') :
+            S.comps.some(c => c.dead) ? loc('A component has failed. Fix the circuit, then press Reset Simulation') :
+            S.comps.some(c => c.t == 'D' && c.i > .03) ? loc('Warning: LED overcurrent (>30mA)') :
+            S.comps.some(c => c.t == 'C' && ctype(c).pol && c.v < -.5) ? loc('Warning: polarized capacitor installed backwards') :
+            hot ? loc('Warning: a component is close to failing from heat') : '';
   const sb = $('#st');
   sb.className = w ? 'w' : '';
-  const idle = S.tool != 'sel' ? `Ketuk kanvas untuk menaruh ${T[S.tool].n} (Esc untuk batal)` : 'Kanvas Siap';
+  const idle = S.tool != 'sel' ? loc('Tap the canvas to place {name} (Esc to cancel)', { name: T[S.tool].n }) : loc('Canvas ready');
   sb.innerHTML = (S.note ? `<span>${S.note}</span>` : '') +
                  (w ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ${w}` :
                       (S.note ? '' : `<span style="color:var(--mu)">${idle}</span>`));
@@ -905,16 +909,16 @@ function loop() {
       : `Vds ${fmt(c.v, 'V')} · Id ${fmt(c.i, 'A')} · Vgs ${fmt(c.vgs, 'V')}`;
   }
 
-  // Indikator suhu komponen terpilih
+  // Temperature indicator of the selected component
   if (c && thp(c) && $('#tt')) {
     const th = thp(c), t0 = c.T ?? TAMB;
     const f = Math.max(0, Math.min(1, (t0 - TAMB) / (th.Tmax - TAMB)));
-    $('#tt').textContent = c.dead ? 'Rusak' : Math.round(t0) + '°C';
+    $('#tt').textContent = c.dead ? loc('Failed') : Math.round(t0) + '°C';
     $('#tf').style.width = (c.dead ? 100 : Math.max(3, f * 100)) + '%';
     $('#tf').style.background = c.dead ? '#475569' : `hsl(${Math.round(120 - 120 * f)}, 80%, 45%)`;
     $('#tl').textContent = c.t == 'C'
-      ? `Tegangan ${fmt(Math.abs(c.v), 'V')} dari maks ${CAPV[capKey(c)]}V · rusak di ${th.Tmax}°C`
-      : `Daya ${fmt(c.P || 0, 'W')} · nominal ${fmt(th.Pr, 'W')} · rusak di ${th.Tmax}°C`;
+      ? loc('Voltage {v} of max {max}V · fails at {t}°C', { v: fmt(Math.abs(c.v), 'V'), max: CAPV[capKey(c)], t: th.Tmax })
+      : loc('Power {p} · rated {r} · fails at {t}°C', { p: fmt(c.P || 0, 'W'), r: fmt(th.Pr, 'W'), t: th.Tmax });
   }
 
   draw();
@@ -922,6 +926,7 @@ function loop() {
 }
 
 // Initial boot
+applyI18n();
 exm(0);
 S.U = [];
 S.R = [];

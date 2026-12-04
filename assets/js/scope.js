@@ -1,26 +1,27 @@
-// GetSimulated: osiloskop digital (akuisisi, pemicu, Autoset, dan gambar layar).
-// Memakai variabel global dari core.js ($, S, fmt, sc, sx, DPR).
+// GetSimulated: digital oscilloscope (acquisition, trigger, Autoset and screen drawing).
+// Uses globals from core.js ($, S, fmt, sc, sx, DPR).
 
-// ---------- Osiloskop digital ----------
-// Diperoleh seperti DSO sungguhan: sampel masuk ke buffer pra-pemicu; saat sinyal melewati level pemicu
-// (tepi naik/turun) satu bingkai 600 titik ditangkap dengan titik pemicu di tengah layar. Bingkai hanya
-// diperbarui saat ada pemicu, jadi sinyal berulang tampil diam. Mode Auto menggambar sendiri bila tidak ada pemicu.
+// ---------- Digital oscilloscope ----------
+// Acquisition works like a real DSO: samples go into a pre-trigger buffer; when the signal crosses the trigger level
+// (rising/falling edge) one 600-point frame is captured with the trigger point in the middle of the screen. The frame is
+// only replaced when a new trigger occurs, so a repeating signal looks stationary. In Auto mode the scope draws a frame
+// by itself when no trigger arrives.
 const VD = [.01, .02, .05, .1, .2, .5, 1, 2, 5, 10, 20, 50];
 const TD = [1e-4, 2e-4, 5e-4, 1e-3, 2e-3, 5e-3, 1e-2, 2e-2, 5e-2, .1, .2, .5];
 const SC = {
-  vdiv: 2, tdiv: .01, pos: 0, lv: 0, edge: 0, mode: 'auto', // pengaturan pengguna (pos dan lv dalam satuan div layar)
-  N: 600, st: 'arm', // st: arm (menunggu pemicu), acq (menangkap), stop
+  vdiv: 2, tdiv: .01, pos: 0, lv: 0, edge: 0, mode: 'auto', // user settings (pos and lv are in screen divisions)
+  N: 600, st: 'arm', // st: arm (waiting for trigger), acq (capturing), stop
   pre: [], fr: null, frame: null, meas: null, cnt: 0, hit: false, trigd: false, sh: 0, fsh: 0,
   Tp: 0, pt: 0, pv: 0, nx: 0
 };
 
-// Tegangan level pemicu: lv adalah posisi di layar (div), dikonversi memperhitungkan Posisi Y
+// Trigger level voltage: lv is a screen position (div), converted taking the Y position into account
 const scopeLevel = () => (SC.lv - SC.pos) * SC.vdiv;
 
 function scopeReset() {
   const H = SC.N >> 1;
   SC.Tp = SC.tdiv * 10 / SC.N;
-  SC.pre = new Array(H).fill(NaN); // belum ada data sebelum simulasi dimulai
+  SC.pre = new Array(H).fill(NaN); // no data before the simulation starts
   SC.fr = null; SC.frame = null; SC.meas = null;
   SC.cnt = 0; SC.trigd = false; SC.sh = SC.fsh = 0;
   SC.st = 'arm';
@@ -58,10 +59,10 @@ function scopePush(s) {
     const prev = SC.pre[SC.pre.length - 1], lv = scopeLevel();
     SC.cnt++;
     const hit = SC.edge == 0 ? (prev < lv && s >= lv) : (prev > lv && s <= lv);
-    // Auto: bila tidak ada pemicu selama setengah layar, gambar bingkai sendiri (seperti DSO sungguhan)
+    // Auto: when no trigger arrives for half a screen, draw a frame anyway (like a real DSO)
     if (hit || (SC.mode == 'auto' && SC.cnt >= H)) {
       SC.hit = hit;
-      // koreksi sub-sampel: titik persilangan sebenarnya diletakkan tepat di tengah layar
+      // sub-sample correction: the real crossing point is placed exactly at the middle of the screen
       SC.sh = hit ? 1 - (lv - prev) / (s - prev) : 0;
       SC.fr = SC.pre.slice();
       SC.fr.push(s);
@@ -73,7 +74,7 @@ function scopePush(s) {
   if (SC.pre.length > H) SC.pre.shift();
 }
 
-// Dipanggil tiap langkah simulasi: ambil sampel pada laju skala osiloskop (interpolasi linear antar langkah)
+// Called every simulation step: take samples at the scope's time-base rate (linear interpolation between steps)
 function scopeFeed() {
   const c = S.sel, t1 = S.t, v1 = c.v, t0 = SC.pt, v0 = SC.pv;
   let g = 0;
@@ -99,10 +100,10 @@ function scopeUi() {
   $('#sc-run').textContent = SC.st == 'stop' ? '▶ Run' : '⏸ Stop';
 }
 
-// Autoset: pilih Volt/div, Posisi Y, level pemicu, dan Time/div dari sinyal terakhir
+// Autoset: pick Volt/div, Y position, trigger level and Time/div from the latest signal
 function scopeAuto() {
   const c = S.sel, M = SC.meas;
-  if (!c) { note('Pilih komponen dulu untuk Autoset'); return; }
+  if (!c) { note(loc('Select a component first to use Autoset')); return; }
   let mn = c.v, mx = c.v, f = c.t == 'A' ? c.f : NaN;
   if (M) { mn = M.mn; mx = M.mx; if (isFinite(M.f)) f = M.f; }
   const pick = (o, x) => o.find(v => v >= x * .9999) ?? o[o.length - 1];
@@ -122,13 +123,13 @@ function scopeAuto() {
   note('Autoset');
 }
 
-// Menggambar layar osiloskop: graticule 10 x 8 div, jejak, penanda pemicu / ground, dan keterangan
+// Draw the oscilloscope screen: 10 x 8 div graticule, trace, trigger / ground markers and readouts
 function drawScope() {
   sx.setTransform(DPR, 0, 0, DPR, 0, 0);
   const SW = sc.clientWidth, SH = sc.clientHeight, dW = SW / 10, dH = SH / 8, cy = SH / 2;
   sx.clearRect(0, 0, SW, SH);
 
-  // Graticule (garis tiap div) + sumbu tengah dengan tanda 1/5 div
+  // Graticule (a line per division) + centre axes with 1/5-division ticks
   sx.lineWidth = 1;
   sx.strokeStyle = '#1b2b45';
   sx.beginPath();
@@ -147,7 +148,7 @@ function drawScope() {
   const clampY = y => Math.max(7, Math.min(SH - 7, y));
   const ty = cy - SC.lv * dH, gy = cy - SC.pos * dH;
 
-  // Garis dan penanda level pemicu (kanan), penanda ground/0V (kiri), penanda posisi pemicu (atas tengah)
+  // Trigger level line and marker (right), ground/0 V marker (left), trigger position marker (top centre)
   if (c) {
     sx.save();
     sx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
@@ -167,7 +168,7 @@ function drawScope() {
     sx.closePath(); sx.fill();
   }
 
-  // Jejak: titik pemicu (indeks tengah) ada di tengah layar; fsh = koreksi sub-sampel
+  // Trace: the trigger point (middle index) is at the centre of the screen; fsh = sub-sample correction
   if (c && F) {
     const n = F.length;
     sx.save();
@@ -192,19 +193,19 @@ function drawScope() {
     sx.font = '11px -apple-system, BlinkMacSystemFont, sans-serif';
     sx.fillStyle = '#64748b';
     sx.textAlign = 'center';
-    sx.fillText(!c ? 'Pilih komponen untuk melihat sinyal gelombang' : (SC.st == 'stop' ? 'Berhenti' : 'Menunggu pemicu…'), SW / 2, cy - 14);
+    sx.fillText(!c ? loc('Select a component to see its waveform') : (SC.st == 'stop' ? loc('Stopped') : loc('Waiting for trigger…')), SW / 2, cy - 14);
     sx.restore();
   }
 
-  // Keterangan: status, skala, dan hasil ukur dari bingkai terakhir
+  // Readouts: state, scale and measurements from the latest frame
   const state = !c ? 'STANDBY' : !S.run ? 'PAUSE' : SC.st == 'stop' ? 'STOP' : !F ? (SC.mode == 'auto' ? 'AUTO' : 'WAIT') : SC.trigd ? "TRIG'D" : 'AUTO';
   $('#dso-state').textContent = 'CH1 · ' + state;
   $('#dso-stat').textContent = fmt(SC.vdiv, 'V') + '/div · ' + fmt(SC.tdiv, 's') + '/div';
   let foot = '--';
   if (c && M) {
     foot = `Vpp ${fmt(M.vpp, 'V')} · Max ${fmt(M.mx, 'V')} · Min ${fmt(M.mn, 'V')}` + (isFinite(M.f) ? ` · ${fmt(M.f, 'Hz')}` : '');
-    if (M.mx / SC.vdiv + SC.pos > 4.05 || M.mn / SC.vdiv + SC.pos < -4.05) foot += ' · ⚠ di luar layar, coba Autoset';
+    if (M.mx / SC.vdiv + SC.pos > 4.05 || M.mn / SC.vdiv + SC.pos < -4.05) foot += loc(' · ⚠ off screen, try Autoset');
   }
-  if (c && SC.tdiv < 4 * S.dt) foot += ' · ⚠ time/div terlalu cepat untuk dt';
+  if (c && SC.tdiv < 4 * S.dt) foot += loc(' · ⚠ time/div too fast for dt');
   $('#dso-foot').textContent = foot;
 }

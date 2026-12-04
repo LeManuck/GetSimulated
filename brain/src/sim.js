@@ -1,21 +1,23 @@
-// Menjalankan solver GetSimulated (assets/js/core.js) tanpa browser.
-// core.js dimuat apa adanya ke konteks node:vm dengan DOM palsu, jadi TIDAK ada salinan kode solver:
-// perubahan di simulator otomatis ikut dipakai brain, dan core.js tidak perlu diubah.
+// Runs the GetSimulated solver (assets/js/core.js) without a browser.
+// The browser scripts are loaded unchanged into a node:vm context with a fake DOM, so there is no copy of the solver
+// code: changes to the simulator are picked up automatically and core.js does not need to know about this harness.
 import vm from 'node:vm';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CORE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../assets/js/core.js');
+const JS = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../assets/js');
+// Same load order as index.html (only the scripts the solver depends on)
+const SCRIPTS = ['i18n.js', 'parts.js', 'core.js'];
 
-// Kanvas palsu: semua pemanggilan gambar diabaikan
+// Fake canvas: every drawing call is ignored
 function fakeCanvas() {
   const ctx = new Proxy({}, { get: () => () => {}, set: () => true });
   return { getContext: () => ctx, style: {}, width: 0, height: 0, addEventListener() {} };
 }
 
-// Sama dengan exm() di editor.js: komponen = [jenis, x, y, putaran, nilai, frekuensi, kode/tipe],
-// kabel = [indeksKomp, pin, indeksKomp, pin]. Gunakan null untuk "nilai bawaan".
+// Same as exm() in editor.js: component = [kind, x, y, rotation, value, frequency, part code/type],
+// wire = [compIndex, pin, compIndex, pin]. Use null for "default value".
 const LOADER = `(spec => {
   S.comps = []; S.wires = []; S.links = {}; S.fx = []; S.t = 0;
   for (const [t, x, y, r, v, f, ct] of spec.comps) {
@@ -34,21 +36,23 @@ export function createSim() {
   const box = {
     document: { querySelector: () => fakeCanvas() },
     devicePixelRatio: 1,
-    // fungsi yang di browser disediakan scope.js / editor.js / app.js
+    // functions the browser provides through scope.js / editor.js / app.js
     scopeReset() {},
     ui() {},
     note: m => notes.push(String(m)),
   };
   const ctx = vm.createContext(box);
-  vm.runInContext(fs.readFileSync(CORE, 'utf8'), ctx, { filename: 'core.js' });
+  for (const name of SCRIPTS) {
+    vm.runInContext(fs.readFileSync(path.join(JS, name), 'utf8'), ctx, { filename: name });
+  }
 
   const g = vm.runInContext('({ S, step, heatAcc, heatStep, build, pwr, thp, TAMB, getNet: () => net })', ctx);
   const loader = vm.runInContext(LOADER, ctx);
   const S = g.S;
   let frame = 0;
 
-  // Satu langkah simulasi. Dengan heat=true suhu komponen ikut dihitung: satu pembaruan panas per 160 langkah
-  // (16 ms waktu simulasi), perkiraan; laju sebenarnya di app.js bisa berbeda.
+  // One simulation step. With heat=true component temperatures are updated too: one thermal update per 160 steps
+  // (16 ms of simulated time), an approximation; the real rate in app.js may differ.
   const stepOnce = (heat = false) => {
     g.step();
     if (heat) {
@@ -65,7 +69,7 @@ export function createSim() {
     run(seconds, { heat = false, until } = {}) {
       const n = Math.round(seconds / S.dt);
       for (let i = 0; i < n; i++) {
-        if (!g.getNet()) break; // tidak ada GND: tidak ada jaringan
+        if (!g.getNet()) break; // no GND: no network
         stepOnce(heat);
         if (until && until(S)) break;
       }
@@ -73,8 +77,8 @@ export function createSim() {
     time: () => S.t,
     comps: () => S.comps,
     dead: () => S.comps.filter(c => c.dead),
-    // Suhu keadaan tunak (°C) dari daya sesaat saat ini, dan batas suhu rusak komponen; null bila tidak dimodelkan.
-    // Hanya bermakna untuk rangkaian DC (daya sesaat = daya rata-rata).
+    // Steady-state temperature (°C) from the present instantaneous power, and the component's failure temperature;
+    // null when the component has no thermal model. Only meaningful for DC circuits (instantaneous = average power).
     tss: c => { const th = g.thp(c); return th ? g.TAMB + g.pwr(c) * 60 / th.Pr : null; },
     tmax: c => { const th = g.thp(c); return th ? th.Tmax : null; },
   };
