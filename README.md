@@ -1,44 +1,71 @@
-# GetSimulated
+<div align="center">
 
-A web-based electronic circuit simulator: static HTML, CSS and JavaScript with no dependencies and no server-side code. It runs in desktop and mobile browsers. The code is split into several files under `assets/` so browsers can cache them and the server only serves small static files. All simulation runs in the visitor's browser.
+# ⚡ GetSimulated
 
-## Repository layout
-```
-index.html               page markup
-assets/css/style.css     styles
-assets/js/i18n.js        localisation helper: loc(), applyI18n(), active language
-assets/js/lang-id.js     Indonesian dictionary (English strings are the source text)
-assets/js/parts.js       part library: transistors, diodes, LED colours, capacitor types (data only)
-assets/js/core.js        component tables, state, utilities, wire routing, MNA solver, transistor models, thermal and failure model
-assets/js/scope.js       digital oscilloscope (acquisition, trigger, screen drawing)
-assets/js/editor.js      canvas interaction, undo/redo, save/load, keyboard
-assets/js/app.js         toolbar, Pick Parts, inspector, canvas drawing, explosion effects, main loop, boot
-assets/js/generator.js   circuit generator: design formulas (also usable from Node)
-assets/js/gen-ui.js      circuit generator dialog
-assets/knowledge/        generated knowledge pack (data, not used by the simulator yet)
-brain/                   headless solver harness, experiment lab and scheduled data update (see brain/README.md)
-.github/workflows/       CI, scheduled data update and FTP deploy
-```
-The load order in `index.html` is required because the scripts share globals: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
+**Interactive electronic circuit simulator that runs entirely in your browser**
 
-## Features
-- Components: battery, sine AC source, resistor, capacitor, inductor, LED (4 colours), diode (1N4148, 1N4007, 1N5819, BAT54), switch, GND and **transistor**.
-- **Transistor: one component for every kind.** Choose "Transistor" in Pick Parts, then change the **Code** in the inspector (like choosing a diode type). The kind (NPN, PNP, N-MOSFET, P-MOSFET), package (TO-92 or TO-220), **leg order**, physical shape and electrical parameters follow the code of the real part (table below). Models: Ebers-Moll BJT (hFE per code) and level 1 square-law MOSFET (Vth and k per code). The inspector shows Vce, Ic, Vbe, Ib (BJT) or Vds, Id, Vgs (MOSFET).
-- **Realistic shapes:** TO-92 is a black plastic body with a flat side and a half-round end; TO-220 is a box body with a metal tab with a hole. Three parallel metal legs are labelled with the part code. The leg order from top to bottom in the picture equals left to right when the part is viewed from the flat side (TO-92) or the front (TO-220); rotate with R. Schematic mode shows the standard symbol with the emitter arrow.
-- **Heat and explosions:** every component has a temperature that rises with the power it absorbs (a small temperature indicator sits in the inspector under the value controls). A faulty circuit makes components hot and then **explode** (flash, sparks, smoke); the component becomes an open circuit until the circuit is fixed and **Reset Simulation** is pressed. Typical faults: a battery short circuit (+ directly to −), an LED without a resistor, a low-power resistor on a high voltage, a reversed electrolytic or tantalum capacitor, a capacitor above its working voltage, a transistor wired straight to a battery without a load, a MOSFET gate voltage above the part's limit. A reversed LED or diode does not explode: its current is almost zero, so it simply does not light.
-- **Capacitor types:** electrolytic, ceramic, tantalum and film/mylar, selected in the inspector. The capacitance is typed manually (default 10 µF). **Electrolytic and tantalum capacitors are polarized** (pin 1 = +): when installed backwards the voltage is clamped near −1 V, current flows and a warning is shown. Ceramic and film capacitors are not polarized.
-- **Pin names:** press a pin to see its name (+ / −, Anode / Cathode, Base / Collector / Emitter, Gate / Drain / Source, ...) as on the real component.
-- **Pick Parts:** a component picker with search (including transistor codes), categories (Power, Passive, Semiconductor, Control) and a list of recently used parts.
-- **Picture / Schematic view:** picture mode shows physical-looking parts (resistors with colour bands matching the value, glowing LEDs, diodes, batteries, capacitors by type, switches, TO-92 and TO-220 transistors); schematic mode shows circuit symbols.
-- Values through presets or free typing (SI suffixes: p, n, u, m, k, M, G).
-- Editor: drag components, wires (including T junctions), rotate, delete, undo/redo (Ctrl/Cmd+Z, Ctrl+Y), zoom and pan. Wires are created by dragging from one pin to another, routed automatically, and can be bent or moved to another pin.
-- Voltage, current and power readout per component.
-- **Digital oscilloscope:** 10 x 8 division screen, **Volt/div** (10 mV to 50 V), **Time/div** (100 µs to 500 ms), trigger (Auto / Normal / Single, rising or falling edge, level), **Y position**, Run/Stop and **Autoset**. Repeating signals look stationary because they are synchronised to the trigger. Measurements: Vpp, Max, Min and frequency.
-- **Circuit generator** ("Generate Circuit" in the header): computes component values from design formulas and places the circuit on the canvas. Patterns: LED + resistor, voltage divider, RC charging, BC547 switch, BS170 switch and half-wave rectifier. Values are rounded to the E12 series. Each pattern is checked automatically in the headless solver for a few example parameter sets (see `brain/README.md`).
-- Save/load (localStorage) and light/dark theme.
-- **Languages:** Indonesian and English. The language follows `?lang=id|en`, then `localStorage['getsim-lang']`, then the browser language.
+[![Simulator CI](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml/badge.svg)](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JavaScript-f7df1e)
+![Solver](https://img.shields.io/badge/solver-MNA%20%2B%20Newton--Raphson-blue)
+![Languages](https://img.shields.io/badge/UI-English%20%7C%20Indonesian-lightgrey)
 
-## Available transistor codes
+**English** | [Bahasa Indonesia](README.id.md)
+
+[Overview](#-overview) • [Features](#-features) • [Quick start](#-quick-start) • [Parts](#-supported-parts) • [Architecture](#-architecture) • [Development](#-development) • [Roadmap](#-roadmap)
+
+</div>
+
+---
+
+## 📖 Overview
+
+GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript with **no dependencies and no server-side code**. Everything, including the solver, runs in the visitor's browser on desktop and mobile. Place parts, wire them up, watch voltages and currents on the oscilloscope, and see what happens when a circuit is wrong: components heat up and **explode**.
+
+> [!NOTE]
+> A live copy is published with GitHub Pages: <https://lemanuck.github.io/GetSimulated/>. You can also just open `index.html` locally.
+
+---
+
+## ✨ Features
+
+| Category | Highlights |
+|---|---|
+| 🧲 **Simulation** | Modified Nodal Analysis, backward Euler transient simulation, Newton-Raphson for diodes, LEDs, BJTs and MOSFETs. |
+| 🔌 **Parts** | Battery, AC source, resistor, capacitor (4 types), inductor, LED (4 colours), diode (4 codes), switch, GND and **13 real transistor codes** with correct leg order and package. |
+| 🔥 **Heat and failure** | Every part has a temperature. Short circuits, an LED without a resistor, reversed polarized capacitors or an over-voltage make parts overheat and explode, with flash, sparks and smoke. |
+| 🪛 **Editor** | Drag from a pin to wire, automatic routing, bendable wires, T junctions, rotate, undo/redo, zoom and pan, save/load in the browser. |
+| 📈 **Oscilloscope** | 10 × 8 divisions, Volt/div and Time/div, Auto/Normal/Single trigger, edge and level, Y position, Autoset, Vpp/Max/Min/frequency readout. |
+| 🧮 **Circuit generator** | Computes component values from design formulas (E12 rounding) and places the circuit on the canvas: LED + resistor, voltage divider, RC charging, BC547 switch, BS170 switch, half-wave rectifier. |
+| 🖼️ **Two views** | Picture view (colour-banded resistors, glowing LEDs, TO-92 / TO-220 transistors) and Schematic view with standard symbols. |
+| 🌐 **Languages** | English and Indonesian, light and dark theme. |
+
+---
+
+## 🚀 Quick start
+
+1. Open the [live demo](https://lemanuck.github.io/GetSimulated/), or download the repository and open `index.html` (keep the `assets/` folder next to it).
+2. Press **Pick Parts**, choose a component and click the canvas to place it.
+3. **Press and drag from a pin** (the blue dot at the end of a part) to another pin to connect a wire.
+4. Select a part to see its voltage, current, power and temperature. Press **Reset Simulation** after fixing a failed circuit.
+
+**Useful details**
+
+- Keyboard: `V` select, `R` rotate, `Delete` remove, `Space` run/pause, `Ctrl+Z` / `Ctrl+Y` undo/redo, `Esc` cancel.
+- Press a pin to see its name (Anode/Cathode, Base/Collector/Emitter, Gate/Drain/Source, ...).
+- Values accept SI suffixes: `p n u m k M G` (for example `4.7k`, `100n`).
+- Language: add `?lang=en` or `?lang=id` to the address; otherwise the browser language is used.
+
+> [!IMPORTANT]
+> Transistor leg orders and parameters are typical values entered from memory of the datasheets and have **not** been checked against the original documents. Compare them with the datasheet before using them as a reference for real hardware.
+
+---
+
+## 🔩 Supported parts
+
+<details>
+<summary><b>Transistor codes</b> (click to expand)</summary>
+
 Leg order is listed from top to bottom in the picture (= left to right seen from the flat side of a TO-92 or the front of a TO-220). B/G = Base/Gate, C/D = Collector/Drain, E/S = Emitter/Source. hFE, Vth and k are typical datasheet values (k is derived from Rds(on)), not guarantees.
 
 | Code | Kind | Package | Legs (top → bottom) | hFE or Vth, k | Max power without heatsink |
@@ -57,51 +84,121 @@ Leg order is listed from top to bottom in the picture (= left to right seen from
 | IRF540N | N-MOSFET | TO-220 | G · D · S | Vth 3 V, k 1.6 | 2 W |
 | IRF9540N | P-MOSFET | TO-220 | G · D · S | Vth 3 V (P-channel), k 0.6 | 2 W |
 
-Examples of different leg orders: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 but their collector legs are on opposite sides; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Connect wires by pin name, not by position, to avoid wiring mistakes.
+Different leg orders are deliberate: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 with opposite collector legs; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Wire by pin name, not by position.
 
-The leg orders were entered from memory of the datasheets and have not been checked against the original documents; compare them with the datasheet before using them as a reference for real hardware.
+</details>
 
-## Adding a part
-Transistors, diodes, LED colours and capacitor types are plain data in `assets/js/parts.js` (the field reference is at the top of that file). Adding a part of an existing kind is one new entry; `core.js`, the picker and the inspector build their tables from it. A new part needs a one-line `note`; add an Indonesian translation of that note to `assets/js/lang-id.js` if you want it translated (missing translations fall back to English). A new component *kind* (for example a JFET) still needs solver and drawing code.
+<details>
+<summary><b>Other parts</b></summary>
 
-## Component limits (thermal model)
-At rated power the temperature rises 60 °C above ambient (25 °C); heating has a time constant of about 1.5 s. A component explodes when it reaches its limit.
+- **LED colours:** red (Vf 1.8 V), yellow (2.0 V), green (2.1 V), blue (3.0 V).
+- **Diodes:** 1N4148 (0.72 V), 1N4007 (0.68 V), 1N5819 Schottky (0.3 V), BAT54 Schottky (0.4 V); Vf at about 10 mA.
+- **Capacitors:** electrolytic (16 V), ceramic (50 V), tantalum (10 V), film/mylar (63 V). Electrolytic and tantalum are polarized (pin 1 = +): reversed, the voltage is clamped near −1 V, current flows and a warning is shown. The capacitance is typed manually (default 10 µF).
+
+</details>
+
+<details>
+<summary><b>Thermal model and failure limits</b></summary>
+
+At rated power the temperature rises 60 °C above ambient (25 °C), with a heating time constant of about 1.5 s. A part explodes when it reaches its limit and then behaves as an open circuit until the circuit is edited or reset.
 
 | Component | Rated power | Explodes at | Notes |
 |---|---|---|---|
 | Resistor | 0.25 W | 170 °C | |
 | Inductor | 0.5 W (winding loss 0.5 Ω × I²) | 160 °C | |
-| LED | 0.06 W | 120 °C | fails from excessive forward current (about 50 mA and up); installed backwards it just does not light |
+| LED | 0.06 W | 120 °C | fails from excessive forward current (about 50 mA and up); reversed it just does not light |
 | Diode | 1 W | 150 °C | |
-| Capacitor | 0.25 W | 105 °C | reversed polarity (electrolytic/tantalum) and over-voltage heat it quickly (electrolytic 16 V, ceramic 50 V, tantalum 10 V, film 63 V) |
-| Battery / AC source | 2 W (internal resistance loss 1 Ω × I²) | 100 °C | high current or a short circuit; about 1.6 A is enough to eventually explode it |
-| Transistor (all codes) | max power without heatsink × 60/125 (BJT: Vce × Ic + Vbe × Ib; MOSFET: Vds × Id) | 150 °C | MOSFET: a gate voltage above the code's limit (16 V for IRLZ44N, 20 V for the others) breaks down the gate insulator and heats it quickly |
+| Capacitor | 0.25 W | 105 °C | reversed polarity and over-voltage heat it quickly |
+| Battery / AC source | 2 W (internal resistance loss 1 Ω × I²) | 100 °C | about 1.6 A is enough to eventually explode it |
+| Transistor | max power without heatsink × 60/125 | 150 °C | MOSFET: gate voltage above the code's limit breaks down the gate insulator |
 
-These values are approximations for learning, not datasheet data for any specific part. Reverse breakdown of LEDs and diodes, the Early effect in BJTs, maximum Vceo/Vds ratings and the MOSFET body diode are not modelled.
+These values are approximations for learning, not datasheet data. Reverse breakdown, the Early effect, Vceo/Vds ratings and the MOSFET body diode are not modelled.
 
-## Running
-Open `index.html` in a browser (the `assets/` folder must sit next to it), or use GitHub Pages / InfinityFree (see below).
+</details>
 
-## Hosting with GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main`, folder `/ (root)`, then **Save**.
-4. Wait 1-2 minutes; the address is usually `https://<account>.github.io/GetSimulated/`.
+---
 
-## Automatic deploy to InfinityFree
-Every push to `main` runs `.github/workflows/deploy.yml`, which uploads the repository contents (`index.html` and `assets/`) to the `htdocs` folder over FTP.
+## 🏗️ Architecture
 
-One-time setup:
-1. In the InfinityFree panel open **Accounts → Manage → FTP Details** and note the hostname, username and password.
-2. In GitHub open **Settings → Secrets and variables → Actions → Repository secrets** and add three secrets: `FTP_SERVER` (the FTP hostname, not the site domain), `FTP_USERNAME` and `FTP_PASSWORD`.
-3. Push to `main`, or run it manually from **Actions → Deploy to InfinityFree → Run workflow**.
+Everything runs in the browser; the server only serves static files. The scripts share globals, so the load order in `index.html` is required.
 
-`README.md`, `LOG.md`, `brain/` and `.github/` are not uploaded. The workflow keeps one tracking file (`.ftp-deploy-sync-state.json`) in `htdocs` so only changed files are uploaded.
+<details>
+<summary><b>Repository layout</b></summary>
 
-Cache note: the CSS and JS links in `index.html` carry a `?v=...` parameter. Change it whenever a file in `assets/` changes so visitors' browsers fetch the new version.
+```
+index.html               page markup
+assets/css/style.css     styles
+assets/js/i18n.js        localisation helper: loc(), applyI18n(), active language
+assets/js/lang-id.js     Indonesian dictionary (English strings are the source text)
+assets/js/parts.js       part library: transistors, diodes, LED colours, capacitor types (data only)
+assets/js/core.js        component tables, state, wire routing, MNA solver, transistor models, thermal model
+assets/js/scope.js       digital oscilloscope
+assets/js/editor.js      canvas interaction, undo/redo, save/load, keyboard
+assets/js/app.js         toolbar, Pick Parts, inspector, drawing, effects, main loop, boot
+assets/js/generator.js   circuit generator: design formulas (also usable from Node)
+assets/js/gen-ui.js      circuit generator dialog
+assets/knowledge/        generated knowledge pack (data, not used by the simulator yet)
+brain/                   headless solver harness, experiment lab, scheduled data update
+.github/workflows/       CI, scheduled data update, FTP deploy
+```
 
-## Technical notes
-Modified Nodal Analysis, backward Euler transient simulation, Newton-Raphson for diodes, LEDs, BJTs and MOSFETs. Change history and known limitations are in `LOG.md`.
+Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
 
-## Repository rule
-Every review or change **must** be recorded at the very top of `LOG.md`.
+</details>
+
+### Adding a part
+
+Transistors, diodes, LED colours and capacitor types are plain data in [`assets/js/parts.js`](assets/js/parts.js); the field reference is at the top of that file. Adding a part of an existing kind is one new entry: `core.js`, the picker and the inspector build their tables from it. Give it a one-line `note`, and add an Indonesian translation of that note to `assets/js/lang-id.js` if you want it translated (missing translations fall back to English). A new component *kind* (for example a JFET) still needs solver and drawing code.
+
+---
+
+## 🛠️ Development
+
+```bash
+cd brain
+node src/smoke.js     # runs every experiment in the headless solver (Node 20+, no dependencies)
+```
+
+The smoke test loads the browser scripts into a `node:vm` context with a fake DOM, builds each circuit, runs it and compares the result with theory. It also checks every circuit the generator produces. CI runs a syntax check of all `assets/js/*.js` files plus this test on every push and pull request.
+
+More about the experiment lab and the scheduled data update: [`brain/README.md`](brain/README.md).
+
+<details>
+<summary><b>Hosting and deploy</b></summary>
+
+**GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / root. The address is usually `https://<account>.github.io/GetSimulated/`.
+
+**InfinityFree (automatic):** every push to `main` runs `.github/workflows/deploy.yml`, which uploads `index.html` and `assets/` to `htdocs` over FTP. One-time setup: note the FTP details in the InfinityFree panel (Accounts → Manage → FTP Details) and add the repository secrets `FTP_SERVER` (the FTP hostname, not the site domain), `FTP_USERNAME` and `FTP_PASSWORD`. `README*.md`, `LOG.md`, `brain/` and `.github/` are not uploaded.
+
+**Cache:** the CSS and JS links in `index.html` carry a `?v=...` parameter. Change it whenever a file in `assets/` changes so browsers fetch the new version.
+
+</details>
+
+---
+
+## 🗺️ Roadmap
+
+Ideas, not promises:
+
+- [ ] Verify transistor leg orders and parameters against datasheets and mark parts as reviewed
+- [ ] More generator patterns and more part codes
+- [ ] Reverse breakdown for LEDs and diodes, Early effect, MOSFET body diode
+- [ ] Use the knowledge pack inside the simulator
+- [ ] More component kinds (for example JFET, op-amp)
+
+---
+
+## 🤝 Contributing
+
+Pull requests are welcome. Please keep code and comments in English and route user-facing text through `loc()`.
+
+> [!IMPORTANT]
+> Every review or change must be recorded at the very top of [`LOG.md`](LOG.md).
+
+---
+
+<div align="center">
+
+**English** | [Bahasa Indonesia](README.id.md)
+
+</div>

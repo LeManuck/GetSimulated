@@ -1,0 +1,204 @@
+<div align="center">
+
+# ⚡ GetSimulated
+
+**Simulator rangkaian elektronik interaktif yang berjalan sepenuhnya di browser**
+
+[![Simulator CI](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml/badge.svg)](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml)
+![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JavaScript-f7df1e)
+![Solver](https://img.shields.io/badge/solver-MNA%20%2B%20Newton--Raphson-blue)
+![Languages](https://img.shields.io/badge/UI-English%20%7C%20Indonesian-lightgrey)
+
+[English](README.md) | **Bahasa Indonesia**
+
+[Ringkasan](#-ringkasan) • [Fitur](#-fitur) • [Mulai cepat](#-mulai-cepat) • [Komponen](#-komponen-yang-didukung) • [Arsitektur](#-arsitektur) • [Pengembangan](#-pengembangan) • [Roadmap](#-roadmap)
+
+</div>
+
+---
+
+## 📖 Ringkasan
+
+GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript statis **tanpa dependensi dan tanpa kode sisi server**. Semuanya, termasuk solver, berjalan di browser pengunjung, di desktop maupun ponsel. Pasang komponen, sambungkan kabel, lihat tegangan dan arus di osiloskop, dan lihat apa yang terjadi bila rangkaian salah: komponen memanas lalu **meledak**.
+
+> [!NOTE]
+> Salinan live tersedia lewat GitHub Pages: <https://lemanuck.github.io/GetSimulated/>. Kamu juga bisa langsung membuka `index.html` di komputer.
+
+---
+
+## ✨ Fitur
+
+| Kategori | Unggulan |
+|---|---|
+| 🧲 **Simulasi** | Modified Nodal Analysis, simulasi transien backward Euler, Newton-Raphson untuk dioda, LED, BJT, dan MOSFET. |
+| 🔌 **Komponen** | Baterai, sumber AC, resistor, kapasitor (4 tipe), induktor, LED (4 warna), dioda (4 kode), saklar, GND, dan **13 kode transistor nyata** dengan urutan kaki dan kemasan yang benar. |
+| 🔥 **Panas dan kerusakan** | Setiap komponen punya suhu. Korsleting, LED tanpa resistor, kapasitor berkutub terbalik, atau tegangan berlebih membuat komponen panas lalu meledak, lengkap dengan kilatan, percikan, dan asap. |
+| 🪛 **Editor** | Seret dari pin untuk menyambung kabel, rute otomatis, kabel bisa ditekuk, sambungan T, putar, undo/redo, zoom dan geser, simpan/muat di browser. |
+| 📈 **Osiloskop** | 10 × 8 div, Volt/div dan Time/div, pemicu Auto/Normal/Single, tepi dan level, posisi Y, Autoset, hasil ukur Vpp/Max/Min/frekuensi. |
+| 🧮 **Pembuat rangkaian** | Menghitung nilai komponen dari rumus desain (dibulatkan ke E12) lalu memasang rangkaiannya di kanvas: LED + resistor, pembagi tegangan, pengisian RC, saklar BC547, saklar BS170, penyearah setengah gelombang. |
+| 🖼️ **Dua tampilan** | Tampilan Gambar (resistor bergelang warna, LED menyala, transistor TO-92 / TO-220) dan tampilan Skema dengan simbol standar. |
+| 🌐 **Bahasa** | Indonesia dan English, tema terang dan gelap. |
+
+---
+
+## 🚀 Mulai cepat
+
+1. Buka [demo live](https://lemanuck.github.io/GetSimulated/), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
+2. Tekan **Pick Parts**, pilih komponen, lalu klik kanvas untuk menaruhnya.
+3. **Tekan dan seret dari pin** (titik biru di ujung komponen) ke pin lain untuk menyambung kabel.
+4. Pilih komponen untuk melihat tegangan, arus, daya, dan suhunya. Tekan **Reset Simulasi** setelah memperbaiki rangkaian yang rusak.
+
+**Detail yang berguna**
+
+- Keyboard: `V` pilih, `R` putar, `Delete` hapus, `Spasi` jalan/jeda, `Ctrl+Z` / `Ctrl+Y` undo/redo, `Esc` batal.
+- Tekan sebuah pin untuk melihat namanya (Anoda/Katoda, Basis/Kolektor/Emitor, Gate/Drain/Source, dan seterusnya).
+- Nilai menerima akhiran SI: `p n u m k M G` (misalnya `4.7k`, `100n`).
+- Bahasa: tambahkan `?lang=en` atau `?lang=id` di alamat; tanpa itu dipakai bahasa browser.
+
+> [!IMPORTANT]
+> Urutan kaki dan parameter transistor adalah nilai tipikal yang dimasukkan dari ingatan terhadap lembar data dan **belum** dicek ulang dengan dokumen aslinya. Cocokkan dengan lembar data sebelum dipakai sebagai acuan perangkat keras nyata.
+
+---
+
+## 🔩 Komponen yang didukung
+
+<details>
+<summary><b>Kode transistor</b> (klik untuk membuka)</summary>
+
+Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari sisi datar TO-92 atau sisi depan TO-220). B/G = Basis/Gate, C/D = Kolektor/Drain, E/S = Emitor/Source. hFE, Vth, dan k adalah nilai tipikal lembar data (k diturunkan dari Rds(on)), bukan jaminan.
+
+| Kode | Jenis | Kemasan | Kaki (atas → bawah) | hFE atau Vth, k | Daya maks tanpa heatsink |
+|---|---|---|---|---|---|
+| 2N3904 | NPN | TO-92 | E · B · C | hFE 150 | 0,625 W |
+| BC547 | NPN | TO-92 | C · B · E | hFE 250 | 0,5 W |
+| BC337 | NPN | TO-92 | C · B · E | hFE 250 | 0,625 W |
+| PN2222A | NPN | TO-92 | E · B · C | hFE 200 | 0,625 W |
+| TIP31C | NPN daya | TO-220 | B · C · E | hFE 50 | 2 W |
+| 2N3906 | PNP | TO-92 | E · B · C | hFE 120 | 0,625 W |
+| BC557 | PNP | TO-92 | C · B · E | hFE 250 | 0,5 W |
+| TIP32C | PNP daya | TO-220 | B · C · E | hFE 50 | 2 W |
+| 2N7000 | MOSFET N | TO-92 | S · G · D | Vth 2,1 V, k 0,0127 | 0,4 W |
+| BS170 | MOSFET N | TO-92 | D · G · S | Vth 2,1 V, k 0,0127 | 0,83 W |
+| IRLZ44N | MOSFET N level logika | TO-220 | G · D · S | Vth 1,7 V, k 6,9 | 2 W |
+| IRF540N | MOSFET N | TO-220 | G · D · S | Vth 3 V, k 1,6 | 2 W |
+| IRF9540N | MOSFET P | TO-220 | G · D · S | Vth 3 V (kanal P), k 0,6 | 2 W |
+
+Urutan kaki yang berbeda itu disengaja: 2N3904 (E-B-C) dan BC547 (C-B-E) sama-sama NPN TO-92 tetapi kaki kolektornya berlawanan; 2N7000 (S-G-D) dan BS170 (D-G-S) sama-sama MOSFET N TO-92 dengan drain dan source terbalik. Sambungkan kabel berdasarkan nama pin, bukan posisi.
+
+</details>
+
+<details>
+<summary><b>Komponen lain</b></summary>
+
+- **Warna LED:** merah (Vf 1,8 V), kuning (2,0 V), hijau (2,1 V), biru (3,0 V).
+- **Dioda:** 1N4148 (0,72 V), 1N4007 (0,68 V), 1N5819 Schottky (0,3 V), BAT54 Schottky (0,4 V); Vf pada arus sekitar 10 mA.
+- **Kapasitor:** elco/elektrolit (16 V), keramik (50 V), tantalum (10 V), film/mylar (63 V). Elco dan tantalum berkutub (pin 1 = +): bila terbalik, tegangan terjepit sekitar −1 V, arus mengalir, dan muncul peringatan. Kapasitansi diketik manual (bawaan 10 µF).
+
+</details>
+
+<details>
+<summary><b>Model panas dan batas kerusakan</b></summary>
+
+Pada daya nominal, suhu naik 60 °C di atas suhu ruang (25 °C), dengan konstanta waktu pemanasan sekitar 1,5 detik. Komponen meledak saat mencapai batasnya, lalu berperilaku sebagai rangkaian terbuka sampai rangkaian diedit atau direset.
+
+| Komponen | Daya nominal | Meledak di | Catatan |
+|---|---|---|---|
+| Resistor | 0,25 W | 170 °C | |
+| Induktor | 0,5 W (rugi kawat 0,5 Ω × I²) | 160 °C | |
+| LED | 0,06 W | 120 °C | rusak karena arus maju berlebih (sekitar 50 mA ke atas); terbalik hanya tidak menyala |
+| Dioda | 1 W | 150 °C | |
+| Kapasitor | 0,25 W | 105 °C | polaritas terbalik dan tegangan berlebih memanaskannya cepat |
+| Baterai / Sumber AC | 2 W (rugi hambatan dalam 1 Ω × I²) | 100 °C | sekitar 1,6 A sudah cukup untuk lama-lama meledakkannya |
+| Transistor | daya maks tanpa heatsink × 60/125 | 150 °C | MOSFET: tegangan gate melebihi batas kodenya menembus isolator gate |
+
+Nilai ini perkiraan untuk belajar, bukan data lembar data. Tembus balik, efek Early, batas Vceo/Vds, dan dioda bodi MOSFET belum dimodelkan.
+
+</details>
+
+---
+
+## 🏗️ Arsitektur
+
+Semuanya berjalan di browser; server hanya menyajikan file statis. Skrip berbagi variabel global, jadi urutan pemuatan di `index.html` wajib dijaga.
+
+<details>
+<summary><b>Struktur repositori</b></summary>
+
+```
+index.html               kerangka halaman
+assets/css/style.css     gaya tampilan
+assets/js/i18n.js        pembantu lokalisasi: loc(), applyI18n(), bahasa aktif
+assets/js/lang-id.js     kamus bahasa Indonesia (string English adalah teks sumber)
+assets/js/parts.js       pustaka komponen: transistor, dioda, warna LED, tipe kapasitor (hanya data)
+assets/js/core.js        tabel komponen, state, rute kabel, solver MNA, model transistor, model panas
+assets/js/scope.js       osiloskop digital
+assets/js/editor.js      interaksi kanvas, undo/redo, simpan/muat, keyboard
+assets/js/app.js         toolbar, Pick Parts, inspektor, gambar, efek, loop utama, boot
+assets/js/generator.js   pembuat rangkaian: rumus desain (bisa juga dipakai dari Node)
+assets/js/gen-ui.js      jendela pembuat rangkaian
+assets/knowledge/        knowledge pack hasil generate (data, belum dipakai simulator)
+brain/                   harness solver headless, lab eksperimen, pembaruan data terjadwal
+.github/workflows/       CI, pembaruan data terjadwal, deploy FTP
+```
+
+Urutan muat: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
+
+</details>
+
+### Menambah komponen
+
+Transistor, dioda, warna LED, dan tipe kapasitor adalah data biasa di [`assets/js/parts.js`](assets/js/parts.js); acuan field ada di bagian atas file itu. Menambah komponen dari jenis yang sudah ada cukup satu entri baru: `core.js`, pemilih komponen, dan inspektor membangun tabelnya dari data itu. Beri satu baris `note`, dan tambahkan terjemahan Indonesia untuk note itu di `assets/js/lang-id.js` bila ingin diterjemahkan (terjemahan yang tidak ada akan jatuh ke English). *Jenis* komponen baru (misalnya JFET) tetap butuh kode solver dan gambar.
+
+---
+
+## 🛠️ Pengembangan
+
+```bash
+cd brain
+node src/smoke.js     # menjalankan semua eksperimen di solver headless (Node 20+, tanpa dependensi)
+```
+
+Smoke test memuat skrip browser ke konteks `node:vm` dengan DOM palsu, membangun tiap rangkaian, menjalankannya, dan membandingkan hasilnya dengan teori. Tes ini juga memeriksa setiap rangkaian yang dihasilkan pembuat rangkaian. CI menjalankan cek sintaks semua file `assets/js/*.js` ditambah tes ini pada setiap push dan pull request.
+
+Tentang lab eksperimen dan pembaruan data terjadwal: [`brain/README.md`](brain/README.md).
+
+<details>
+<summary><b>Hosting dan deploy</b></summary>
+
+**GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / root. Alamatnya biasanya `https://<akun>.github.io/GetSimulated/`.
+
+**InfinityFree (otomatis):** setiap push ke `main` menjalankan `.github/workflows/deploy.yml` yang meng-upload `index.html` dan `assets/` ke `htdocs` lewat FTP. Pengaturan satu kali: catat detail FTP di panel InfinityFree (Accounts → Manage → FTP Details) lalu tambahkan secret repositori `FTP_SERVER` (hostname FTP, bukan domain situs), `FTP_USERNAME`, dan `FTP_PASSWORD`. `README*.md`, `LOG.md`, `brain/`, dan `.github/` tidak diupload.
+
+**Cache:** link CSS dan JS di `index.html` memakai parameter `?v=...`. Ubah nilainya setiap kali file di `assets/` berubah agar browser mengambil versi baru.
+
+</details>
+
+---
+
+## 🗺️ Roadmap
+
+Ide, bukan janji:
+
+- [ ] Verifikasi urutan kaki dan parameter transistor terhadap lembar data, lalu tandai komponen sebagai reviewed
+- [ ] Lebih banyak pola pembuat rangkaian dan kode komponen
+- [ ] Tembus balik LED dan dioda, efek Early, dioda bodi MOSFET
+- [ ] Memakai knowledge pack di dalam simulator
+- [ ] Jenis komponen baru (misalnya JFET, op-amp)
+
+---
+
+## 🤝 Kontribusi
+
+Pull request diterima. Mohon tulis kode dan komentar dalam bahasa English dan lewatkan teks untuk pengguna lewat `loc()`.
+
+> [!IMPORTANT]
+> Setiap review atau perubahan wajib dicatat di bagian paling atas [`LOG.md`](LOG.md) (ditulis dalam bahasa English).
+
+---
+
+<div align="center">
+
+[English](README.md) | **Bahasa Indonesia**
+
+</div>
