@@ -44,7 +44,7 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 
 ## 🚀 Mulai cepat
 
-1. Buka [demo live](https://lemanuck.github.io/GetSimulated/), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
+1. Buka [demo live](https://getsimulated.page.gd/), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
 2. Tekan **Pick Parts**, pilih komponen, lalu klik kanvas untuk menaruhnya.
 3. **Tekan dan seret dari pin** (titik biru di ujung komponen) ke pin lain untuk menyambung kabel.
 4. Pilih komponen untuk melihat tegangan, arus, daya, dan suhunya. Tekan **Reset Simulasi** setelah memperbaiki rangkaian yang rusak.
