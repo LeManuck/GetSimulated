@@ -881,6 +881,300 @@
       ],
       "first_seen": "2026-12-03",
       "last_seen": "2026-12-03"
+    },
+    {
+      "id": "9ef7162d17d1",
+      "component": "mosfet",
+      "kind": "property",
+      "claim": "Mosfet adalah jenis transistor efek medan yang memiliki gerbang berisolasi untuk mengatur konduktivitas perangkat.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "f4e787d8c3eb",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Mosfet dapat digunakan untuk memperkuat atau mengalihkan sinyal elektronik berdasarkan tegangan yang diterapkan pada gerbang.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "50aa1ccbd61d",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Mosfet memerlukan hampir nol arus masukan untuk mengendalikan arus beban pada kondisi keadaaan tunak atau frekuensi rendah.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "168000b4b800",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Pada frekuensi tinggi atau saat beralih cepat, mosfet mungkin memerlukan arus yang signifikan untuk mengisi dan mengosongkan kapasitansi gerbangnya.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "635f6de6eaf5",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Pada mosfet mode peningkatan, tegangan yang diterapkan pada terminal gerbang meningkatkan konduktivitas perangkat.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "9c2afa1589d1",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Pada transistor mode penipisan, tegangan yang diterapkan pada gerbang mengurangi konduktivitas.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "348b194e45c0",
+      "component": "mosfet",
+      "kind": "type",
+      "claim": "Mosfet dapat dibuat dengan saluran tipe-p atau tipe-n untuk membentuk rangkaian sakelar konsumsi daya sangat rendah.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "9e9f876dc0d5",
+      "component": "mosfet",
+      "kind": "wiring",
+      "claim": "Ketika tegangan diterapkan antara gerbang dan sumber, medan listrik menembus oksida dan menciptakan lapisan inversi atau saluran.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "7fa2b02051df",
+      "component": "penguat operasional",
+      "kind": "property",
+      "claim": "Penguat operasional memiliki dua masukan diferensial yang terdiri dari masukan non-inverting bertanda positif dan masukan inverting bertanda negatif.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "506716a9803c",
+      "component": "penguat operasional",
+      "kind": "behavior",
+      "claim": "Penguat operasional memperkuat selisih tegangan antara kedua terminal masukannya untuk menghasilkan tegangan keluaran.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "6d5646b1ffbc",
+      "component": "penguat operasional",
+      "kind": "formula",
+      "claim": "Tegangan keluaran penguat operasional dirumuskan sebagai Vout = AOL dikali selisih tegangan masukan non-inverting dan inverting.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "ec29fc08f74e",
+      "component": "penguat operasional",
+      "kind": "limit",
+      "claim": "Penguatan terbuka pada penguat operasional terintegrasi tipikal bernilai sangat besar atau seratus ribu atau lebih.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "37caef42acab",
+      "component": "penguat operasional",
+      "kind": "behavior",
+      "claim": "Tanpa umpan balik negatif, penguat operasional loop terbuka bertindak sebagai komparator tegangan.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "08630cc45785",
+      "component": "penguat operasional",
+      "kind": "wiring",
+      "claim": "Umpan balik negatif diterapkan dengan mengumpankan sebagian tegangan keluaran kembali ke terminal masukan inverting.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "1ba1da3e8dce",
+      "component": "penguat operasional",
+      "kind": "behavior",
+      "claim": "Umpan balik negatif pada penguat operasional sangat mengurangi penguatan keseluruhan rangkaian dan membuat perilakunya lebih dapat diprediksi.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "a70428b554ee",
+      "component": "penguat operasional",
+      "kind": "formula",
+      "claim": "Penguatan lingkar tertutup pada penguat non-inverting setara dengan satu ditambah rasio hambatan umpan balik terhadap hambatan masukan.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "81946ed7b7a5",
+      "component": "penguat operasional",
+      "kind": "property",
+      "claim": "Penguat operasional ideal dianggap memiliki impedansi masukan tak terhingga dan impedansi keluaran nol.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "48b1b5991b84",
+      "component": "penguat operasional",
+      "kind": "property",
+      "claim": "Arus masukan pada penguat operasional ideal bernilai nol karena impedansi masukannya yang sangat besar.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "524c54f5db60",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Arus listrik berbanding lurus dengan tegangan dan berbanding terbalik dengan resistansi pada hukum Ohm.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "bff250f74834",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Konduktansi elektrik adalah kebalikan dari resistansi.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
+    },
+    {
+      "id": "e988af58ce01",
+      "component": "baterai",
+      "kind": "type",
+      "claim": "Tumpukan volta dan termokopel digunakan sebagai sumber tegangan dalam eksperimen awal.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04"
     }
   ]
 }
