@@ -3,7 +3,8 @@
 // datasheet differences.
 export const TYPES = ['npn', 'pnp', 'nmos', 'pmos'];
 export const PACKAGES = ['TO92', 'TO220'];
-export const CODE_RE = /^[A-Z][A-Z0-9]{2,11}$/;
+// Part codes are 3 to 12 upper-case letters and digits and may start with a digit (2N3904, 2N7000)
+export const CODE_RE = /^[A-Z0-9]{3,12}$/;
 
 export const isBjt = type => type === 'npn' || type === 'pnp';
 
