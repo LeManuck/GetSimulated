@@ -1,9 +1,3 @@
 {
-  "parts": {
-    "BC548": {
-      "status": "rejected",
-      "date": "2026-12-05",
-      "reason": "fewer than two usable answers"
-    }
-  }
+  "parts": {}
 }
