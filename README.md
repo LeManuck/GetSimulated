@@ -4,7 +4,7 @@
 
 **Interactive electronic circuit simulator that runs entirely in your browser**
 
-[![Simulator CI](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml/badge.svg)](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml)
+[![Simulator CI](https://github.com/LeManuck/GetSimulated/actions/workflows/ci.yml/badge.svg)](https://github.com/LeManuck/GetSimulated/actions/workflows/ci.yml)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JavaScript-f7df1e)
 ![Solver](https://img.shields.io/badge/solver-MNA%20%2B%20Newton--Raphson-blue)
@@ -57,7 +57,7 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 - Language: add `?lang=en` or `?lang=id` to the address; otherwise the browser language is used.
 
 > [!IMPORTANT]
-> Transistor leg orders and parameters are typical values entered from memory of the datasheets and have **not** been checked against the original documents. Compare them with the datasheet before using them as a reference for real hardware.
+> Transistor leg orders and parameters are typical values and have **not** been checked against the original datasheets. Compare them with the datasheet before using them as a reference for real hardware.
 
 ---
 
@@ -85,6 +85,8 @@ Leg order is listed from top to bottom in the picture (= left to right seen from
 | IRF9540N | P-MOSFET | TO-220 | G · D · S | Vth 3 V (P-channel), k 0.6 | 2 W |
 
 Different leg orders are deliberate: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 with opposite collector legs; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Wire by pin name, not by position.
+
+Parts added later by the proposal job (see below) are marked `proposed: true` in `assets/js/parts.js` until someone checks them against a datasheet, and are not listed in this table.
 
 </details>
 
@@ -138,8 +140,8 @@ assets/js/app.js         toolbar, Pick Parts, inspector, drawing, effects, main 
 assets/js/generator.js   circuit generator: design formulas (also usable from Node)
 assets/js/gen-ui.js      circuit generator dialog
 assets/knowledge/        generated knowledge pack (data, not used by the simulator yet)
-brain/                   headless solver harness, experiment lab, scheduled data update
-.github/workflows/       CI, scheduled data update, FTP deploy
+library/                 headless solver harness, experiment lab, scheduled data update, part proposals
+.github/workflows/       CI, scheduled data update, part proposals, FTP deploy
 ```
 
 Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
@@ -150,25 +152,28 @@ Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.
 
 Transistors, diodes, LED colours and capacitor types are plain data in [`assets/js/parts.js`](assets/js/parts.js); the field reference is at the top of that file. Adding a part of an existing kind is one new entry: `core.js`, the picker and the inspector build their tables from it. Give it a one-line `note`, and add an Indonesian translation of that note to `assets/js/lang-id.js` if you want it translated (missing translations fall back to English). A new component *kind* (for example a JFET) still needs solver and drawing code.
 
+**Automatic proposals:** a weekly workflow takes the next code from [`library/part-queue.json`](library/part-queue.json), lets two independent providers propose its data, verifies it in the solver and opens a **pull request** with a review checklist. Nothing is merged automatically, and the values are not taken from a datasheet, so every proposal must be checked against the real datasheet. Details: [`library/README.md`](library/README.md).
+
 ---
 
 ## 🛠️ Development
 
 ```bash
-cd brain
-node src/smoke.js     # runs every experiment in the headless solver (Node 20+, no dependencies)
+cd library
+node src/smoke.js          # runs every experiment in the headless solver (Node 20+, no dependencies)
+node src/parts/check.js    # validates every part and runs each transistor in a driven / not driven circuit
 ```
 
-The smoke test loads the browser scripts into a `node:vm` context with a fake DOM, builds each circuit, runs it and compares the result with theory. It also checks every circuit the generator produces. CI runs a syntax check of all `assets/js/*.js` files plus this test on every push and pull request.
+The smoke test loads the browser scripts into a `node:vm` context with a fake DOM, builds each circuit, runs it and compares the result with theory. It also checks every circuit the generator produces. CI runs a syntax check of all `assets/js/*.js` files plus both tests on every push and pull request.
 
-More about the experiment lab and the scheduled data update: [`brain/README.md`](brain/README.md).
+More about the experiment lab, the scheduled data update and part proposals: [`library/README.md`](library/README.md).
 
 <details>
 <summary><b>Hosting and deploy</b></summary>
 
 **GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / root. The address is usually `https://<account>.github.io/GetSimulated/`.
 
-**InfinityFree (automatic):** every push to `main` runs `.github/workflows/deploy.yml`, which uploads `index.html` and `assets/` to `htdocs` over FTP. One-time setup: note the FTP details in the InfinityFree panel (Accounts → Manage → FTP Details) and add the repository secrets `FTP_SERVER` (the FTP hostname, not the site domain), `FTP_USERNAME` and `FTP_PASSWORD`. `README*.md`, `LOG.md`, `brain/` and `.github/` are not uploaded.
+**InfinityFree (automatic):** every push to `main` runs `.github/workflows/deploy.yml`, which uploads `index.html` and `assets/` to `htdocs` over FTP. One-time setup: note the FTP details in the InfinityFree panel (Accounts → Manage → FTP Details) and add the repository secrets `FTP_SERVER` (the FTP hostname, not the site domain), `FTP_USERNAME` and `FTP_PASSWORD`. `README*.md`, `LOG.md`, `library/` and `.github/` are not uploaded.
 
 **Cache:** the CSS and JS links in `index.html` carry a `?v=...` parameter. Change it whenever a file in `assets/` changes so browsers fetch the new version.
 
