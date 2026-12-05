@@ -1,0 +1,28 @@
+{
+  "note": "Maintainer-curated candidates for the part proposal job. type and package are trusted hints and must be supported kinds (npn, pnp, nmos, pmos) and packages (TO92, TO220). Remove an entry from library/data/part-state.json to retry it.",
+  "queue": [
+    { "code": "BC548", "type": "npn", "package": "TO92" },
+    { "code": "BC546", "type": "npn", "package": "TO92" },
+    { "code": "BC639", "type": "npn", "package": "TO92" },
+    { "code": "2N4401", "type": "npn", "package": "TO92" },
+    { "code": "2N5551", "type": "npn", "package": "TO92" },
+    { "code": "S8050", "type": "npn", "package": "TO92" },
+    { "code": "BC558", "type": "pnp", "package": "TO92" },
+    { "code": "BC640", "type": "pnp", "package": "TO92" },
+    { "code": "2N4403", "type": "pnp", "package": "TO92" },
+    { "code": "2N5401", "type": "pnp", "package": "TO92" },
+    { "code": "S8550", "type": "pnp", "package": "TO92" },
+    { "code": "TIP41C", "type": "npn", "package": "TO220" },
+    { "code": "TIP42C", "type": "pnp", "package": "TO220" },
+    { "code": "BD243C", "type": "npn", "package": "TO220" },
+    { "code": "BD244C", "type": "pnp", "package": "TO220" },
+    { "code": "IRF520N", "type": "nmos", "package": "TO220" },
+    { "code": "IRFZ44N", "type": "nmos", "package": "TO220" },
+    { "code": "IRF3205", "type": "nmos", "package": "TO220" },
+    { "code": "IRL540N", "type": "nmos", "package": "TO220" },
+    { "code": "IRF630", "type": "nmos", "package": "TO220" },
+    { "code": "BS250", "type": "pmos", "package": "TO92" },
+    { "code": "IRF9Z34N", "type": "pmos", "package": "TO220" },
+    { "code": "IRF4905", "type": "pmos", "package": "TO220" }
+  ]
+}
