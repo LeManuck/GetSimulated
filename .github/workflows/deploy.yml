@@ -35,8 +35,8 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
-            brain/**
-            README.md
+            library/**
+            README*.md
             LOG.md
 
       - name: Wait before retrying
@@ -57,6 +57,6 @@ jobs:
             **/.git*
             **/.git*/**
             .github/**
-            brain/**
-            README.md
+            library/**
+            README*.md
             LOG.md

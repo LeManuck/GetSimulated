@@ -1,0 +1,37 @@
+# Verifies that the headless solver, the experiment lab and the part library still pass. Needs no secrets.
+# Also started explicitly by the part proposal workflow, because pull requests created with GITHUB_TOKEN do not trigger it.
+name: Simulator CI
+
+on:
+  push:
+    paths:
+      - 'library/**'
+      - 'assets/js/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'library/**'
+      - 'assets/js/**'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Headless simulator and part library checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check browser scripts
+        run: for f in assets/js/*.js; do node --check "$f" || exit 1; done
+      - name: Run experiments
+        working-directory: library
+        run: node src/smoke.js
+      - name: Check part library
+        working-directory: library
+        run: node src/parts/check.js
