@@ -128,6 +128,12 @@ const pinName = e => {
 // Transistor code groups in the inspector selector
 const KG = [['npn', 'NPN transistor'], ['pnp', 'PNP transistor'], ['nmos', 'N-channel MOSFET'], ['pmos', 'P-channel MOSFET']];
 
+// Label of one gain choice in the inspector: typical, the ends of the datasheet range, or a datasheet gain group
+const gainLabel = g => g.key == 'typ' ? loc('Typical') + ' · ' + g.bf
+  : g.key == 'min' ? loc('Minimum of range') + ' · ' + g.bf
+  : g.key == 'max' ? loc('Maximum of range') + ' · ' + g.bf
+  : loc('Group {g}', { g: g.key }) + ' · ' + g.range[0] + '–' + g.range[1] + ' (≈' + g.bf + ')';
+
 function ui() {
   document.querySelectorAll('#main-tools [data-k]').forEach(b => b.classList.toggle('on', b.dataset.k == S.tool));
   $('#run-icon').textContent = S.run ? '⏸' : '▶';
@@ -188,7 +194,7 @@ function ui() {
 
   // Selected component inspector
   const t = T[c.t];
-  $('#dso-comp-badge').textContent = c.t == 'Q' ? tp(c) === TR[c.ct] ? c.ct : TR_DEF : t.n;
+  $('#dso-comp-badge').textContent = c.t == 'Q' ? (TR[c.ct] ? c.ct : TR_DEF) : t.n;
   const labelPreset = c.t == 'D' ? loc('LED colour') : c.t == 'J' ? loc('Diode type') : loc('Preset value');
 
   let h = `
@@ -222,14 +228,26 @@ function ui() {
             <span style="font-weight:600; min-width:20px;">${t.u}</span>
           </div>`;
   } else if (c.t == 'Q') {
-    // Transistor: pick a real part code; kind, package, leg order and parameters follow the code
+    // Transistor: pick a real part code; kind, package, leg order and parameters follow the code. A bipolar part with
+    // several gain choices (datasheet range or gain groups) also gets a gain selector.
     const P = tp(c), key = TR[c.ct] ? c.ct : TR_DEF;
+    const gcs = isB(c) ? (TR[key].gc || []) : [];
+    const gcur = c.hg && TR[key].vr && TR[key].vr[c.hg] ? c.hg : 'typ';
+    const gainRow = gcs.length > 1
+      ? `<div class="prop-row">
+            <label>${loc('Gain (hFE)')}</label>
+            <select id="qhg">
+              ${gcs.map(g => `<option value="${g.key}" ${g.key == gcur ? 'selected' : ''}>${gainLabel(g)}</option>`).join('')}
+            </select>
+          </div>`
+      : '';
     h += `<div class="prop-row">
             <label>${loc('Code')}</label>
             <select id="qtp">
               ${KG.map(([k, n]) => `<optgroup label="${loc(n)}">${Object.keys(TR).filter(x => TR[x].k == k).map(x => `<option value="${x}" ${x == key ? 'selected' : ''}>${x}</option>`).join('')}</optgroup>`).join('')}
             </select>
           </div>
+          ${gainRow}
           <div class="temp-note" style="padding-left:0; margin:0;">
             ${P.d}.<br>${loc('Package')} ${P.pk == 'TO220' ? 'TO-220' : 'TO-92'} · ${loc('legs top to bottom:')} <b>${P.o.split('').join(' · ')}</b> · ${isB(c) ? 'hFE ' + P.bf : 'Vth ' + P.vt + ' V'}
           </div>`;
@@ -305,8 +323,11 @@ function ui() {
   }
   if ($('#fv')) $('#fv').onchange = e => { c.f = +e.target.value; ui(); };
   if ($('#ctp')) $('#ctp').onchange = e => { snap(); c.ct = e.target.value; ui(); };
-  // Changing the transistor code moves the legs, so attached wires are re-routed and the simulation restarts
-  if ($('#qtp')) $('#qtp').onchange = e => { snap(); c.ct = e.target.value; reroute(linksOf(c.id)); build(); ui(); };
+  // Changing the transistor code moves the legs, so attached wires are re-routed and the simulation restarts. The gain
+  // choice belongs to the old code, so it goes back to typical.
+  if ($('#qtp')) $('#qtp').onchange = e => { snap(); c.ct = e.target.value; c.hg = undefined; reroute(linksOf(c.id)); build(); ui(); };
+  // Changing the gain only changes a parameter of the model: the simulation keeps running
+  if ($('#qhg')) $('#qhg').onchange = e => { snap(); c.hg = e.target.value == 'typ' ? undefined : e.target.value; ui(); };
 }
 
 function fit() {
