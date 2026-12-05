@@ -41,14 +41,14 @@ function buildPrompt(item, context) {
   return `Part code: ${item.code}
 Kind: ${item.type}; package: ${item.package} (both come from the maintainer; repeat them unchanged).
 Return JSON with exactly these fields:
-{"code":"${item.code}","type":"${item.type}","package":"${item.package}","pins":"...","hfe":null,"vth":null,"rds_on_ohm":null,"rds_test_vgs":null,"vgmax":null,"pmax":null,"note":"..."}
+{"code":"${item.code}","type":"${item.type}","package":"${item.package}","pins":"...","hfe":null,"hfe_min":null,"hfe_max":null,"vth":null,"rds_on_ohm":null,"rds_test_vgs":null,"vgmax":null,"pmax":null,"note":"..."}
 Field rules:
 - pins: three letters (${letters}), the leg order seen from the flat face (TO-92) or the printed face (TO-220) with the legs pointing down, read from left to right.
-- hfe: typical DC current gain at about 10 mA to 100 mA (bipolar parts only, otherwise null).
+- hfe, hfe_min, hfe_max (bipolar parts only, otherwise null): DC current gain at about 10 mA to 100 mA. Many datasheets give a range or gain groups instead of one number. Then give hfe_min and hfe_max of the range stated for the whole part (and hfe as a typical value if the datasheet gives one). A range is fine; do not answer null just because the gain is not a single number.
 - vth: typical gate threshold voltage in volts as a positive number (MOSFET only; for P-channel give the absolute value).
 - rds_on_ohm and rds_test_vgs: the typical on-resistance in ohms and the gate-source voltage in volts at which it is specified (MOSFET only).
 - vgmax: maximum gate-source voltage in volts as a positive number (MOSFET only).
-- pmax: total power dissipation in free air without a heatsink, in watts (typically 0.5 to 0.83 for TO-92 and 1.5 to 2 for TO-220).
+- pmax: total power dissipation in free air without a heatsink, in watts (typically 0.5 to 0.83 for TO-92 and 1.5 to 2 for TO-220); null if the datasheet does not state it.
 - note: one line of at most 70 characters in English without quotes, for example "General-purpose NPN, Ic max 100 mA".
 
 <context>
@@ -62,6 +62,14 @@ const abs = v => (v == null ? null : Math.abs(v));
 // "TO-92", "to92" and "TO 92" all mean TO92
 const normPkg = s => String(s ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
+// Gain: a stated typical value, otherwise the geometric mean of the stated range
+function gainOf(raw) {
+  const typ = num(raw.hfe), lo = num(raw.hfe_min), hi = num(raw.hfe_max);
+  if (typ > 0) return typ;
+  if (lo > 0 && hi >= lo) return Math.sqrt(lo * hi);
+  return null;
+}
+
 // Turn one provider answer into comparable numbers. Returns { c } or { why } with the reason it is unusable.
 function toCandidate(raw, item) {
   if (!raw || typeof raw !== 'object') return { why: 'answer is not a JSON object' };
@@ -72,7 +80,7 @@ function toCandidate(raw, item) {
   if (!pinsOk(pins, item.type)) return { why: `pin order not usable (${JSON.stringify(raw.pins)})` };
   const c = { pins, pmax: num(raw.pmax) > 0 ? num(raw.pmax) : null, note: oneLine(raw.note) };
   if (isBjt(item.type)) {
-    c.hfe = num(raw.hfe);
+    c.hfe = gainOf(raw);
   } else {
     const vth = abs(num(raw.vth)), rds = num(raw.rds_on_ohm), vg = num(raw.rds_test_vgs);
     c.vth = vth;
@@ -95,10 +103,11 @@ const KIND_LABEL = { npn: 'NPN transistor', pnp: 'PNP transistor', nmos: 'N-chan
 
 // All answers must agree with the first one; the entry holds the combined (rounded) values. The power rating is optional:
 // it is compared only between providers that state it, and a package default is used (and reported) when none does.
+// Gain tolerance is wide (2x) because providers may quote different gain groups of the same part.
 function agree(cands, item) {
   if (cands.length < 2) return { ok: false, reason: 'fewer than two usable answers' };
   const [a, ...rest] = cands;
-  const tol = isBjt(item.type) ? { hfe: 1.3 } : { k: 2, vgmax: 1.25 };
+  const tol = isBjt(item.type) ? { hfe: 2 } : { k: 2, vgmax: 1.25 };
   for (const b of rest) {
     if (a.pins !== b.pins) return { ok: false, reason: `pin order disagrees (${a.pins} vs ${b.pins})` };
     for (const [key, t] of Object.entries(tol)) {
@@ -216,7 +225,7 @@ async function main() {
       for (const a of added) {
         const e = a.entry;
         const pm = `Pmax ${e.pmax} W${a.pmaxDefault ? ' (package default: no provider gave a value)' : ''}`;
-        const par = isBjt(e.type) ? `hFE ${e.hfe}, ${pm}` : `Vth ${e.vth} V, k ${e.k}, Vgs max ${e.vgmax} V, ${pm}`;
+        const par = isBjt(e.type) ? `hFE ${e.hfe} (middle of the stated range), ${pm}` : `Vth ${e.vth} V, k ${e.k}, Vgs max ${e.vgmax} V, ${pm}`;
         L.push(`| ${a.code} | ${e.type} | ${e.package} | ${e.pins.split('').join(' · ')} | ${par} | ${a.bench.on.i_A * 1000} mA, ${a.bench.on.v_V} V |`);
       }
       L.push('', '### Review checklist', '');
