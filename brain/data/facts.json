@@ -1175,6 +1175,396 @@
       ],
       "first_seen": "2026-12-04",
       "last_seen": "2026-12-04"
+    },
+    {
+      "id": "b667d38b6c5a",
+      "component": "konduktor",
+      "kind": "behavior",
+      "claim": "Jumlah aljabar arus yang bertemu pada suatu titik sambungan dalam jaringan konduktor adalah nol.",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "9800e3314df1",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Total penurunan tegangan terarah di sekeliling loop tertutup apa pun yang mencakup sumber tegangan dan resistor adalah nol.",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "fe25cbe0a408",
+      "component": "baterai",
+      "kind": "behavior",
+      "claim": "Hukum arus dan tegangan Kirchhoff dapat diterapkan pada jaringan listrik yang memiliki dua sumber tegangan dan tiga resistor.",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "7a0dd2163eb5",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "Pembagi tegangan resistif dibentuk dengan menghubungkan dua resistor secara seri dan mengambil tegangan keluaran di antara keduanya.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "c16de7de9a98",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Tegangan keluaran pembagi resistif dihitung dari tegangan masukan dikali rasio R2 terhadap total resistansi R1 ditambah R2.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "4d90b3c9dce8",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Jika nilai R1 dan R2 identik pada pembagi resistif, maka tegangan keluarannya adalah setengah dari tegangan masukan.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "6b8f6d901792",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Probe pembagi tegangan menggunakan resistor khusus dapat digunakan untuk mengukur tegangan listrik hingga 100 kV.",
+      "quantity": {
+        "value": 100,
+        "unit": "kV"
+      },
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "10b69de0ab93",
+      "component": "kapasitor",
+      "kind": "limit",
+      "claim": "Probe pembagi kapasitif digunakan untuk pengukuran tegangan di atas 100 kV guna mencegah disipasi panas berlebih.",
+      "quantity": {
+        "value": 100,
+        "unit": "kV"
+      },
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "29d092a52d8b",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Rangkaian pembagi tegangan kapasitif tidak melewatkan arus searah atau input DC.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "25238db1296f",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Pada pembagi kapasitif dengan masukan AC, tegangan keluaran dihitung dari tegangan masukan dikali C1 dibagi penjumlahan C1 dan C2.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "7121cc635bc8",
+      "component": "induktor",
+      "kind": "formula",
+      "claim": "Tegangan keluaran pembagi induktif tanpa induktansi timbal-balik dihitung dari tegangan masukan dikali L2 dibagi total L1 ditambah L2.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "df6a44180334",
+      "component": "induktor",
+      "kind": "behavior",
+      "claim": "Pembagi tegangan induktif membagi tegangan masukan AC berdasarkan reaktansi atau induktansi dari elemen-elemennya.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "74590fd7f7ee",
+      "component": "potensiometer",
+      "kind": "wiring",
+      "claim": "Potensiometer dapat dipasang sebagai pembagi tegangan variabel yang resistansinya berubah seiring perputaran porosnya.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "79c3557f9ca7",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Impedansi sumber efektif keluaran dari pembagi tegangan setara dengan hubungan paralel antara impedansi Z1 dan Z2.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "3ee81fe2e3ba",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Sensitivitas terhadap beban dapat diturunkan dengan memperkecil impedansi pembagi, namun meningkatkan konsumsi daya dan panas.",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "a2004e3a6f43",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor yang bermuatan akan melepaskan simpanan energinya ketika terhubung dalam satu simpal dengan resistor.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "23b9fa5cf2bb",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Impedansi kompleks dari resistor bernilai riil dan setara dengan nilai resistansinya.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "e03c47c880e8",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Impedansi kompleks pada kapasitor sama dengan satu dibagi perkalian kapasitansi dengan frekuensi kompleks s.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "3b83675061af",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor bertindak layaknya sirkuit hubung singkat saat frekuensi sinyal sangat tinggi mendekati tak terhingga.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "963a719bb475",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor berperilaku seperti rangkaian terbuka saat frekuensi sinyal sangat rendah atau mendekati nol.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "2243a636998c",
+      "component": "kapasitor",
+      "kind": "wiring",
+      "claim": "Pemasangan jalur keluaran melintasi kapasitor menghasilkan filter lolos rendah yang meredam frekuensi tinggi.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "d65e142d7b59",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "Rangkaian berfungsi sebagai filter lolos tinggi ketika sinyal keluaran diambil melewati resistor.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "591afcb5a8e0",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Konstanta waktu tau pada rangkaian RC sama dengan resistansi dikalikan dengan kapasitansi.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "1437b02242c2",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Tegangan peluruhan kapasitor menurun secara eksponensial menuju nol mengikuti fungsi konstanta waktu.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "5d53e229f917",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Tegangan pada resistor mendahului tegangan masukan sebesar 90 derajat pada frekuensi arus searah.",
+      "quantity": {
+        "value": 90,
+        "unit": "derajat"
+      },
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "7b1097493c62",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Tegangan pada kapasitor berada dalam satu fase dengan sinyal tegangan masukan pada frekuensi 0 Hz.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
+    },
+    {
+      "id": "2b2145e5d216",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Frekuensi sudut pemutus pada filter terjadi pada nilai satu dibagi perkalian resistansi dan kapasitansi.",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ],
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-05"
     }
   ]
 }

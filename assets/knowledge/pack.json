@@ -1,16 +1,29 @@
 {
   "version": 1,
-  "generated": "2026-12-04T04:35:46.504Z",
+  "generated": "2026-12-05T04:22:42.636Z",
   "license": "Ringkasan fakta dari Wikipedia (CC BY-SA 4.0); tiap fakta menyertakan tautan sumbernya.",
   "stats": {
-    "facts": 82,
+    "facts": 109,
     "byStatus": {
-      "unverified": 82
+      "unverified": 109
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
   },
   "facts": [
+    {
+      "id": "fe25cbe0a408",
+      "component": "baterai",
+      "kind": "behavior",
+      "claim": "Hukum arus dan tegangan Kirchhoff dapat diterapkan pada jaringan listrik yang memiliki dua sumber tegangan dan tiga resistor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
     {
       "id": "e988af58ce01",
       "component": "baterai",
@@ -452,6 +465,19 @@
       ]
     },
     {
+      "id": "df6a44180334",
+      "component": "induktor",
+      "kind": "behavior",
+      "claim": "Pembagi tegangan induktif membagi tegangan masukan AC berdasarkan reaktansi atau induktansi dari elemen-elemennya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "4ff4d14d5e0d",
       "component": "induktor",
       "kind": "behavior",
@@ -474,6 +500,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "7121cc635bc8",
+      "component": "induktor",
+      "kind": "formula",
+      "claim": "Tegangan keluaran pembagi induktif tanpa induktansi timbal-balik dihitung dari tegangan masukan dikali L2 dibagi total L1 ditambah L2.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
         }
       ]
     },
@@ -517,6 +556,32 @@
       ]
     },
     {
+      "id": "2b2145e5d216",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Frekuensi sudut pemutus pada filter terjadi pada nilai satu dibagi perkalian resistansi dan kapasitansi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "e03c47c880e8",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Impedansi kompleks pada kapasitor sama dengan satu dibagi perkalian kapasitansi dengan frekuensi kompleks s.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "e9ef66d5a3f3",
       "component": "kapasitor",
       "kind": "property",
@@ -526,6 +591,32 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "963a719bb475",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor berperilaku seperti rangkaian terbuka saat frekuensi sinyal sangat rendah atau mendekati nol.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "3b83675061af",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor bertindak layaknya sirkuit hubung singkat saat frekuensi sinyal sangat tinggi mendekati tak terhingga.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
         }
       ]
     },
@@ -556,6 +647,88 @@
       ]
     },
     {
+      "id": "a2004e3a6f43",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Kapasitor yang bermuatan akan melepaskan simpanan energinya ketika terhubung dalam satu simpal dengan resistor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "591afcb5a8e0",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Konstanta waktu tau pada rangkaian RC sama dengan resistansi dikalikan dengan kapasitansi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "25238db1296f",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Pada pembagi kapasitif dengan masukan AC, tegangan keluaran dihitung dari tegangan masukan dikali C1 dibagi penjumlahan C1 dan C2.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "2243a636998c",
+      "component": "kapasitor",
+      "kind": "wiring",
+      "claim": "Pemasangan jalur keluaran melintasi kapasitor menghasilkan filter lolos rendah yang meredam frekuensi tinggi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "10b69de0ab93",
+      "component": "kapasitor",
+      "kind": "limit",
+      "claim": "Probe pembagi kapasitif digunakan untuk pengukuran tegangan di atas 100 kV guna mencegah disipasi panas berlebih.",
+      "quantity": {
+        "value": 100,
+        "unit": "kV"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "29d092a52d8b",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Rangkaian pembagi tegangan kapasitif tidak melewatkan arus searah atau input DC.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "88c2b4223f78",
       "component": "kapasitor",
       "kind": "property",
@@ -569,6 +742,45 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "7b1097493c62",
+      "component": "kapasitor",
+      "kind": "behavior",
+      "claim": "Tegangan pada kapasitor berada dalam satu fase dengan sinyal tegangan masukan pada frekuensi 0 Hz.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "1437b02242c2",
+      "component": "kapasitor",
+      "kind": "formula",
+      "claim": "Tegangan peluruhan kapasitor menurun secara eksponensial menuju nol mengikuti fungsi konstanta waktu.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "b667d38b6c5a",
+      "component": "konduktor",
+      "kind": "behavior",
+      "claim": "Jumlah aljabar arus yang bertemu pada suatu titik sambungan dalam jaringan konduktor adalah nol.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -872,6 +1084,19 @@
       ]
     },
     {
+      "id": "74590fd7f7ee",
+      "component": "potensiometer",
+      "kind": "wiring",
+      "claim": "Potensiometer dapat dipasang sebagai pembagi tegangan variabel yang resistansinya berubah seiring perputaran porosnya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "524c54f5db60",
       "component": "resistor",
       "kind": "formula",
@@ -898,6 +1123,45 @@
       ]
     },
     {
+      "id": "23b9fa5cf2bb",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Impedansi kompleks dari resistor bernilai riil dan setara dengan nilai resistansinya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "79c3557f9ca7",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Impedansi sumber efektif keluaran dari pembagi tegangan setara dengan hubungan paralel antara impedansi Z1 dan Z2.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "4d90b3c9dce8",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Jika nilai R1 dan R2 identik pada pembagi resistif, maka tegangan keluarannya adalah setengah dari tegangan masukan.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "bff250f74834",
       "component": "resistor",
       "kind": "formula",
@@ -920,6 +1184,49 @@
         {
           "title": "Resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "7a0dd2163eb5",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "Pembagi tegangan resistif dibentuk dengan menghubungkan dua resistor secara seri dan mengambil tegangan keluaran di antara keduanya.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "6b8f6d901792",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Probe pembagi tegangan menggunakan resistor khusus dapat digunakan untuk mengukur tegangan listrik hingga 100 kV.",
+      "quantity": {
+        "value": 100,
+        "unit": "kV"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "d65e142d7b59",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "Rangkaian berfungsi sebagai filter lolos tinggi ketika sinyal keluaran diambil melewati resistor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
         }
       ]
     },
@@ -985,6 +1292,62 @@
         {
           "title": "Resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "3ee81fe2e3ba",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Sensitivitas terhadap beban dapat diturunkan dengan memperkecil impedansi pembagi, namun meningkatkan konsumsi daya dan panas.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "c16de7de9a98",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Tegangan keluaran pembagi resistif dihitung dari tegangan masukan dikali rasio R2 terhadap total resistansi R1 ditambah R2.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "5d53e229f917",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Tegangan pada resistor mendahului tegangan masukan sebesar 90 derajat pada frekuensi arus searah.",
+      "quantity": {
+        "value": 90,
+        "unit": "derajat"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "9800e3314df1",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Total penurunan tegangan terarah di sekeliling loop tertutup apa pun yang mencakup sumber tegangan dan resistor adalah nol.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -1108,78 +1471,78 @@
   ],
   "experiments": [
     {
-      "id": "pembagi-tegangan",
-      "claim": "Resistor 1 kΩ dan 2 kΩ seri pada baterai 9 V: tegangan di titik tengah 6 V dan arus 3 mA.",
+      "id": "voltage-divider",
+      "claim": "A 1 kΩ and a 2 kΩ resistor in series across a 9 V battery: the midpoint voltage is 6 V and the current is 3 mA.",
       "covers": [
         "resistor",
-        "pembagi tegangan",
-        "hukum ohm"
+        "voltage divider",
+        "ohm's law"
       ],
       "ok": true,
       "measured": {
-        "v_tengah_V": 6,
-        "arus_A": 0.003
+        "midpoint_V": 6,
+        "current_A": 0.003
       },
       "expected": {
-        "v_tengah_V": 6,
-        "arus_A": 0.003
+        "midpoint_V": 6,
+        "current_A": 0.003
       }
     },
     {
-      "id": "hambatan-dalam-baterai",
-      "claim": "Baterai 9 V dengan hambatan dalam 10 mΩ yang dibebani resistor 10 Ω: tegangan terminalnya turun sedikit di bawah 9 V (sekitar 8,991 V), tidak naik.",
+      "id": "battery-internal-resistance",
+      "claim": "A 9 V battery with 10 mΩ internal resistance loaded by a 10 Ω resistor: the terminal voltage drops slightly below 9 V (about 8.991 V), it does not rise.",
       "covers": [
-        "baterai",
-        "hambatan dalam",
-        "tegangan terminal"
+        "battery",
+        "internal resistance",
+        "terminal voltage"
       ],
       "ok": true,
       "measured": {
-        "v_terminal_V": 8.991
+        "terminal_V": 8.991
       },
       "expected": {
-        "v_terminal_V": 8.991
+        "terminal_V": 8.991
       }
     },
     {
-      "id": "konstanta-waktu-rc",
-      "claim": "Resistor 1 kΩ dan kapasitor 100 µF dari 9 V: kapasitor mencapai 63,2% tegangan setelah sekitar 0,1 detik (τ = R × C).",
+      "id": "rc-time-constant",
+      "claim": "A 1 kΩ resistor and a 100 µF capacitor from 9 V: the capacitor reaches 63.2% of the voltage after about 0.1 s (τ = R × C).",
       "covers": [
-        "kapasitor",
+        "capacitor",
         "rc",
-        "konstanta waktu"
+        "time constant"
       ],
       "ok": true,
       "measured": {
-        "tau_detik": 0.1001
+        "tau_s": 0.1001
       },
       "expected": {
-        "tau_detik": 0.1
+        "tau_s": 0.1
       }
     },
     {
-      "id": "led-dengan-resistor",
-      "claim": "LED merah (Vf sekitar 1,8 V) dengan resistor 330 Ω pada 9 V mengalirkan arus sekitar 21 mA.",
+      "id": "led-with-resistor",
+      "claim": "A red LED (Vf about 1.8 V) with a 330 Ω resistor on 9 V carries about 21 mA.",
       "covers": [
         "led",
-        "resistor pembatas arus"
+        "current-limiting resistor"
       ],
       "ok": true,
       "measured": {
-        "arus_A": 0.0217
+        "current_A": 0.0217
       },
       "expected": {
-        "arus_A": 0.0217
+        "current_A": 0.0217
       }
     },
     {
-      "id": "bc547-saklar-jenuh",
-      "claim": "BC547 sebagai saklar (basis lewat 10 kΩ, beban LED + 330 Ω pada 9 V) masuk jenuh: Vce di bawah 0,3 V dan arus kolektor sekitar 21 mA.",
+      "id": "bc547-saturated-switch",
+      "claim": "A BC547 used as a switch (base through 10 kΩ, LED + 330 Ω load on 9 V) saturates: Vce below 0.3 V and a collector current of about 21 mA.",
       "covers": [
         "transistor",
         "bjt",
         "bc547",
-        "saklar transistor"
+        "transistor switch"
       ],
       "ok": true,
       "measured": {
@@ -1188,42 +1551,42 @@
         "ib_A": 0.0008263
       },
       "expected": {
-        "vce_maks_V": 0.3,
-        "ic_kisaran_A": [
+        "vce_max_V": 0.3,
+        "ic_range_A": [
           0.015,
           0.028
         ]
       }
     },
     {
-      "id": "led-tanpa-resistor-meledak",
-      "claim": "LED yang dipasang langsung ke baterai 9 V tanpa resistor membuat komponen terlalu panas dan meledak.",
+      "id": "led-without-resistor-explodes",
+      "claim": "An LED connected straight across a 9 V battery without a resistor overheats and explodes.",
       "covers": [
         "led",
-        "keselamatan",
-        "resistor pembatas arus"
+        "safety",
+        "current-limiting resistor"
       ],
       "ok": true,
       "measured": {
-        "komponen_rusak": [
+        "failed_components": [
           "V",
           "D"
         ],
-        "meledak_pada_detik": 0.016,
-        "arus_led_A": 0,
-        "suhu_led_C": 120
+        "exploded_at_s": 0.016,
+        "led_current_A": 0,
+        "led_temperature_C": 120
       },
       "expected": {
-        "minimal_rusak": 1
+        "min_failed": 1
       }
     },
     {
       "id": "gen-led",
-      "claim": "Pembuat rangkaian LED + resistor menghasilkan rangkaian yang arusnya sesuai perhitungan dan tidak terlalu panas.",
+      "claim": "The LED + resistor generator produces a circuit whose current matches the calculation and does not run too hot.",
       "covers": [
         "led",
-        "resistor pembatas arus",
-        "pembuat rangkaian"
+        "current-limiting resistor",
+        "circuit generator"
       ],
       "ok": true,
       "measured": [
@@ -1231,48 +1594,48 @@
           "params": {
             "vs": 9,
             "i": 15,
-            "warna": "merah"
+            "color": "red"
           },
           "ok": true,
-          "arus_A": 0.01283,
-          "harapan": {
-            "arus_A": 0.01283
+          "current_A": 0.01283,
+          "expected": {
+            "current_A": 0.01283
           }
         },
         {
           "params": {
             "vs": 5,
             "i": 10,
-            "warna": "hijau"
+            "color": "green"
           },
           "ok": true,
-          "arus_A": 0.008808,
-          "harapan": {
-            "arus_A": 0.008808
+          "current_A": 0.008808,
+          "expected": {
+            "current_A": 0.008808
           }
         },
         {
           "params": {
             "vs": 12,
             "i": 20,
-            "warna": "biru"
+            "color": "blue"
           },
           "ok": true,
-          "arus_A": 0.01908,
-          "harapan": {
-            "arus_A": 0.01908
+          "current_A": 0.01908,
+          "expected": {
+            "current_A": 0.01908
           }
         }
       ],
-      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+      "expected": "measured values match the generator calculation, no component fails or overheats"
     },
     {
-      "id": "gen-pembagi",
-      "claim": "Pembuat pembagi tegangan memilih pasangan resistor E12 yang tegangan keluarannya sesuai perhitungan.",
+      "id": "gen-divider",
+      "claim": "The voltage divider generator picks an E12 resistor pair whose output voltage matches the calculation.",
       "covers": [
-        "pembagi tegangan",
+        "voltage divider",
         "resistor",
-        "pembuat rangkaian"
+        "circuit generator"
       ],
       "ok": true,
       "measured": [
@@ -1284,7 +1647,7 @@
           },
           "ok": true,
           "vout_V": 3.284,
-          "harapan": {
+          "expected": {
             "vout_V": 3.284
           }
         },
@@ -1296,7 +1659,7 @@
           },
           "ok": true,
           "vout_V": 4.95,
-          "harapan": {
+          "expected": {
             "vout_V": 4.95
           }
         },
@@ -1308,21 +1671,21 @@
           },
           "ok": true,
           "vout_V": 3.235,
-          "harapan": {
+          "expected": {
             "vout_V": 3.235
           }
         }
       ],
-      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+      "expected": "measured values match the generator calculation, no component fails or overheats"
     },
     {
       "id": "gen-rc",
-      "claim": "Pembuat rangkaian RC menghasilkan konstanta waktu yang sesuai R × C.",
+      "claim": "The RC generator produces a time constant that matches R × C.",
       "covers": [
-        "kapasitor",
+        "capacitor",
         "rc",
-        "konstanta waktu",
-        "pembuat rangkaian"
+        "time constant",
+        "circuit generator"
       ],
       "ok": true,
       "measured": [
@@ -1333,9 +1696,9 @@
             "r": 1000
           },
           "ok": true,
-          "tau_detik": 0.1001,
-          "harapan": {
-            "tau_detik": 0.1
+          "tau_s": 0.1001,
+          "expected": {
+            "tau_s": 0.1
           }
         },
         {
@@ -1345,23 +1708,23 @@
             "r": 4700
           },
           "ok": true,
-          "tau_detik": 0.0471,
-          "harapan": {
-            "tau_detik": 0.047
+          "tau_s": 0.0471,
+          "expected": {
+            "tau_s": 0.047
           }
         }
       ],
-      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+      "expected": "measured values match the generator calculation, no component fails or overheats"
     },
     {
       "id": "gen-bjt",
-      "claim": "Pembuat saklar BC547 menghasilkan transistor yang jenuh (Vce di bawah 0,3 V) dengan arus LED sesuai perhitungan.",
+      "claim": "The BC547 switch generator produces a saturated transistor (Vce below 0.3 V) with an LED current that matches the calculation.",
       "covers": [
         "transistor",
         "bjt",
         "bc547",
-        "saklar transistor",
-        "pembuat rangkaian"
+        "transistor switch",
+        "circuit generator"
       ],
       "ok": true,
       "measured": [
@@ -1369,14 +1732,14 @@
           "params": {
             "vs": 9,
             "i": 15,
-            "warna": "merah"
+            "color": "red"
           },
           "ok": true,
           "vce_V": 0.04641,
           "ic_A": 0.01517,
           "ib_A": 0.001759,
-          "harapan": {
-            "vce_maks_V": 0.3,
+          "expected": {
+            "vce_max_V": 0.3,
             "ic_A": 0.01506
           }
         },
@@ -1384,28 +1747,28 @@
           "params": {
             "vs": 5,
             "i": 10,
-            "warna": "hijau"
+            "color": "green"
           },
           "ok": true,
           "vce_V": 0.04863,
           "ic_A": 0.01055,
           "ib_A": 0.001097,
-          "harapan": {
-            "vce_maks_V": 0.3,
+          "expected": {
+            "vce_max_V": 0.3,
             "ic_A": 0.01036
           }
         }
       ],
-      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+      "expected": "measured values match the generator calculation, no component fails or overheats"
     },
     {
       "id": "gen-mosfet",
-      "claim": "Pembuat saklar MOSFET BS170 menghasilkan MOSFET yang menghantar penuh (Vds di bawah 0,5 V) dengan arus LED sesuai perhitungan.",
+      "claim": "The BS170 MOSFET switch generator produces a fully conducting MOSFET (Vds below 0.5 V) with an LED current that matches the calculation.",
       "covers": [
         "mosfet",
         "bs170",
-        "saklar mosfet",
-        "pembuat rangkaian"
+        "mosfet switch",
+        "circuit generator"
       ],
       "ok": true,
       "measured": [
@@ -1413,13 +1776,13 @@
           "params": {
             "vs": 9,
             "i": 15,
-            "warna": "merah"
+            "color": "red"
           },
           "ok": true,
           "vds_V": 0.07277,
           "id_A": 0.0127,
-          "harapan": {
-            "vds_maks_V": 0.5,
+          "expected": {
+            "vds_max_V": 0.5,
             "id_A": 0.01275
           }
         },
@@ -1427,27 +1790,27 @@
           "params": {
             "vs": 5,
             "i": 10,
-            "warna": "kuning"
+            "color": "yellow"
           },
           "ok": true,
           "vds_V": 0.121,
           "id_A": 0.008745,
-          "harapan": {
-            "vds_maks_V": 0.5,
+          "expected": {
+            "vds_max_V": 0.5,
             "id_A": 0.008956
           }
         }
       ],
-      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+      "expected": "measured values match the generator calculation, no component fails or overheats"
     },
     {
-      "id": "gen-penyearah",
-      "claim": "Pembuat penyearah setengah gelombang menghasilkan tegangan keluaran sekitar Vpuncak − 0,75 V dengan riak sesuai perhitungan.",
+      "id": "gen-rectifier",
+      "claim": "The half-wave rectifier generator produces an output of about Vpeak − 0.75 V with ripple matching the calculation.",
       "covers": [
-        "penyearah",
-        "dioda",
-        "kapasitor",
-        "pembuat rangkaian"
+        "rectifier",
+        "diode",
+        "capacitor",
+        "circuit generator"
       ],
       "ok": true,
       "measured": [
@@ -1460,10 +1823,10 @@
           },
           "ok": true,
           "vmax_V": 4.243,
-          "riak": 0.07803,
-          "harapan": {
+          "ripple": 0.07803,
+          "expected": {
             "vmax_V": 4.25,
-            "riak_maks": 0.1455
+            "ripple_max": 0.1455
           }
         },
         {
@@ -1475,14 +1838,14 @@
           },
           "ok": true,
           "vmax_V": 8.228,
-          "riak": 0.03796,
-          "harapan": {
+          "ripple": 0.03796,
+          "expected": {
             "vmax_V": 8.25,
-            "riak_maks": 0.06734
+            "ripple_max": 0.06734
           }
         }
       ],
-      "expected": "nilai terukur sesuai perhitungan pembuat, tidak ada komponen rusak atau terlalu panas"
+      "expected": "measured values match the generator calculation, no component fails or overheats"
     }
   ]
 }
