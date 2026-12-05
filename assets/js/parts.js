@@ -41,6 +41,7 @@ const PARTDB = {
     'IRF540N': { type: 'nmos', package: 'TO220', pins: 'GDS', vth: 3, k: 1.6, vgmax: 20, pmax: 2, note: 'N-channel MOSFET, Id max 33 A' },
     'IRF9540N': { type: 'pmos', package: 'TO220', pins: 'GDS', vth: 3, k: 0.6, vgmax: 20, pmax: 2, note: 'P-channel MOSFET, Id max 23 A' },
     // >>> proposed-parts (entries between these markers are written by library/src/parts/propose.js; do not remove the markers)
+    'BC548': { type: 'npn', package: 'TO92', pins: 'CBE', hfe: 295, pmax: 0.5, note: 'General-purpose NPN, Ic max 100 mA, Vceo 30 V', proposed: true },
     // <<< proposed-parts
   },
 
