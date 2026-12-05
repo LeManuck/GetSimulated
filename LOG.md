@@ -6,6 +6,22 @@
 
 ---
 
+## 2026-12-05: `brain/` renamed to `library/`, English migration, part proposal pipeline
+**Changes** (branch `feature/part-proposals`; files: all of `library/**`, `assets/js/parts.js`, `assets/knowledge/pack.json`, `.github/workflows/*.yml`, `README.md`, `README.id.md`)
+- **Rename:** `brain/` is now `library/`. Workflows: `brain-ci.yml` became `ci.yml`, `learn.yml` became `knowledge-update.yml`; `deploy.yml` excludes `library/**` and `README*.md`. `llm.js` became `providers.js`; environment variables `LLM_BUDGET` and `LLM_ORDER` became `API_BUDGET` and `PROVIDER_ORDER` (secret names are unchanged).
+- **English migration:** extraction prompt, canonical component names (now lowercase English), validation patterns, log output and comments are English. The fact store, topic state and knowledge pack were **reset** (about 80 Indonesian facts, all `unverified`; they remain in git history). The daily job rebuilds them in English, 3 topics per run.
+- **Part proposal pipeline** (`library/src/parts/`, `.github/workflows/part-proposals.yml`, `library/part-queue.json`): weekly, the next candidate code is proposed by every active provider independently; a part is accepted only when two providers agree (leg order, gain or threshold, on-resistance, gate limit, power), passes `schema.js` and the solver bench in `bench.js` (driven and not driven circuit, wired by pin index so leg order does not matter), and is then written into `parts.js` between the `proposed-parts` markers with `proposed: true`. The workflow opens a pull request with a review checklist and starts CI on the branch explicitly. Rejected candidates are recorded in `library/data/part-state.json` and not retried.
+- **CI:** `ci.yml` also runs `node src/parts/check.js`, which validates every transistor, diode, LED colour and capacitor type and runs each transistor through the bench.
+- **`parts.js`:** `proposed-parts` markers added and the `proposed` field documented.
+
+**Notes**
+- Needs a one-time repository setting: Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Both `GEMINI_API_KEY` and `GROQ_API_KEY` must be set for part proposals.
+- Proposed values come from text-processing providers, not from a datasheet. Every proposal must be checked against the manufacturer datasheet before merging; then `proposed: true` becomes `reviewed: true`.
+- Only kinds `npn`, `pnp`, `nmos`, `pmos` and packages `TO92`, `TO220` are supported. New parts without an Indonesian note translation show in English.
+- Result of CI on this branch: to be confirmed on the pull request.
+
+---
+
 ## 2026-12-05: Documentation rewritten in English
 **Changes** (pushed to `main`; files: `README.md`, `brain/README.md`, `LOG.md`)
 - README, the `brain/` README and this log are now in English. The log was condensed from per-change reports into a changelog; entries no longer carry author names.
@@ -28,7 +44,7 @@
 - Simulator CI passed on the merged branch (syntax check + 12 headless experiments). The UI was checked manually in the browser after deploy; no problems were found.
 
 **Notes**
-- The `brain/` folder keeps its name and its fact pipeline; its prompts and stored data (`facts.json`, `topics.json`, canonical component names) are still Indonesian. Migrating them is a separate change.
+- The `brain/` folder kept its name and its fact pipeline at that point; its prompts and stored data were still Indonesian (migrated in the next entry above).
 - Leg orders in `parts.js` are still unchecked against datasheets (see Known limitations). Entries can carry `reviewed: true` once checked.
 - New part notes without an Indonesian translation show in English.
 
@@ -346,8 +362,8 @@
 ---
 
 ## Known limitations (current)
-- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets. Thermal limits are rough estimates for teaching.
+- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets. Thermal limits are rough estimates for teaching. Parts added by the proposal job are unverified until a person reviews them.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
-- The knowledge pack is not loaded by the simulator; stored facts and prompts are Indonesian; Wikipedia is the only source.
+- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. Only TO-92 and TO-220 transistors of four kinds are supported.
