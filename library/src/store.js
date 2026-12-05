@@ -1,11 +1,11 @@
-// Penyimpanan fakta, penggabungan, dan penyusunan knowledge pack (kontrak data antara brain dan simulator).
+// Fact storage, merging and knowledge pack assembly (the data contract between this library and the simulator).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-export const BRAIN = path.resolve(HERE, '..');
+export const LIB = path.resolve(HERE, '..');
 export const ROOT = path.resolve(HERE, '../..');
 
 export function readJson(p, fallback) {
@@ -27,10 +27,10 @@ export function factId(f) {
   return crypto.createHash('sha1').update(f.component + '|' + norm).digest('hex').slice(0, 12);
 }
 
-// Status kepercayaan (naik bila ada bukti lebih):
-//  unverified    = satu sumber saja, belum dicek manusia
-//  cross-checked = ditemukan di 2 sumber atau lebih
-//  reviewed      = kamu menandai "reviewed": true di brain/data/facts.json setelah memeriksanya
+// Trust status (rises with more evidence):
+//  unverified    = a single source, not checked by a person
+//  cross-checked = found in 2 or more sources
+//  reviewed      = marked "reviewed": true in library/data/facts.json after checking it
 export const statusOf = f => (f.reviewed ? 'reviewed' : f.sources.length >= 2 ? 'cross-checked' : 'unverified');
 
 export function mergeFacts(store, incoming, source, day) {
@@ -53,9 +53,9 @@ export function mergeFacts(store, incoming, source, day) {
   return { added, seen };
 }
 
-// Merapikan semua fakta di penyimpanan memakai fungsi `clean` (ganti nama komponen, buang angka yang tidak tertulis di
-// kalimatnya). Id dihitung ulang karena bergantung pada nama komponen; fakta yang jadi kembar digabung (sumber digabung,
-// penanda "reviewed" dipertahankan). Aman dijalankan berulang: bila tidak ada yang berubah, tidak ada yang ditulis.
+// Tidy every stored fact with the `clean` function (canonical component names, drop numbers that are not written in the
+// sentence). Ids are recomputed because they depend on the component name; facts that become duplicates are merged
+// (sources combined, the "reviewed" flag kept). Safe to run repeatedly: nothing is written when nothing changed.
 export function cleanStore(store, clean) {
   let changed = 0, merged = 0;
   const byId = new Map();
@@ -92,8 +92,8 @@ export function buildPack(store, experiments) {
   for (const f of facts) byStatus[f.status] = (byStatus[f.status] || 0) + 1;
   return {
     version: 1,
-    generated: null, // diisi learn.js hanya bila isinya berubah, supaya tidak ada commit kosong tiap hari
-    license: 'Ringkasan fakta dari Wikipedia (CC BY-SA 4.0); tiap fakta menyertakan tautan sumbernya.',
+    generated: null, // filled in by learn.js only when the content changed, so there is no empty commit every day
+    license: 'Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.',
     stats: {
       facts: facts.length,
       byStatus,

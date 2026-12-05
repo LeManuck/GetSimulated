@@ -31,7 +31,9 @@ const LOADER = `(spec => {
   build();
 })`;
 
-export function createSim() {
+// options.extraTransistors: extra entries merged into PARTDB.transistors before core.js builds its tables. Used to test a
+// proposed part before it is written to parts.js.
+export function createSim({ extraTransistors } = {}) {
   const notes = [];
   const box = {
     document: { querySelector: () => fakeCanvas() },
@@ -44,6 +46,9 @@ export function createSim() {
   const ctx = vm.createContext(box);
   for (const name of SCRIPTS) {
     vm.runInContext(fs.readFileSync(path.join(JS, name), 'utf8'), ctx, { filename: name });
+    if (name === 'parts.js' && extraTransistors) {
+      vm.runInContext(`Object.assign(PARTDB.transistors, ${JSON.stringify(extraTransistors)})`, ctx);
+    }
   }
 
   const g = vm.runInContext('({ S, step, heatAcc, heatStep, build, pwr, thp, TAMB, getNet: () => net })', ctx);

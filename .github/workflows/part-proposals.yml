@@ -1,0 +1,77 @@
+# Weekly part proposals: takes the next candidate from library/part-queue.json, lets two providers propose its data,
+# verifies it in the solver and opens a PULL REQUEST. Nothing reaches main without a person merging it.
+#
+# One-time repository setting: Settings > Actions > General > Workflow permissions > enable
+# "Allow GitHub Actions to create and approve pull requests".
+# Secrets: GEMINI_API_KEY and GROQ_API_KEY (both are needed: two providers must agree).
+# Pull requests created with GITHUB_TOKEN do not start other workflows, so ci.yml is started explicitly on the branch.
+name: Part proposals
+
+on:
+  schedule:
+    - cron: '23 4 * * 1' # Mondays at 04:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: part-proposals
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Propose parts
+        id: propose
+        working-directory: library
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          MAX_PARTS: '1'
+          API_BUDGET: '8'
+          PROPOSAL_SUMMARY: ${{ runner.temp }}/proposal.md
+        run: node src/parts/propose.js
+
+      - name: Check part library
+        if: steps.propose.outputs.codes != ''
+        working-directory: library
+        run: node src/parts/check.js
+
+      - name: Open pull request
+        if: steps.propose.outputs.codes != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODES: ${{ steps.propose.outputs.codes }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCH="parts/proposal-$(date -u +%Y%m%d-%H%M)"
+          git switch -c "$BRANCH"
+          git add assets/js/parts.js library/data/part-state.json
+          git commit -m "feat(parts): propose $CODES"
+          git push -u origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Add proposed parts: $CODES" --body-file "$RUNNER_TEMP/proposal.md"
+          gh workflow run ci.yml --ref "$BRANCH"
+
+      - name: Record rejected candidates
+        if: steps.propose.outputs.codes == ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add library/data/part-state.json
+          if git diff --cached --quiet; then
+            echo "nothing to record"
+          else
+            git commit -m "chore(data): record rejected part candidates"
+            git push
+          fi

@@ -1,8 +1,8 @@
-// Sumber belajar v1: Wikipedia lewat API resmi (gratis, tanpa key, berlisensi CC BY-SA).
-// Yang disimpan hanya ringkasan fakta dalam kalimat sendiri plus tautan sumber, bukan salinan artikel.
-// Sumber lain (datasheet, forum) sengaja belum ada: perlu cek robots.txt dan hak cipta dulu.
-const UA = 'GetSimulatedBrain/1.0 (+https://github.com/LeManuck/GetSimulated)';
-const CUT = /\n==+\s*(See also|References|External links|Further reading|Notes|Bibliography|Referensi|Pranala luar|Lihat pula|Catatan)\s*==+/i;
+// Learning source v1: Wikipedia through the official API (free, no key, CC BY-SA licence).
+// Only short fact summaries in our own sentences plus a source link are stored, never a copy of the article.
+// Other sources (datasheets, forums) are intentionally absent: robots.txt and copyright need to be checked first.
+const UA = 'GetSimulatedLibrary/1.0 (+https://github.com/LeManuck/GetSimulated)';
+const CUT = /\n==+\s*(See also|References|External links|Further reading|Notes|Bibliography)\s*==+/i;
 
 const clean = t => t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/\n{3,}/g, '\n\n').trim();
 

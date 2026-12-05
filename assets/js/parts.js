@@ -14,6 +14,11 @@
 //   pmax     maximum power without a heatsink in W (typical datasheet value, not a guarantee)
 //   note     one-line description shown in the inspector (English source text, translated at display time)
 //   reviewed optional; true once pin order and parameters were checked against a datasheet
+//   proposed optional; true on entries added by the scheduled proposal job (library/src/parts/propose.js) until a
+//            person has checked them against a datasheet. Replace it with reviewed: true after checking.
+//
+// The rules for an entry are enforced by library/src/parts/schema.js and the solver bench in CI
+// (cd library && node src/parts/check.js).
 //
 // Diodes: code and typical forward voltage at about 10 mA.
 // LEDs: colour name and typical forward voltage.
@@ -34,7 +39,9 @@ const PARTDB = {
     'BS170': { type: 'nmos', package: 'TO92', pins: 'DGS', vth: 2.1, k: 0.0127, vgmax: 20, pmax: 0.83, note: 'N-channel MOSFET, Id max 500 mA' },
     'IRLZ44N': { type: 'nmos', package: 'TO220', pins: 'GDS', vth: 1.7, k: 6.9, vgmax: 16, pmax: 2, note: 'Logic-level N-channel MOSFET, Id max 47 A' },
     'IRF540N': { type: 'nmos', package: 'TO220', pins: 'GDS', vth: 3, k: 1.6, vgmax: 20, pmax: 2, note: 'N-channel MOSFET, Id max 33 A' },
-    'IRF9540N': { type: 'pmos', package: 'TO220', pins: 'GDS', vth: 3, k: 0.6, vgmax: 20, pmax: 2, note: 'P-channel MOSFET, Id max 23 A' }
+    'IRF9540N': { type: 'pmos', package: 'TO220', pins: 'GDS', vth: 3, k: 0.6, vgmax: 20, pmax: 2, note: 'P-channel MOSFET, Id max 23 A' },
+    // >>> proposed-parts (entries between these markers are written by library/src/parts/propose.js; do not remove the markers)
+    // <<< proposed-parts
   },
 
   diodes: [

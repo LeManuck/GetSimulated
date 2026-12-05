@@ -1,0 +1,13 @@
+{
+  "name": "getsimulated-library",
+  "private": true,
+  "type": "module",
+  "description": "GetSimulated library tooling: headless solver tests, scheduled fact collection and part proposals.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "smoke": "node src/smoke.js",
+    "check-parts": "node src/parts/check.js",
+    "learn": "node src/learn.js",
+    "propose-parts": "node src/parts/propose.js"
+  }
+}

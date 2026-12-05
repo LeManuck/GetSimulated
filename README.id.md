@@ -4,7 +4,7 @@
 
 **Simulator rangkaian elektronik interaktif yang berjalan sepenuhnya di browser**
 
-[![Simulator CI](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml/badge.svg)](https://github.com/LeManuck/GetSimulated/actions/workflows/brain-ci.yml)
+[![Simulator CI](https://github.com/LeManuck/GetSimulated/actions/workflows/ci.yml/badge.svg)](https://github.com/LeManuck/GetSimulated/actions/workflows/ci.yml)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 ![Built with](https://img.shields.io/badge/built%20with-HTML%20%7C%20CSS%20%7C%20JavaScript-f7df1e)
 ![Solver](https://img.shields.io/badge/solver-MNA%20%2B%20Newton--Raphson-blue)
@@ -44,7 +44,7 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 
 ## 🚀 Mulai cepat
 
-1. Buka [demo live](https://getsimulated.page.gd/), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
+1. Buka [demo live](https://lemanuck.github.io/GetSimulated/), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
 2. Tekan **Pick Parts**, pilih komponen, lalu klik kanvas untuk menaruhnya.
 3. **Tekan dan seret dari pin** (titik biru di ujung komponen) ke pin lain untuk menyambung kabel.
 4. Pilih komponen untuk melihat tegangan, arus, daya, dan suhunya. Tekan **Reset Simulasi** setelah memperbaiki rangkaian yang rusak.
@@ -57,7 +57,7 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 - Bahasa: tambahkan `?lang=en` atau `?lang=id` di alamat; tanpa itu dipakai bahasa browser.
 
 > [!IMPORTANT]
-> Urutan kaki dan parameter transistor adalah nilai tipikal yang dimasukkan dari ingatan terhadap lembar data dan **belum** dicek ulang dengan dokumen aslinya. Cocokkan dengan lembar data sebelum dipakai sebagai acuan perangkat keras nyata.
+> Urutan kaki dan parameter transistor adalah nilai tipikal dan **belum** dicek ulang dengan lembar data aslinya. Cocokkan dengan lembar data sebelum dipakai sebagai acuan perangkat keras nyata.
 
 ---
 
@@ -85,6 +85,8 @@ Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari
 | IRF9540N | MOSFET P | TO-220 | G · D · S | Vth 3 V (kanal P), k 0,6 | 2 W |
 
 Urutan kaki yang berbeda itu disengaja: 2N3904 (E-B-C) dan BC547 (C-B-E) sama-sama NPN TO-92 tetapi kaki kolektornya berlawanan; 2N7000 (S-G-D) dan BS170 (D-G-S) sama-sama MOSFET N TO-92 dengan drain dan source terbalik. Sambungkan kabel berdasarkan nama pin, bukan posisi.
+
+Komponen yang ditambahkan belakangan oleh job proposal (lihat di bawah) ditandai `proposed: true` di `assets/js/parts.js` sampai ada yang mengeceknya dengan lembar data, dan tidak ada di tabel ini.
 
 </details>
 
@@ -138,8 +140,8 @@ assets/js/app.js         toolbar, Pick Parts, inspektor, gambar, efek, loop utam
 assets/js/generator.js   pembuat rangkaian: rumus desain (bisa juga dipakai dari Node)
 assets/js/gen-ui.js      jendela pembuat rangkaian
 assets/knowledge/        knowledge pack hasil generate (data, belum dipakai simulator)
-brain/                   harness solver headless, lab eksperimen, pembaruan data terjadwal
-.github/workflows/       CI, pembaruan data terjadwal, deploy FTP
+library/                 harness solver headless, lab eksperimen, pembaruan data terjadwal, proposal komponen
+.github/workflows/       CI, pembaruan data terjadwal, proposal komponen, deploy FTP
 ```
 
 Urutan muat: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
@@ -150,25 +152,28 @@ Urutan muat: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor
 
 Transistor, dioda, warna LED, dan tipe kapasitor adalah data biasa di [`assets/js/parts.js`](assets/js/parts.js); acuan field ada di bagian atas file itu. Menambah komponen dari jenis yang sudah ada cukup satu entri baru: `core.js`, pemilih komponen, dan inspektor membangun tabelnya dari data itu. Beri satu baris `note`, dan tambahkan terjemahan Indonesia untuk note itu di `assets/js/lang-id.js` bila ingin diterjemahkan (terjemahan yang tidak ada akan jatuh ke English). *Jenis* komponen baru (misalnya JFET) tetap butuh kode solver dan gambar.
 
+**Proposal otomatis:** workflow mingguan mengambil kode berikutnya dari [`library/part-queue.json`](library/part-queue.json), meminta dua penyedia independen mengusulkan datanya, memverifikasinya di solver, lalu membuka **pull request** dengan daftar periksa. Tidak ada yang digabung otomatis, dan nilainya tidak diambil dari lembar data, jadi setiap proposal wajib dicek dengan lembar data aslinya. Rincian: [`library/README.md`](library/README.md).
+
 ---
 
 ## 🛠️ Pengembangan
 
 ```bash
-cd brain
-node src/smoke.js     # menjalankan semua eksperimen di solver headless (Node 20+, tanpa dependensi)
+cd library
+node src/smoke.js          # menjalankan semua eksperimen di solver headless (Node 20+, tanpa dependensi)
+node src/parts/check.js    # memvalidasi setiap komponen dan menjalankan tiap transistor di rangkaian aktif / tidak aktif
 ```
 
-Smoke test memuat skrip browser ke konteks `node:vm` dengan DOM palsu, membangun tiap rangkaian, menjalankannya, dan membandingkan hasilnya dengan teori. Tes ini juga memeriksa setiap rangkaian yang dihasilkan pembuat rangkaian. CI menjalankan cek sintaks semua file `assets/js/*.js` ditambah tes ini pada setiap push dan pull request.
+Smoke test memuat skrip browser ke konteks `node:vm` dengan DOM palsu, membangun tiap rangkaian, menjalankannya, dan membandingkan hasilnya dengan teori. Tes ini juga memeriksa setiap rangkaian yang dihasilkan pembuat rangkaian. CI menjalankan cek sintaks semua file `assets/js/*.js` ditambah kedua tes ini pada setiap push dan pull request.
 
-Tentang lab eksperimen dan pembaruan data terjadwal: [`brain/README.md`](brain/README.md).
+Tentang lab eksperimen, pembaruan data terjadwal, dan proposal komponen: [`library/README.md`](library/README.md).
 
 <details>
 <summary><b>Hosting dan deploy</b></summary>
 
 **GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / root. Alamatnya biasanya `https://<akun>.github.io/GetSimulated/`.
 
-**InfinityFree (otomatis):** setiap push ke `main` menjalankan `.github/workflows/deploy.yml` yang meng-upload `index.html` dan `assets/` ke `htdocs` lewat FTP. Pengaturan satu kali: catat detail FTP di panel InfinityFree (Accounts → Manage → FTP Details) lalu tambahkan secret repositori `FTP_SERVER` (hostname FTP, bukan domain situs), `FTP_USERNAME`, dan `FTP_PASSWORD`. `README*.md`, `LOG.md`, `brain/`, dan `.github/` tidak diupload.
+**InfinityFree (otomatis):** setiap push ke `main` menjalankan `.github/workflows/deploy.yml` yang meng-upload `index.html` dan `assets/` ke `htdocs` lewat FTP. Pengaturan satu kali: catat detail FTP di panel InfinityFree (Accounts → Manage → FTP Details) lalu tambahkan secret repositori `FTP_SERVER` (hostname FTP, bukan domain situs), `FTP_USERNAME`, dan `FTP_PASSWORD`. `README*.md`, `LOG.md`, `library/`, dan `.github/` tidak diupload.
 
 **Cache:** link CSS dan JS di `index.html` memakai parameter `?v=...`. Ubah nilainya setiap kali file di `assets/` berubah agar browser mengambil versi baru.
 

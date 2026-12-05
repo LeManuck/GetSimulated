@@ -28,16 +28,16 @@ jobs:
           node-version: 20
 
       - name: Headless simulator smoke test
-        working-directory: brain
+        working-directory: library
         run: node src/smoke.js
 
       - name: Collect facts
-        working-directory: brain
+        working-directory: library
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MAX_TOPICS: '3'
-          LLM_BUDGET: '8'
+          API_BUDGET: '8'
         run: node src/learn.js
 
       - name: Commit results
@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add brain/data assets/knowledge
+          git add library/data assets/knowledge
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
