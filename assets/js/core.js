@@ -16,15 +16,33 @@ const D = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 //   kk square-law constant in A/V^2 (MOSFET, derived from datasheet Rds(on))
 //   vg maximum gate-source voltage in V   pm  maximum power without a heatsink in W
 //   d  one-line description
+//   gc gain choices of a BJT, [{ key, bf, range? }]: 'typ', 'min' and 'max' (when the datasheet gives a range) and one
+//      entry per datasheet gain group
+//   vr per-choice variants of this entry (same fields, different bf); tp() returns the variant picked in c.hg
+const mid = r => Math.round(Math.sqrt(r[0] * r[1])); // gain of a group = middle of its range (geometric mean)
+function gainChoices(p) {
+  const o = [{ key: 'typ', bf: p.hfe }];
+  if (p.hfeRange) o.push({ key: 'min', bf: p.hfeRange[0] }, { key: 'max', bf: p.hfeRange[1] });
+  for (const [g, r] of Object.entries(p.hfeGroups || {})) o.push({ key: g, bf: mid(r), range: r });
+  return o;
+}
 const TR = {};
 for (const [code, p] of Object.entries(PARTDB.transistors)) {
   const e = { k: p.type, pk: p.package, o: p.pins, pm: p.pmax, d: loc(p.note) };
   if (p.hfe != null) e.bf = p.hfe;
   if (p.vth != null) { e.vt = p.vth; e.kk = p.k; e.vg = p.vgmax; }
+  if (p.hfe != null) {
+    e.gc = gainChoices(p);
+    e.vr = Object.fromEntries(e.gc.map(g => [g.key, { ...e, bf: g.bf }]));
+  }
   TR[code] = e;
 }
 const TR_DEF = '2N3904';
-const tp = c => TR[c.ct] || TR[TR_DEF];
+// The table entry for a transistor component; for a BJT with a chosen gain (c.hg) it is the matching variant
+const tp = c => {
+  const t = TR[c.ct] || TR[TR_DEF];
+  return (c.hg && t.vr && t.vr[c.hg]) || t;
+};
 const is3 = c => c.t == 'Q';
 const isB = c => c.t == 'Q' && (tp(c).k == 'npn' || tp(c).k == 'pnp');
 const isF = c => c.t == 'Q' && (tp(c).k == 'nmos' || tp(c).k == 'pmos');
@@ -436,8 +454,9 @@ const NV = 2 * .02585, isat = c => .01 / Math.exp(c.val / NV);
 const ISR = .01 / Math.exp(1 / NV); // reverse diode of a polarized capacitor: about 1 V at 10 mA
 
 // ---------- Transistor models ----------
-// BJT: Ebers-Moll (Is = 1e-14 A, Vt = 25.85 mV, reverse beta = 2, forward hFE from the TR table). Junction state
-// (already multiplied by the polarity): c.q1 = Vbe, c.q2 = Vbc. The exponential is linearised above 40 to avoid overflow.
+// BJT: Ebers-Moll (Is = 1e-14 A, Vt = 25.85 mV, reverse beta = 2, forward hFE from the TR table or the gain chosen in
+// c.hg). Junction state (already multiplied by the polarity): c.q1 = Vbe, c.q2 = Vbc. The exponential is linearised above
+// 40 to avoid overflow.
 // MOSFET: level 1 (square law) with k and Vth from the TR table and channel-length modulation 0.02; symmetric (drain and
 // source swap when the voltage is reversed). State: c.q1 = Vg - Vs, c.q2 = Vd - Vs (actual node voltages).
 const QT = .02585, QIS = 1e-14, QBR = 2, FLAM = .02;
