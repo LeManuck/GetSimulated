@@ -1,3 +1,9 @@
 {
-  "parts": {}
+  "parts": {
+    "BC548": {
+      "status": "rejected",
+      "date": "2026-12-05",
+      "reason": "fewer than two usable answers (gemini: missing value(s): hfe; groq: missing value(s): hfe)"
+    }
+  }
 }
