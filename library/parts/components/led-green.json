@@ -1,0 +1,6 @@
+{
+  "kind": "led",
+  "name": "Green",
+  "vf": 2.1,
+  "order": 3
+}

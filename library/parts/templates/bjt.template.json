@@ -1,0 +1,13 @@
+{
+  "_id": "BC999",
+  "_help": "Copy this file to library/parts/components/<CODE>.json, name the file after the part code, delete the keys that start with an underscore and fill in the values from the datasheet. parts.js is regenerated automatically.",
+  "kind": "bjt",
+  "type": "npn",
+  "package": "TO92",
+  "pins": "CBE",
+  "hfe": 200,
+  "hfeRange": [110, 800],
+  "hfeGroups": { "A": [110, 220], "B": [200, 450] },
+  "pmax": 0.5,
+  "note": "General-purpose NPN, Ic max 100 mA"
+}

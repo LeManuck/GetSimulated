@@ -1,0 +1,12 @@
+{
+  "kind": "mosfet",
+  "type": "pmos",
+  "package": "TO220",
+  "pins": "GDS",
+  "vth": 3,
+  "k": 0.6,
+  "vgmax": 20,
+  "pmax": 2,
+  "note": "P-channel MOSFET, Id max 23 A",
+  "order": 13
+}

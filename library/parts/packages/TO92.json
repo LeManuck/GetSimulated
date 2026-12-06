@@ -1,0 +1,7 @@
+{
+  "package": "TO92",
+  "title": "TO-92 plastic package",
+  "pins": 3,
+  "pmax": [0.2, 1.5],
+  "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+}

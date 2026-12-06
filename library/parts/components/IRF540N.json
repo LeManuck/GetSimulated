@@ -1,0 +1,12 @@
+{
+  "kind": "mosfet",
+  "type": "nmos",
+  "package": "TO220",
+  "pins": "GDS",
+  "vth": 3,
+  "k": 1.6,
+  "vgmax": 20,
+  "pmax": 2,
+  "note": "N-channel MOSFET, Id max 33 A",
+  "order": 12
+}

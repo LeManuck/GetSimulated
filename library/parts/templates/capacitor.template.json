@@ -1,0 +1,9 @@
+{
+  "_id": "cap-example",
+  "_help": "Copy this file to library/parts/components/cap-<type>.json (lower case type), delete the keys that start with an underscore and fill in the values. parts.js is regenerated automatically.",
+  "kind": "capacitor",
+  "name": "Example type",
+  "short": "Example",
+  "polarized": false,
+  "vmax": 50
+}

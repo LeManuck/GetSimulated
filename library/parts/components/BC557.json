@@ -1,0 +1,12 @@
+{
+  "kind": "bjt",
+  "type": "pnp",
+  "package": "TO92",
+  "pins": "CBE",
+  "hfe": 250,
+  "hfeRange": [125, 800],
+  "hfeGroups": { "A": [125, 250], "B": [220, 475], "C": [420, 800] },
+  "pmax": 0.5,
+  "note": "General-purpose PNP, Ic max 100 mA",
+  "order": 7
+}

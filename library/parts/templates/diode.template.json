@@ -1,0 +1,6 @@
+{
+  "_id": "1N9999",
+  "_help": "Copy this file to library/parts/components/<CODE>.json, name the file after the diode code, delete the keys that start with an underscore and fill in the value from the datasheet. parts.js is regenerated automatically.",
+  "kind": "diode",
+  "vf": 0.7
+}

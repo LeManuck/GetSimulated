@@ -1,0 +1,14 @@
+{
+  "kind": "diode",
+  "title": "Diode",
+  "table": "diodes",
+  "shape": "array",
+  "idAs": "code",
+  "idPattern": "^[A-Z0-9]{3,12}$",
+  "fields": {
+    "vf": { "required": true, "number": [0.1, 1.5], "doc": "Typical forward voltage in volts at about 10 mA." },
+    "order": { "meta": true, "number": [1, 1000], "doc": "Optional sort position in lists; the first diode is the default one." },
+    "reviewed": { "boolean": true, "doc": "true once the value was checked against the datasheet." },
+    "proposed": { "boolean": true, "doc": "true on entries added by the proposal job until they are reviewed." }
+  }
+}

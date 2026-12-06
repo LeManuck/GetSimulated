@@ -1,0 +1,11 @@
+{
+  "kind": "bjt",
+  "type": "pnp",
+  "package": "TO92",
+  "pins": "EBC",
+  "hfe": 120,
+  "hfeRange": [100, 300],
+  "pmax": 0.625,
+  "note": "General-purpose PNP, Ic max 200 mA",
+  "order": 6
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "capacitor",
+  "name": "Ceramic",
+  "short": "Ceramic",
+  "polarized": false,
+  "vmax": 50,
+  "order": 2
+}

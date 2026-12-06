@@ -1,0 +1,8 @@
+{
+  "kind": "capacitor",
+  "name": "Film / Mylar",
+  "short": "Film",
+  "polarized": false,
+  "vmax": 63,
+  "order": 4
+}

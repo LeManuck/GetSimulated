@@ -1,0 +1,10 @@
+{
+  "kind": "bjt",
+  "type": "npn",
+  "package": "TO220",
+  "pins": "BCE",
+  "hfe": 50,
+  "pmax": 2,
+  "note": "Power NPN, Ic max 3 A (2 W without heatsink)",
+  "order": 5
+}

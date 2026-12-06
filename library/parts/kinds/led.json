@@ -1,0 +1,15 @@
+{
+  "kind": "led",
+  "title": "LED colour",
+  "table": "leds",
+  "shape": "array",
+  "idPrefix": "led-",
+  "idPattern": "^led-[a-z]{3,12}$",
+  "fields": {
+    "name": { "required": true, "text": { "min": 2, "max": 20 }, "doc": "English colour name shown in the inspector (translated through lang-id.js)." },
+    "vf": { "required": true, "number": [1, 4.5], "doc": "Typical forward voltage in volts at about 10 mA." },
+    "order": { "meta": true, "number": [1, 1000], "doc": "Optional sort position in lists; the first colour is the default one." },
+    "reviewed": { "boolean": true, "doc": "true once the value was checked." },
+    "proposed": { "boolean": true, "doc": "true on entries added by the proposal job until they are reviewed." }
+  }
+}
