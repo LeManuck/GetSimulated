@@ -6,19 +6,37 @@
 
 ---
 
+## 2026-12-06: Gain choices (hFE range and groups) for bipolar transistors
+**Changes** (branch `feature/hfe-groups`; files: `assets/js/parts.js`, `core.js`, `app.js`, `lang-id.js`, `index.html`, `library/src/parts/schema.js`, `library/src/parts/propose.js`)
+- **Data:** a bipolar entry in `parts.js` can now carry `hfeRange: [min, max]` and `hfeGroups: { A: [min, max], ... }` next to the typical `hfe`. Added from the usual datasheet figures for BC547 (groups A, B, C; range 110–800), BC557 (A, B, C; 125–800), BC337 (groups 16, 25, 40; 100–630) and ranges for 2N3904, 2N3906 and PN2222A (100–300). TIP31C and TIP32C have no range yet. These figures are from memory and unchecked, like the rest of the part data.
+- **Simulator:** `core.js` builds gain choices per BJT (`gc`: typical, minimum and maximum of the range, and one per group; a group's gain is the middle of its range, geometric mean) and per-choice variants (`vr`). `tp(c)` returns the variant picked in `c.hg`, so the solver and the thermal model need no other change. The choice is stored with the component (saves, undo and redo include it).
+- **Inspector:** a transistor with more than one choice shows a **Gain (hFE)** selector under the code selector, for example "Group B · 200–450 (≈300)". Changing it keeps the simulation running; changing the transistor code resets the choice to typical. The oscilloscope badge no longer depends on the variant.
+- **Rules and proposals:** `schema.js` validates `hfeRange` and `hfeGroups` (bounds 20–2000, min <= max, at most 6 groups, `hfe` inside the range). The proposal job asks for `hfe_min`, `hfe_max` and `hfe_groups`; the range and groups are kept only when every provider gives them and the ends agree within 1.5x, otherwise the entry gets the typical value only and the pull request says so.
+- **Cache:** `index.html` script versions are `?v=20261206`.
+
+**Notes**
+- Needs a check in the browser after deploy: select a BC547, pick group A, B and C and watch the collector current of a switching circuit change.
+- Gain groups are only for bipolar parts; MOSFETs are unchanged.
+
+---
+
 ## 2026-12-05: `brain/` renamed to `library/`, English migration, part proposal pipeline
-**Changes** (branch `feature/part-proposals`; files: all of `library/**`, `assets/js/parts.js`, `assets/knowledge/pack.json`, `.github/workflows/*.yml`, `README.md`, `README.id.md`)
+**Changes** (PR #4; files: all of `library/**`, `assets/js/parts.js`, `assets/knowledge/pack.json`, `.github/workflows/*.yml`, `README.md`, `README.id.md`)
 - **Rename:** `brain/` is now `library/`. Workflows: `brain-ci.yml` became `ci.yml`, `learn.yml` became `knowledge-update.yml`; `deploy.yml` excludes `library/**` and `README*.md`. `llm.js` became `providers.js`; environment variables `LLM_BUDGET` and `LLM_ORDER` became `API_BUDGET` and `PROVIDER_ORDER` (secret names are unchanged).
 - **English migration:** extraction prompt, canonical component names (now lowercase English), validation patterns, log output and comments are English. The fact store, topic state and knowledge pack were **reset** (about 80 Indonesian facts, all `unverified`; they remain in git history). The daily job rebuilds them in English, 3 topics per run.
 - **Part proposal pipeline** (`library/src/parts/`, `.github/workflows/part-proposals.yml`, `library/part-queue.json`): weekly, the next candidate code is proposed by every active provider independently; a part is accepted only when two providers agree (leg order, gain or threshold, on-resistance, gate limit, power), passes `schema.js` and the solver bench in `bench.js` (driven and not driven circuit, wired by pin index so leg order does not matter), and is then written into `parts.js` between the `proposed-parts` markers with `proposed: true`. The workflow opens a pull request with a review checklist and starts CI on the branch explicitly. Rejected candidates are recorded in `library/data/part-state.json` and not retried.
-- **CI:** `ci.yml` also runs `node src/parts/check.js`, which validates every transistor, diode, LED colour and capacitor type and runs each transistor through the bench.
+- **CI:** `ci.yml` also runs `node src/parts/check.js`, which validates every transistor, diode LED colour and capacitor type and runs each transistor through the bench.
 - **`parts.js`:** `proposed-parts` markers added and the `proposed` field documented.
+
+**Follow-up fixes found while testing** (pushed to `main`)
+- Part codes that start with a digit (2N3904, 2N7000) were rejected by the code pattern; fixed.
+- The first manual proposal run rejected BC548: both providers answered `null` for the gain because the datasheet gives gain groups, not one number. Package names are now matched ignoring punctuation, the power rating is optional (package default, reported in the pull request), the reason an answer is unusable is logged and stored, and a gain range is accepted instead of a single value.
 
 **Notes**
 - Needs a one-time repository setting: Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Both `GEMINI_API_KEY` and `GROQ_API_KEY` must be set for part proposals.
 - Proposed values come from text-processing providers, not from a datasheet. Every proposal must be checked against the manufacturer datasheet before merging; then `proposed: true` becomes `reviewed: true`.
 - Only kinds `npn`, `pnp`, `nmos`, `pmos` and packages `TO92`, `TO220` are supported. New parts without an Indonesian note translation show in English.
-- Result of CI on this branch: to be confirmed on the pull request.
+- CI passed on the pull request after the part code fix.
 
 ---
 
@@ -362,7 +380,7 @@
 ---
 
 ## Known limitations (current)
-- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets. Thermal limits are rough estimates for teaching. Parts added by the proposal job are unverified until a person reviews them.
+- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets, including the new gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job are unverified until a person reviews them.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
