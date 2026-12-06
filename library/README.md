@@ -17,6 +17,7 @@ library/
   src/parts/bench.js      solver bench: driven / not driven circuit for each part
   src/parts/check.js      CI check of the whole part library
   src/parts/propose.js    part proposal job
+  src/parts/mark-reviewed.js   marks ticked parts as reviewed after a proposal pull request is merged
 ```
 
 ## Workflows
@@ -25,6 +26,7 @@ library/
 | `ci.yml` | push / pull request touching `assets/js` or `library` | syntax check of the browser scripts, experiments, part library check |
 | `knowledge-update.yml` | daily 03:17 UTC | collect facts, run experiments, commit the knowledge pack, redeploy |
 | `part-proposals.yml` | Mondays 04:23 UTC | propose the next part from the queue and open a **pull request** |
+| `part-reviewed.yml` | a proposal pull request is merged | mark the parts whose checklist box is ticked as reviewed, log it, redeploy |
 
 ## Fact collection (`knowledge-update.yml`)
 1. **Smoke test:** the `core.js` solver runs without a browser and every experiment is checked against theory.
@@ -39,14 +41,15 @@ Fact status: `unverified` (one source) → `cross-checked` (2+ sources) → `rev
 Goal: grow the part library over time without a person typing every entry, but without letting unchecked data reach the live site.
 
 1. The next candidate is taken from `part-queue.json` (code, kind and package are written by the maintainer and are trusted hints). Supported kinds: `npn`, `pnp`, `nmos`, `pmos`; packages: `TO92`, `TO220`.
-2. **Every active provider is asked independently** for the part's leg order, gain or threshold, on-resistance and power rating (with the Wikipedia page for the code as optional context). At least two providers must be configured.
-3. A proposal is accepted only if the answers **agree**: identical leg order, gain within 30%, threshold within 0.4 V, on-resistance within 2x, gate limit within 25%, power within 50%. The MOSFET constant `k` is computed from the on-resistance, not guessed.
+2. **Every active provider is asked independently** for the part's leg order, gain (single value, range and gain groups) or threshold, on-resistance and power rating (with the Wikipedia page for the code as optional context). At least two providers must be configured.
+3. A proposal is accepted only if the answers **agree**: identical leg order, gain within 2x, threshold within 0.4 V, on-resistance within 2x, gate limit within 25%, power within 50% (when stated). The gain range and groups are kept only when every provider gives them and the ends agree within 1.5x. The MOSFET constant `k` is computed from the on-resistance, not guessed.
 4. The entry must pass the **schema** (`schema.js`: valid leg letters, value ranges per package) and the **solver bench** (`bench.js`): the part is wired into a switching circuit and must conduct about 27 mA when driven and block when not driven.
 5. The entry is written into `assets/js/parts.js` between the `proposed-parts` markers with `proposed: true`, and the workflow opens a **pull request** with a review checklist. CI is started on the branch explicitly.
-6. Rejected candidates are recorded in `data/part-state.json` with the reason and are not retried; delete the entry there to retry.
+6. **Review and merge:** check each part against its datasheet, **tick its box** in the pull request, then merge. After the merge `part-reviewed.yml` replaces `proposed: true` with `reviewed: true` for every ticked part, writes an entry at the top of `LOG.md` and redeploys. Parts with an unticked box stay `proposed`.
+7. Rejected candidates are recorded in `data/part-state.json` with the reason and are not retried; delete the entry there to retry.
 
 > [!IMPORTANT]
-> The values come from text-processing providers, not from a datasheet. Two providers agreeing makes a wrong leg order much less likely, but not impossible. **Check each proposal against the manufacturer datasheet before merging**, then replace `proposed: true` with `reviewed: true`.
+> The values come from text-processing providers, not from a datasheet. Two providers agreeing makes a wrong leg order much less likely, but not impossible. **Ticking a box is your statement that you checked that part against the manufacturer datasheet.** Do not tick it otherwise.
 
 One-time setup: in the repository open **Settings → Actions → General → Workflow permissions** and enable **Allow GitHub Actions to create and approve pull requests**. Both `GEMINI_API_KEY` and `GROQ_API_KEY` must be set as secrets.
 
