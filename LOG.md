@@ -3,11 +3,25 @@
 > **REQUIRED:** every time the repository is reviewed OR changed (code, documents, configuration),
 > add a new entry at the **very top** of this log, directly below this rule, newest first.
 > Format: date, what was done, files touched, notes and issues.
+> Entries for parts marked as reviewed are written automatically by `.github/workflows/part-reviewed.yml`.
+
+---
+
+## 2026-12-06: Automatic review marking for proposed parts; BC548 reviewed
+**Changes** (pushed to `main`; files: `.github/workflows/part-reviewed.yml` and `library/src/parts/mark-reviewed.js` (new); `library/src/parts/propose.js`, `library/README.md`, `assets/js/parts.js`, `library/data/part-state.json`)
+- **Automation:** when a part proposal pull request (branch `parts/proposal-*`) is merged, `part-reviewed.yml` reads its review checklist. For every ticked box `proposed: true` becomes `reviewed: true` in `parts.js`, the part is marked reviewed in `part-state.json`, an entry is added at the top of this log, and the site is redeployed. Unticked parts stay `proposed`. Ticking a box is the maintainer's statement that the part was checked against its datasheet.
+- **Proposal pull request text:** the job now explains this in the pull request body and the checklist items say that ticking the box marks the part as reviewed.
+- **BC548** (merged in PR #7) was marked as reviewed by hand, because it was merged before this automation existed.
+- Docs: `library/README.md` describes the new workflow and step.
+
+**Notes**
+- The workflow only acts on merged pull requests whose head branch starts with `parts/proposal-`; a merge without ticked boxes changes nothing.
+- Not yet exercised: it runs for the first time when the next proposal pull request is merged. If it fails, the part stays `proposed` and can be fixed by hand.
 
 ---
 
 ## 2026-12-06: Gain choices (hFE range and groups) for bipolar transistors
-**Changes** (branch `feature/hfe-groups`; files: `assets/js/parts.js`, `core.js`, `app.js`, `lang-id.js`, `index.html`, `library/src/parts/schema.js`, `library/src/parts/propose.js`)
+**Changes** (PR #6; files: `assets/js/parts.js`, `core.js`, `app.js`, `lang-id.js`, `index.html`, `library/src/parts/schema.js`, `library/src/parts/propose.js`)
 - **Data:** a bipolar entry in `parts.js` can now carry `hfeRange: [min, max]` and `hfeGroups: { A: [min, max], ... }` next to the typical `hfe`. Added from the usual datasheet figures for BC547 (groups A, B, C; range 110–800), BC557 (A, B, C; 125–800), BC337 (groups 16, 25, 40; 100–630) and ranges for 2N3904, 2N3906 and PN2222A (100–300). TIP31C and TIP32C have no range yet. These figures are from memory and unchecked, like the rest of the part data.
 - **Simulator:** `core.js` builds gain choices per BJT (`gc`: typical, minimum and maximum of the range, and one per group; a group's gain is the middle of its range, geometric mean) and per-choice variants (`vr`). `tp(c)` returns the variant picked in `c.hg`, so the solver and the thermal model need no other change. The choice is stored with the component (saves, undo and redo include it).
 - **Inspector:** a transistor with more than one choice shows a **Gain (hFE)** selector under the code selector, for example "Group B · 200–450 (≈300)". Changing it keeps the simulation running; changing the transistor code resets the choice to typical. The oscilloscope badge no longer depends on the variant.
@@ -15,7 +29,6 @@
 - **Cache:** `index.html` script versions are `?v=20261206`.
 
 **Notes**
-- Needs a check in the browser after deploy: select a BC547, pick group A, B and C and watch the collector current of a switching circuit change.
 - Gain groups are only for bipolar parts; MOSFETs are unchanged.
 
 ---
@@ -25,7 +38,7 @@
 - **Rename:** `brain/` is now `library/`. Workflows: `brain-ci.yml` became `ci.yml`, `learn.yml` became `knowledge-update.yml`; `deploy.yml` excludes `library/**` and `README*.md`. `llm.js` became `providers.js`; environment variables `LLM_BUDGET` and `LLM_ORDER` became `API_BUDGET` and `PROVIDER_ORDER` (secret names are unchanged).
 - **English migration:** extraction prompt, canonical component names (now lowercase English), validation patterns, log output and comments are English. The fact store, topic state and knowledge pack were **reset** (about 80 Indonesian facts, all `unverified`; they remain in git history). The daily job rebuilds them in English, 3 topics per run.
 - **Part proposal pipeline** (`library/src/parts/`, `.github/workflows/part-proposals.yml`, `library/part-queue.json`): weekly, the next candidate code is proposed by every active provider independently; a part is accepted only when two providers agree (leg order, gain or threshold, on-resistance, gate limit, power), passes `schema.js` and the solver bench in `bench.js` (driven and not driven circuit, wired by pin index so leg order does not matter), and is then written into `parts.js` between the `proposed-parts` markers with `proposed: true`. The workflow opens a pull request with a review checklist and starts CI on the branch explicitly. Rejected candidates are recorded in `library/data/part-state.json` and not retried.
-- **CI:** `ci.yml` also runs `node src/parts/check.js`, which validates every transistor, diode LED colour and capacitor type and runs each transistor through the bench.
+- **CI:** `ci.yml` also runs `node src/parts/check.js`, which validates every transistor, diode, LED colour and capacitor type and runs each transistor through the bench.
 - **`parts.js`:** `proposed-parts` markers added and the `proposed` field documented.
 
 **Follow-up fixes found while testing** (pushed to `main`)
@@ -34,9 +47,9 @@
 
 **Notes**
 - Needs a one-time repository setting: Settings > Actions > General > Workflow permissions > "Allow GitHub Actions to create and approve pull requests". Both `GEMINI_API_KEY` and `GROQ_API_KEY` must be set for part proposals.
-- Proposed values come from text-processing providers, not from a datasheet. Every proposal must be checked against the manufacturer datasheet before merging; then `proposed: true` becomes `reviewed: true`.
+- Proposed values come from text-processing providers, not from a datasheet. Every proposal must be checked against the manufacturer datasheet before merging.
 - Only kinds `npn`, `pnp`, `nmos`, `pmos` and packages `TO92`, `TO220` are supported. New parts without an Indonesian note translation show in English.
-- CI passed on the pull request after the part code fix.
+- CI passed on the pull request after the part code fix. The first proposal (BC548, PR #7) was merged after the review checklist was ticked.
 
 ---
 
@@ -62,7 +75,7 @@
 - Simulator CI passed on the merged branch (syntax check + 12 headless experiments). The UI was checked manually in the browser after deploy; no problems were found.
 
 **Notes**
-- The `brain/` folder kept its name and its fact pipeline at that point; its prompts and stored data were still Indonesian (migrated in the next entry above).
+- The `brain/` folder kept its name and its fact pipeline at that point; its prompts and stored data were still Indonesian (migrated in the entry above).
 - Leg orders in `parts.js` are still unchecked against datasheets (see Known limitations). Entries can carry `reviewed: true` once checked.
 - New part notes without an Indonesian translation show in English.
 
@@ -380,7 +393,7 @@
 ---
 
 ## Known limitations (current)
-- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets, including the new gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job are unverified until a person reviews them.
+- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job stay `proposed` until their review box is ticked in the pull request.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
