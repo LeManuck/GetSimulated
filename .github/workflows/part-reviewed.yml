@@ -1,0 +1,51 @@
+# After a part proposal pull request is merged, marks the parts whose review checklist box was ticked as reviewed
+# (proposed: true -> reviewed: true in assets/js/parts.js) and records it in LOG.md. Unticked parts stay proposed.
+# Commits made with GITHUB_TOKEN do not start other workflows, so the deploy is started explicitly.
+name: Mark reviewed parts
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: part-reviewed
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'parts/proposal-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Mark ticked parts as reviewed
+        id: mark
+        working-directory: library
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node src/parts/mark-reviewed.js
+
+      - name: Commit and redeploy
+        if: steps.mark.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/parts.js library/data/part-state.json LOG.md
+          git commit -m "chore(parts): mark reviewed parts from PR #$PR_NUMBER"
+          git push
+          gh workflow run deploy.yml --ref main

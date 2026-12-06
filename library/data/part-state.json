@@ -1,12 +1,13 @@
 {
   "parts": {
     "BC548": {
-      "status": "proposed",
+      "status": "reviewed",
       "date": "2026-12-06",
       "providers": [
         "gemini",
         "groq"
-      ]
+      ],
+      "reviewed": "2026-12-06"
     }
   }
 }
