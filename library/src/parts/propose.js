@@ -1,7 +1,8 @@
 // Part proposal job. Takes the next candidates from library/part-queue.json, asks every active provider for the part's
 // data independently, accepts a part only when two providers agree, runs the result through the schema and the solver
 // bench, and writes accepted entries into assets/js/parts.js between the proposed-parts markers (each marked
-// `proposed: true`). The workflow then opens a pull request; nothing reaches main without a person merging it.
+// `proposed: true`). The workflow then opens a pull request; nothing reaches main without a person merging it. After the
+// merge, .github/workflows/part-reviewed.yml marks the parts whose checklist box was ticked as reviewed.
 //
 // IMPORTANT: the values come from text-processing providers, not from a datasheet. Two providers agreeing on the leg
 // order makes a wrong answer much less likely but not impossible, so every proposal must be checked against the real
@@ -251,6 +252,7 @@ async function main() {
     if (added.length) {
       L.push('## Proposed parts', '',
         'Added by the scheduled part proposal job. **The values come from two independent text-processing providers that agreed with each other, not from a datasheet.** Check every item below before merging.', '',
+        '**Ticking a box in the checklist is your statement that you checked that part against its datasheet.** After the merge a workflow marks every ticked part as reviewed (`proposed: true` becomes `reviewed: true`) and logs it in `LOG.md`. Unticked parts stay proposed.', '',
         '| Code | Kind | Package | Legs (top to bottom) | Parameters | Solver bench (driven) |', '|---|---|---|---|---|---|');
       for (const a of added) {
         const e = a.entry;
@@ -263,7 +265,7 @@ async function main() {
       }
       L.push('', '### Review checklist', '');
       for (const a of added) {
-        L.push(`- [ ] **${a.code}**: leg order matches the manufacturer datasheet ([search](${datasheetLink(a.code)})); gain range and groups, or Vth, k and Pmax, are plausible; then replace \`proposed: true\` with \`reviewed: true\` in \`assets/js/parts.js\``);
+        L.push(`- [ ] **${a.code}**: leg order matches the manufacturer datasheet ([search](${datasheetLink(a.code)})); gain range and groups, or Vth, k and Pmax, are plausible. Tick this box before merging to mark the part as reviewed automatically.`);
       }
     }
     if (rejected.length) {
