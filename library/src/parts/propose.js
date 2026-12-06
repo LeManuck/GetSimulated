@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import { createClient, Budget, BudgetExceeded } from '../providers.js';
 import { fetchWikipedia } from '../wiki.js';
 import { LIB, ROOT, readJson, writeJson } from '../store.js';
-import { validateEntry, legsFor, isBjt, pinsOk, noteOk, CODE_RE, TYPES, PACKAGES } from './schema.js';
+import { validateEntry, legsFor, isBjt, pinsOk, noteOk, rangeOk, CODE_RE, GROUP_RE, TYPES, PACKAGES } from './schema.js';
 import { exerciseTransistor } from './bench.js';
 
 const MAX_PARTS = Number(process.env.MAX_PARTS || 1);
@@ -41,10 +41,10 @@ function buildPrompt(item, context) {
   return `Part code: ${item.code}
 Kind: ${item.type}; package: ${item.package} (both come from the maintainer; repeat them unchanged).
 Return JSON with exactly these fields:
-{"code":"${item.code}","type":"${item.type}","package":"${item.package}","pins":"...","hfe":null,"hfe_min":null,"hfe_max":null,"vth":null,"rds_on_ohm":null,"rds_test_vgs":null,"vgmax":null,"pmax":null,"note":"..."}
+{"code":"${item.code}","type":"${item.type}","package":"${item.package}","pins":"...","hfe":null,"hfe_min":null,"hfe_max":null,"hfe_groups":null,"vth":null,"rds_on_ohm":null,"rds_test_vgs":null,"vgmax":null,"pmax":null,"note":"..."}
 Field rules:
 - pins: three letters (${letters}), the leg order seen from the flat face (TO-92) or the printed face (TO-220) with the legs pointing down, read from left to right.
-- hfe, hfe_min, hfe_max (bipolar parts only, otherwise null): DC current gain at about 10 mA to 100 mA. Many datasheets give a range or gain groups instead of one number. Then give hfe_min and hfe_max of the range stated for the whole part (and hfe as a typical value if the datasheet gives one). A range is fine; do not answer null just because the gain is not a single number.
+- hfe, hfe_min, hfe_max, hfe_groups (bipolar parts only, otherwise null): DC current gain at about 10 mA to 100 mA. Many datasheets give a range or gain groups instead of one number. hfe_min and hfe_max are the ends of the range stated for the whole part. hfe_groups lists the gain groups of the datasheet as an object of [min, max] pairs, for example {"A":[110,220],"B":[200,450],"C":[420,800]}; use null when the datasheet has no groups. hfe is a typical value if the datasheet gives one (else null). A range is fine; do not answer null just because the gain is not a single number.
 - vth: typical gate threshold voltage in volts as a positive number (MOSFET only; for P-channel give the absolute value).
 - rds_on_ohm and rds_test_vgs: the typical on-resistance in ohms and the gate-source voltage in volts at which it is specified (MOSFET only).
 - vgmax: maximum gate-source voltage in volts as a positive number (MOSFET only).
@@ -70,6 +70,18 @@ function gainOf(raw) {
   return null;
 }
 
+// Gain groups as an object { A: [min, max] }, or null when absent or malformed
+function cleanGroups(g) {
+  if (!g || typeof g !== 'object' || Array.isArray(g)) return null;
+  const out = {};
+  for (const [k, r] of Object.entries(g)) {
+    const key = String(k).trim().toUpperCase();
+    if (GROUP_RE.test(key) && rangeOk(r)) out[key] = [r[0], r[1]];
+  }
+  const n = Object.keys(out).length;
+  return n >= 1 && n <= 6 ? out : null;
+}
+
 // Turn one provider answer into comparable numbers. Returns { c } or { why } with the reason it is unusable.
 function toCandidate(raw, item) {
   if (!raw || typeof raw !== 'object') return { why: 'answer is not a JSON object' };
@@ -81,6 +93,9 @@ function toCandidate(raw, item) {
   const c = { pins, pmax: num(raw.pmax) > 0 ? num(raw.pmax) : null, note: oneLine(raw.note) };
   if (isBjt(item.type)) {
     c.hfe = gainOf(raw);
+    const lo = num(raw.hfe_min), hi = num(raw.hfe_max);
+    c.range = rangeOk([lo, hi]) ? [lo, hi] : null;
+    c.groups = cleanGroups(raw.hfe_groups);
   } else {
     const vth = abs(num(raw.vth)), rds = num(raw.rds_on_ohm), vg = num(raw.rds_test_vgs);
     c.vth = vth;
@@ -98,12 +113,14 @@ const ratio = (x, y) => Math.max(x, y) / Math.min(x, y);
 const geo = vals => Math.exp(vals.reduce((s, v) => s + Math.log(v), 0) / vals.length);
 const mean = vals => vals.reduce((s, v) => s + v, 0) / vals.length;
 const sig = (x, n) => +x.toPrecision(n);
+const round5 = x => Math.max(5, Math.round(x / 5) * 5);
 
 const KIND_LABEL = { npn: 'NPN transistor', pnp: 'PNP transistor', nmos: 'N-channel MOSFET', pmos: 'P-channel MOSFET' };
 
 // All answers must agree with the first one; the entry holds the combined (rounded) values. The power rating is optional:
 // it is compared only between providers that state it, and a package default is used (and reported) when none does.
-// Gain tolerance is wide (2x) because providers may quote different gain groups of the same part.
+// Gain tolerance is wide (2x) because providers may quote different gain groups of the same part. The gain range and the
+// gain groups are optional extras: they are kept only when every provider gives them and the ends agree within 1.5x.
 function agree(cands, item) {
   if (cands.length < 2) return { ok: false, reason: 'fewer than two usable answers' };
   const [a, ...rest] = cands;
@@ -119,7 +136,18 @@ function agree(cands, item) {
   const col = key => cands.map(c => c[key]);
   const e = { type: item.type, package: item.package, pins: a.pins };
   if (isBjt(item.type)) {
-    e.hfe = Math.max(5, Math.round(geo(col('hfe')) / 5) * 5);
+    e.hfe = round5(geo(col('hfe')));
+    const closeTo = (x, y) => ratio(x, y) <= 1.5;
+    if (cands.every(c => c.range) && cands.every(c => closeTo(c.range[0], a.range[0]) && closeTo(c.range[1], a.range[1]))) {
+      e.hfeRange = [round5(geo(cands.map(c => c.range[0]))), round5(geo(cands.map(c => c.range[1])))];
+      e.hfe = Math.min(e.hfeRange[1], Math.max(e.hfeRange[0], e.hfe)); // the typical value must lie inside the range
+    }
+    const names = a.groups ? Object.keys(a.groups) : [];
+    const same = names.length && cands.every(c => c.groups && Object.keys(c.groups).length === names.length && names.every(n => c.groups[n]
+      && closeTo(c.groups[n][0], a.groups[n][0]) && closeTo(c.groups[n][1], a.groups[n][1])));
+    if (same) {
+      e.hfeGroups = Object.fromEntries(names.map(n => [n, [round5(geo(cands.map(c => c.groups[n][0]))), round5(geo(cands.map(c => c.groups[n][1])))]]));
+    }
   } else {
     e.vth = Math.round(mean(col('vth')) * 10) / 10;
     e.k = sig(geo(col('k')), 2);
@@ -133,9 +161,11 @@ function agree(cands, item) {
   return { ok: true, entry: e, pmaxDefault };
 }
 
-const fmtVal = v => (typeof v === 'string' ? `'${v}'` : String(v));
+const fmtVal = v => Array.isArray(v) ? `[${v.join(', ')}]`
+  : v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `'${k}': ${fmtVal(x)}`).join(', ')} }`
+  : typeof v === 'string' ? `'${v}'` : String(v);
 function fmtEntry(code, e) {
-  const order = ['type', 'package', 'pins', 'hfe', 'vth', 'k', 'vgmax', 'pmax', 'note', 'proposed'];
+  const order = ['type', 'package', 'pins', 'hfe', 'hfeRange', 'hfeGroups', 'vth', 'k', 'vgmax', 'pmax', 'note', 'proposed'];
   return `    '${code}': { ${order.filter(k => e[k] !== undefined).map(k => `${k}: ${fmtVal(e[k])}`).join(', ')} },`;
 }
 
@@ -225,12 +255,15 @@ async function main() {
       for (const a of added) {
         const e = a.entry;
         const pm = `Pmax ${e.pmax} W${a.pmaxDefault ? ' (package default: no provider gave a value)' : ''}`;
-        const par = isBjt(e.type) ? `hFE ${e.hfe} (middle of the stated range), ${pm}` : `Vth ${e.vth} V, k ${e.k}, Vgs max ${e.vgmax} V, ${pm}`;
-        L.push(`| ${a.code} | ${e.type} | ${e.package} | ${e.pins.split('').join(' · ')} | ${par} | ${a.bench.on.i_A * 1000} mA, ${a.bench.on.v_V} V |`);
+        const gain = isBjt(e.type)
+          ? `hFE ${e.hfe}` + (e.hfeRange ? `, range ${e.hfeRange[0]}–${e.hfeRange[1]}` : ', no range') +
+            (e.hfeGroups ? `, groups ${Object.entries(e.hfeGroups).map(([g, r]) => `${g} ${r[0]}–${r[1]}`).join(' / ')}` : ', no groups')
+          : `Vth ${e.vth} V, k ${e.k}, Vgs max ${e.vgmax} V`;
+        L.push(`| ${a.code} | ${e.type} | ${e.package} | ${e.pins.split('').join(' · ')} | ${gain}, ${pm} | ${a.bench.on.i_A * 1000} mA, ${a.bench.on.v_V} V |`);
       }
       L.push('', '### Review checklist', '');
       for (const a of added) {
-        L.push(`- [ ] **${a.code}**: leg order matches the manufacturer datasheet ([search](${datasheetLink(a.code)})); hFE or Vth, k and Pmax are plausible; then replace \`proposed: true\` with \`reviewed: true\` in \`assets/js/parts.js\``);
+        L.push(`- [ ] **${a.code}**: leg order matches the manufacturer datasheet ([search](${datasheetLink(a.code)})); gain range and groups, or Vth, k and Pmax, are plausible; then replace \`proposed: true\` with \`reviewed: true\` in \`assets/js/parts.js\``);
       }
     }
     if (rejected.length) {
