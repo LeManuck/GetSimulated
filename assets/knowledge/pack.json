@@ -1,13 +1,882 @@
 {
   "version": 1,
-  "generated": null,
+  "generated": "2026-12-06T04:21:20.999Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 0,
-    "byStatus": {},
-    "experimentsOk": 0,
-    "experimentsTotal": 0
+    "facts": 36,
+    "byStatus": {
+      "unverified": 36
+    },
+    "experimentsOk": 12,
+    "experimentsTotal": 12
   },
-  "facts": [],
-  "experiments": []
+  "facts": [
+    {
+      "id": "29a9f5acd917",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "A capacitor is a passive two-terminal electronic component designed to store energy via separated electric charges.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "67126f44bac3",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "A nonconducting dielectric placed between the conductive plates increases the charge storage capacity of a capacitor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "30257db52137",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "An ideal capacitor does not dissipate electrical energy, although real capacitors dissipate a minor amount.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "7a72348cd303",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Applying a time-varying voltage produces a continuous alternating current via cyclic charging and discharging.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "5843b5ad2f9e",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Capacitors are used in analog filter networks to smooth the output of power supplies.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "3bc7b5919e4d",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Capacitors are utilized in resonant circuits to tune systems to specific frequencies.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "928c6c0ab1ac",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Capacitors block direct current while allowing alternating current to flow through a circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "12f7a8680e14",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Common capacitor types employ dielectrics made of ceramic, plastic film, paper, mica, glass, air, or oxide layers.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "2e3a0776fbb8",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Connecting multiple capacitors in parallel increases the total charge storage capacity.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "3548ed8139fb",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "No electric current flows across a perfect dielectric medium separating the conductors of a capacitor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "d24c33ed7259",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "The historical capacitance unit known as the jar is equivalent to approximately 1.11 nanofarads.",
+      "quantity": {
+        "value": 1.11,
+        "unit": "nanofarads"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "6731271d2cba",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "When a constant voltage is applied across a capacitor, current flows until charging finishes, after which current ceases.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "ca6694fa5da0",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "An inductor is a passive two-terminal component that retains electrical energy within a magnetic field produced by current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "c835ed9aca45",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Current flowing through an inductor cannot change instantaneously when subjected to a voltage step.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "c142fcf3f684",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "Inductance is defined by the ratio of voltage to the time derivative of current, measured in henries.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "24e38953e556",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Inductors permit direct current to flow through while resisting alternating current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "c68cc392a5e1",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Inductors resist any alterations in the electric current passing through them.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "6fb384779592",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "Inserting a ferromagnetic core inside the winding can raise the inductance by several thousand times.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "e35393b96a12",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "The relationship between magnetic flux linkage and current defines inductance as L = ΦB / I.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "4257e7ee5324",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "The voltage across an ideal inductor equals its inductance multiplied by the rate of change of current: V = L * (dI/dt).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "6852040e0196",
+      "component": "inductor",
+      "kind": "limit",
+      "claim": "Typical inductance ratings can reach up to 20 H.",
+      "quantity": {
+        "value": 20,
+        "unit": "H"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "e63c746b8d25",
+      "component": "inductor",
+      "kind": "limit",
+      "claim": "Typical inductance ratings for inductors start around 1 μH.",
+      "quantity": {
+        "value": 1,
+        "unit": "μH"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "043e48a56f9a",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "When current increases, the induced electromotive force creates a positive potential at the entry terminal to oppose the incoming current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "4497b02e6b0c",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "When current through an inductor decreases, the stored magnetic energy discharges back into the circuit, generating a voltage rise.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "2d608efcd7de",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "A resistor is a passive component having two terminals that provides electrical resistance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "32bc724d34e8",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "All resistors possess a maximum voltage rating that can restrict the allowable power dissipation at high resistances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "c4e1d81fe089",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "An ideal resistor obeys Ohm's law, where voltage equals the product of current and resistance (V = I * R).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "532b5d873c16",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Discrete resistors used in solid-state circuits commonly have power ratings of 0.125 watt.",
+      "quantity": {
+        "value": 0.125,
+        "unit": "watt"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "631fd13e4f2b",
+      "component": "resistor",
+      "kind": "safety",
+      "claim": "Exceeding the power rating of a resistor can permanently shift its resistance, scorch the circuit board, or cause a fire.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "b29c9ac4bf53",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Flameproof resistors are built to avoid generating flames under any duration of overload condition.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "a5b6957be2f9",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Instantaneous power dissipated by a resistor is calculated by multiplying voltage by current, or I^2 * R, or V^2 / R.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "fa886a724737",
+      "component": "resistor",
+      "kind": "safety",
+      "claim": "Operating a resistor beyond its maximum working voltage rating can cause it to incinerate.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "951974d616fd",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Power resistors are generally categorized as components rated for 1 watt or higher.",
+      "quantity": {
+        "value": 1,
+        "unit": "watt"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "1b18fa05df89",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Real-world resistors exhibit parasitic properties including series inductance and small parallel capacitance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "f1d5077caed5",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "The equivalent resistance of parallel resistors is the reciprocal of the sum of the reciprocals of the individual resistances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "8ec25e2e0d1a",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "The equivalent resistance of resistors wired in series equals the sum of each individual resistance value.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    }
+  ],
+  "experiments": [
+    {
+      "id": "voltage-divider",
+      "claim": "A 1 kΩ and a 2 kΩ resistor in series across a 9 V battery: the midpoint voltage is 6 V and the current is 3 mA.",
+      "covers": [
+        "resistor",
+        "voltage divider",
+        "ohm's law"
+      ],
+      "ok": true,
+      "measured": {
+        "midpoint_V": 6,
+        "current_A": 0.003
+      },
+      "expected": {
+        "midpoint_V": 6,
+        "current_A": 0.003
+      }
+    },
+    {
+      "id": "battery-internal-resistance",
+      "claim": "A 9 V battery with 10 mΩ internal resistance loaded by a 10 Ω resistor: the terminal voltage drops slightly below 9 V (about 8.991 V), it does not rise.",
+      "covers": [
+        "battery",
+        "internal resistance",
+        "terminal voltage"
+      ],
+      "ok": true,
+      "measured": {
+        "terminal_V": 8.991
+      },
+      "expected": {
+        "terminal_V": 8.991
+      }
+    },
+    {
+      "id": "rc-time-constant",
+      "claim": "A 1 kΩ resistor and a 100 µF capacitor from 9 V: the capacitor reaches 63.2% of the voltage after about 0.1 s (τ = R × C).",
+      "covers": [
+        "capacitor",
+        "rc",
+        "time constant"
+      ],
+      "ok": true,
+      "measured": {
+        "tau_s": 0.1001
+      },
+      "expected": {
+        "tau_s": 0.1
+      }
+    },
+    {
+      "id": "led-with-resistor",
+      "claim": "A red LED (Vf about 1.8 V) with a 330 Ω resistor on 9 V carries about 21 mA.",
+      "covers": [
+        "led",
+        "current-limiting resistor"
+      ],
+      "ok": true,
+      "measured": {
+        "current_A": 0.0217
+      },
+      "expected": {
+        "current_A": 0.0217
+      }
+    },
+    {
+      "id": "bc547-saturated-switch",
+      "claim": "A BC547 used as a switch (base through 10 kΩ, LED + 330 Ω load on 9 V) saturates: Vce below 0.3 V and a collector current of about 21 mA.",
+      "covers": [
+        "transistor",
+        "bjt",
+        "bc547",
+        "transistor switch"
+      ],
+      "ok": true,
+      "measured": {
+        "vce_V": 0.07196,
+        "ic_A": 0.02148,
+        "ib_A": 0.0008263
+      },
+      "expected": {
+        "vce_max_V": 0.3,
+        "ic_range_A": [
+          0.015,
+          0.028
+        ]
+      }
+    },
+    {
+      "id": "led-without-resistor-explodes",
+      "claim": "An LED connected straight across a 9 V battery without a resistor overheats and explodes.",
+      "covers": [
+        "led",
+        "safety",
+        "current-limiting resistor"
+      ],
+      "ok": true,
+      "measured": {
+        "failed_components": [
+          "V",
+          "D"
+        ],
+        "exploded_at_s": 0.016,
+        "led_current_A": 0,
+        "led_temperature_C": 120
+      },
+      "expected": {
+        "min_failed": 1
+      }
+    },
+    {
+      "id": "gen-led",
+      "claim": "The LED + resistor generator produces a circuit whose current matches the calculation and does not run too hot.",
+      "covers": [
+        "led",
+        "current-limiting resistor",
+        "circuit generator"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "i": 15,
+            "color": "red"
+          },
+          "ok": true,
+          "current_A": 0.01283,
+          "expected": {
+            "current_A": 0.01283
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "i": 10,
+            "color": "green"
+          },
+          "ok": true,
+          "current_A": 0.008808,
+          "expected": {
+            "current_A": 0.008808
+          }
+        },
+        {
+          "params": {
+            "vs": 12,
+            "i": 20,
+            "color": "blue"
+          },
+          "ok": true,
+          "current_A": 0.01908,
+          "expected": {
+            "current_A": 0.01908
+          }
+        }
+      ],
+      "expected": "measured values match the generator calculation, no component fails or overheats"
+    },
+    {
+      "id": "gen-divider",
+      "claim": "The voltage divider generator picks an E12 resistor pair whose output voltage matches the calculation.",
+      "covers": [
+        "voltage divider",
+        "resistor",
+        "circuit generator"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vin": 9,
+            "vout": 3.3,
+            "i": 1
+          },
+          "ok": true,
+          "vout_V": 3.284,
+          "expected": {
+            "vout_V": 3.284
+          }
+        },
+        {
+          "params": {
+            "vin": 12,
+            "vout": 5,
+            "i": 2
+          },
+          "ok": true,
+          "vout_V": 4.95,
+          "expected": {
+            "vout_V": 4.95
+          }
+        },
+        {
+          "params": {
+            "vin": 5,
+            "vout": 3.3,
+            "i": 0.5
+          },
+          "ok": true,
+          "vout_V": 3.235,
+          "expected": {
+            "vout_V": 3.235
+          }
+        }
+      ],
+      "expected": "measured values match the generator calculation, no component fails or overheats"
+    },
+    {
+      "id": "gen-rc",
+      "claim": "The RC generator produces a time constant that matches R × C.",
+      "covers": [
+        "capacitor",
+        "rc",
+        "time constant",
+        "circuit generator"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "tau": 100,
+            "r": 1000
+          },
+          "ok": true,
+          "tau_s": 0.1001,
+          "expected": {
+            "tau_s": 0.1
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "tau": 50,
+            "r": 4700
+          },
+          "ok": true,
+          "tau_s": 0.0471,
+          "expected": {
+            "tau_s": 0.047
+          }
+        }
+      ],
+      "expected": "measured values match the generator calculation, no component fails or overheats"
+    },
+    {
+      "id": "gen-bjt",
+      "claim": "The BC547 switch generator produces a saturated transistor (Vce below 0.3 V) with an LED current that matches the calculation.",
+      "covers": [
+        "transistor",
+        "bjt",
+        "bc547",
+        "transistor switch",
+        "circuit generator"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "i": 15,
+            "color": "red"
+          },
+          "ok": true,
+          "vce_V": 0.04641,
+          "ic_A": 0.01517,
+          "ib_A": 0.001759,
+          "expected": {
+            "vce_max_V": 0.3,
+            "ic_A": 0.01506
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "i": 10,
+            "color": "green"
+          },
+          "ok": true,
+          "vce_V": 0.04863,
+          "ic_A": 0.01055,
+          "ib_A": 0.001097,
+          "expected": {
+            "vce_max_V": 0.3,
+            "ic_A": 0.01036
+          }
+        }
+      ],
+      "expected": "measured values match the generator calculation, no component fails or overheats"
+    },
+    {
+      "id": "gen-mosfet",
+      "claim": "The BS170 MOSFET switch generator produces a fully conducting MOSFET (Vds below 0.5 V) with an LED current that matches the calculation.",
+      "covers": [
+        "mosfet",
+        "bs170",
+        "mosfet switch",
+        "circuit generator"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vs": 9,
+            "i": 15,
+            "color": "red"
+          },
+          "ok": true,
+          "vds_V": 0.07277,
+          "id_A": 0.0127,
+          "expected": {
+            "vds_max_V": 0.5,
+            "id_A": 0.01275
+          }
+        },
+        {
+          "params": {
+            "vs": 5,
+            "i": 10,
+            "color": "yellow"
+          },
+          "ok": true,
+          "vds_V": 0.121,
+          "id_A": 0.008745,
+          "expected": {
+            "vds_max_V": 0.5,
+            "id_A": 0.008956
+          }
+        }
+      ],
+      "expected": "measured values match the generator calculation, no component fails or overheats"
+    },
+    {
+      "id": "gen-rectifier",
+      "claim": "The half-wave rectifier generator produces an output of about Vpeak − 0.75 V with ripple matching the calculation.",
+      "covers": [
+        "rectifier",
+        "diode",
+        "capacitor",
+        "circuit generator"
+      ],
+      "ok": true,
+      "measured": [
+        {
+          "params": {
+            "vp": 5,
+            "f": 50,
+            "r": 1000,
+            "ripple": 10
+          },
+          "ok": true,
+          "vmax_V": 4.243,
+          "ripple": 0.07803,
+          "expected": {
+            "vmax_V": 4.25,
+            "ripple_max": 0.1455
+          }
+        },
+        {
+          "params": {
+            "vp": 9,
+            "f": 60,
+            "r": 2200,
+            "ripple": 5
+          },
+          "ok": true,
+          "vmax_V": 8.228,
+          "ripple": 0.03796,
+          "expected": {
+            "vmax_V": 8.25,
+            "ripple_max": 0.06734
+          }
+        }
+      ],
+      "expected": "measured values match the generator calculation, no component fails or overheats"
+    }
+  ]
 }
