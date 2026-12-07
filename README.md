@@ -32,7 +32,7 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 | Category | Highlights |
 |---|---|
 | 🧲 **Simulation** | Modified Nodal Analysis, backward Euler transient simulation, Newton-Raphson for diodes, LEDs, BJTs and MOSFETs. |
-| 🔌 **Parts** | Battery, AC source, resistor, capacitor (4 types), inductor, LED (4 colours), diode (4 codes), switch, GND and **14 real transistor codes** with correct leg order and package. Every part is a JSON file in a [part catalog](library/parts/README.md) that anyone can extend. |
+| 🔌 **Parts** | Battery, AC source, resistor, capacitor (4 types), inductor, LED (4 colours), diode (4 codes), switch, GND and **14 real transistor codes** with correct leg order and package. Every part is a JSON file in an editable [part catalog](library/parts/README.md). |
 | 🔥 **Heat and failure** | Every part has a temperature. Short circuits, an LED without a resistor, reversed polarized capacitors or an over-voltage make parts overheat and explode, with flash, sparks and smoke. |
 | 🪛 **Editor** | Drag from a pin to wire, automatic routing, bendable wires, T junctions, rotate, undo/redo, zoom and pan, save/load in the browser. |
 | 📈 **Oscilloscope** | 10 × 8 divisions, Volt/div and Time/div, Auto/Normal/Single trigger, edge and level, Y position, Autoset, Vpp/Max/Min/frequency readout. |
@@ -57,16 +57,18 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 - Language: add `?lang=en` or `?lang=id` to the address; otherwise the browser language is used.
 
 > [!IMPORTANT]
-> Transistor leg orders and parameters are typical values and have **not** been checked against the original datasheets (except the parts marked `reviewed` in the catalog). Compare them with the datasheet before using them as a reference for real hardware.
+> Transistor leg orders and parameters are typical values and have **not** been checked against the original datasheets. Compare them with the datasheet before using them as a reference for real hardware.
 
 ---
 
 ## 🔩 Supported parts
 
+The list below is a snapshot. The source of truth is the folder [`library/parts/components/`](library/parts/components/): one JSON file per part.
+
 <details>
 <summary><b>Transistor codes</b> (click to expand)</summary>
 
-Leg order is listed from top to bottom in the picture (= left to right seen from the flat side of a TO-92 or the front of a TO-220). B/G = Base/Gate, C/D = Collector/Drain, E/S = Emitter/Source. hFE, Vth and k are typical datasheet values (k is derived from Rds(on)), not guarantees.
+Leg order is listed from top to bottom in the picture (= left to right seen from the flat side of a TO-92 or the front of a TO-220). B/G = Base/Gate, C/D = Collector/Drain, E/S = Emitter/Source. hFE, Vth and k are typical datasheet values (k is derived from Rds(on)), not guarantees. Bipolar parts with a gain range or gain groups (for example BC547 groups A, B, C) offer a **Gain (hFE)** selector in the inspector.
 
 | Code | Kind | Package | Legs (top → bottom) | hFE or Vth, k | Max power without heatsink |
 |---|---|---|---|---|---|
@@ -85,9 +87,9 @@ Leg order is listed from top to bottom in the picture (= left to right seen from
 | IRF540N | N-MOSFET | TO-220 | G · D · S | Vth 3 V, k 1.6 | 2 W |
 | IRF9540N | P-MOSFET | TO-220 | G · D · S | Vth 3 V (P-channel), k 0.6 | 2 W |
 
-Bipolar parts with a datasheet gain range or gain groups (BC547, BC548, BC557, BC337 and others) let you pick the hFE in the inspector. Different leg orders are deliberate: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 with opposite collector legs; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Wire by pin name, not by position.
+Different leg orders are deliberate: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 with opposite collector legs; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Wire by pin name, not by position.
 
-Parts added later by the proposal job (see below) are marked `proposed` in their file under `library/parts/components/` until someone checks them against a datasheet, and are not listed in this table.
+Parts added later by the proposal job (see below) carry `"proposed": true` in their file until someone checks them against a datasheet, and are not listed in this table.
 
 </details>
 
@@ -133,7 +135,7 @@ index.html               page markup
 assets/css/style.css     styles
 assets/js/i18n.js        localisation helper: loc(), applyI18n(), active language
 assets/js/lang-id.js     Indonesian dictionary (English strings are the source text)
-assets/js/parts.js       part data, GENERATED from library/parts/ (never edited by hand)
+assets/js/parts.js       part data for the simulator (GENERATED from library/parts/, do not edit by hand)
 assets/js/core.js        component tables, state, wire routing, MNA solver, transistor models, thermal model
 assets/js/scope.js       digital oscilloscope
 assets/js/editor.js      canvas interaction, undo/redo, save/load, keyboard
@@ -141,7 +143,7 @@ assets/js/app.js         toolbar, Pick Parts, inspector, drawing, effects, main 
 assets/js/generator.js   circuit generator: design formulas (also usable from Node)
 assets/js/gen-ui.js      circuit generator dialog
 assets/knowledge/        generated knowledge pack (data, not used by the simulator yet)
-library/parts/           the part catalog: one JSON file per component, plus kinds, packages and templates
+library/parts/           the part catalog: kinds, packages, templates and one JSON file per component
 library/                 headless solver harness, experiment lab, scheduled data update, part proposals
 .github/workflows/       CI, catalog build, scheduled data update, part proposals, FTP deploy
 ```
@@ -152,9 +154,11 @@ Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.
 
 ### Adding a part
 
-Every transistor, diode, LED colour and capacitor type is **one JSON file** in [`library/parts/components/`](library/parts/components/). To add one, copy the template for its kind from [`library/parts/templates/`](library/parts/templates/), name the file after the part code, fill in the datasheet values and commit; the workflow **Build part catalog** checks the file, regenerates `assets/js/parts.js` and redeploys. This works in the GitHub web editor, no tools needed. Field lists and rules: [`library/parts/README.md`](library/parts/README.md). A new *kind* of component (JFET, IC regulator, op-amp) still needs solver and drawing code.
+Parts of an existing kind (bipolar transistor, MOSFET, diode, LED colour, capacitor type) are plain JSON files in [`library/parts/components/`](library/parts/components/), one file per part. To add one, copy the matching template from [`library/parts/templates/`](library/parts/templates/), name the new file after the part code, fill in the datasheet values and commit; this works in the GitHub web editor, even on a phone. A workflow validates the file, regenerates `assets/js/parts.js` and redeploys, and tells you what to fix if a value is out of range. Field reference and rules: [`library/parts/README.md`](library/parts/README.md).
 
-**Automatic proposals:** a weekly workflow takes the next code from [`library/part-queue.json`](library/part-queue.json), lets two independent providers propose its data, verifies it in the solver and opens a **pull request** with a review checklist. Nothing is merged automatically, and the values are not taken from a datasheet, so every proposal must be checked against the real datasheet; ticking the box of a part marks it as reviewed after the merge. Details: [`library/README.md`](library/README.md).
+A new *kind* of component (for example a JFET or a voltage regulator IC) or a new package still needs solver and drawing code, because a kind defines behaviour, not only numbers.
+
+**Automatic proposals:** a weekly workflow takes the next code from [`library/part-queue.json`](library/part-queue.json), lets two independent providers propose its data, verifies it in the solver and opens a **pull request** with a review checklist. Nothing is merged automatically, and the values are not taken from a datasheet, so every proposal must be checked against the real datasheet; ticking the box in the pull request marks the part as reviewed automatically after the merge. Details: [`library/README.md`](library/README.md).
 
 ---
 
@@ -162,7 +166,7 @@ Every transistor, diode, LED colour and capacitor type is **one JSON file** in [
 
 ```bash
 cd library
-node src/catalog/build.js  # validates library/parts/ and regenerates assets/js/parts.js
+node src/catalog/build.js  # validates library/parts and regenerates assets/js/parts.js
 node src/smoke.js          # runs every experiment in the headless solver (Node 20+, no dependencies)
 node src/parts/check.js    # validates every part and runs each transistor in a driven / not driven circuit
 ```
@@ -189,8 +193,9 @@ More about the experiment lab, the scheduled data update and part proposals: [`l
 Ideas, not promises:
 
 - [ ] Verify transistor leg orders and parameters against datasheets and mark parts as reviewed
+- [ ] Component kinds defined as data (IC regulators, op-amps) with a macro model in the solver
+- [ ] Import a user-made part library file in the browser
 - [ ] More generator patterns and more part codes
-- [ ] Part catalog: new kinds as data (IC regulators, op-amps) and importing a library file in the browser
 - [ ] Reverse breakdown for LEDs and diodes, Early effect, MOSFET body diode
 - [ ] Use the knowledge pack inside the simulator
 
@@ -198,7 +203,7 @@ Ideas, not promises:
 
 ## 🤝 Contributing
 
-Pull requests are welcome. Please keep code and comments in English and route user-facing text through `loc()`.
+Pull requests are welcome, including new parts: copy a template from `library/parts/templates/`. Please keep code and comments in English and route user-facing text through `loc()`.
 
 > [!IMPORTANT]
 > Every review or change must be recorded at the very top of [`LOG.md`](LOG.md).
