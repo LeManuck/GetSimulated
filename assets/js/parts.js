@@ -1,32 +1,8 @@
-// GetSimulated: part library.
-// Data only: no solver or UI code lives here. Loaded before core.js, which builds its lookup tables from PARTDB.
-// Adding a part of an existing kind means adding one entry below; nothing else needs to change.
-//
-// Transistors (key = part code)
-//   type      npn | pnp | nmos | pmos
-//   package   TO92 | TO220
-//   pins      leg order from top to bottom as drawn. Equals left-to-right when the part is viewed from the flat side
-//             (TO-92) or the front (TO-220). B/G = control, C/D = upper side of the symbol, E/S = lower side.
-//   hfe       typical DC current gain, used by default (BJT only)
-//   hfeRange  optional [min, max] gain from the datasheet (BJT only). The inspector offers the minimum and the maximum.
-//   hfeGroups optional gain groups from the datasheet, for example { A: [110, 220], B: [200, 450] } (BJT only). The
-//             inspector offers each group; the simulated gain is the middle of the group's range (geometric mean).
-//   vth       gate threshold voltage in V (MOSFET only)
-//   k         square-law constant in A/V^2, derived from the datasheet Rds(on) (MOSFET only)
-//   vgmax     maximum gate-source voltage in V (MOSFET only)
-//   pmax      maximum power without a heatsink in W (typical datasheet value, not a guarantee)
-//   note      one-line description shown in the inspector (English source text, translated at display time)
-//   reviewed  optional; true once pin order and parameters were checked against a datasheet
-//   proposed  optional; true on entries added by the scheduled proposal job (library/src/parts/propose.js) until a
-//             person has checked them against a datasheet. When the proposal pull request is merged with its review
-//             box ticked, .github/workflows/part-reviewed.yml replaces it with reviewed: true automatically.
-//
-// The rules for an entry are enforced by library/src/parts/schema.js and the solver bench in CI
-// (cd library && node src/parts/check.js).
-//
-// Diodes: code and typical forward voltage at about 10 mA.
-// LEDs: colour name and typical forward voltage.
-// Capacitor types: display names, polarity and maximum working voltage.
+// GetSimulated: part library. GENERATED FILE: do not edit by hand.
+// Source: library/parts/ (one JSON file per component in components/, field definitions in kinds/, physical packages
+// in packages/, copy-ready examples in templates/). See library/parts/README.md.
+// Regenerate with: cd library && node src/catalog/build.js   (done automatically when library/parts changes)
+// Loaded before core.js, which builds its lookup tables from PARTDB.
 const PARTDB = {
   schema: 1,
 
@@ -44,9 +20,7 @@ const PARTDB = {
     'IRLZ44N': { type: 'nmos', package: 'TO220', pins: 'GDS', vth: 1.7, k: 6.9, vgmax: 16, pmax: 2, note: 'Logic-level N-channel MOSFET, Id max 47 A' },
     'IRF540N': { type: 'nmos', package: 'TO220', pins: 'GDS', vth: 3, k: 1.6, vgmax: 20, pmax: 2, note: 'N-channel MOSFET, Id max 33 A' },
     'IRF9540N': { type: 'pmos', package: 'TO220', pins: 'GDS', vth: 3, k: 0.6, vgmax: 20, pmax: 2, note: 'P-channel MOSFET, Id max 23 A' },
-    // >>> proposed-parts (entries between these markers are written by library/src/parts/propose.js; do not remove the markers)
-    'BC548': { type: 'npn', package: 'TO92', pins: 'CBE', hfe: 295, hfeRange: [110, 800], hfeGroups: { 'A': [110, 220], 'B': [200, 450], 'C': [420, 800] }, pmax: 0.5, note: 'General-purpose NPN, Ic max 100 mA', reviewed: true },
-    // <<< proposed-parts
+    'BC548': { type: 'npn', package: 'TO92', pins: 'CBE', hfe: 295, hfeRange: [110, 800], hfeGroups: { 'A': [110, 220], 'B': [200, 450], 'C': [420, 800] }, pmax: 0.5, note: 'General-purpose NPN, Ic max 100 mA', reviewed: true }
   },
 
   diodes: [
