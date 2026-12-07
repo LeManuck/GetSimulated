@@ -8,6 +8,11 @@
         "groq"
       ],
       "reviewed": "2026-12-06"
+    },
+    "BC546": {
+      "status": "rejected",
+      "date": "2026-12-07",
+      "reason": "pin order disagrees (CBE vs EBC)"
     }
   }
 }
