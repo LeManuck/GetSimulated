@@ -523,6 +523,402 @@
       ],
       "first_seen": "2026-12-06",
       "last_seen": "2026-12-06"
+    },
+    {
+      "id": "9e14891d1a63",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "A diode is a two-terminal component that permits electric current to flow primarily in a single direction.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "fbb5e7b25349",
+      "component": "diode",
+      "kind": "property",
+      "claim": "Semiconductor diodes exhibit an exponential relationship between current and voltage.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "ad6441cc0f62",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Modern diodes are predominantly constructed from silicon, though germanium and gallium arsenide are also utilized.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b1fa2ae88932",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Thermionic diodes are vacuum tubes containing a heated cathode and a plate, allowing electron flow solely from cathode to plate.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "1c8dd667e106",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "Diodes function as rectifiers to transform alternating current into direct current.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "6dbda4703b73",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "A diode conducts significant current when forward voltage exceeds a threshold voltage and blocks current below it.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "d8a2a798fbec",
+      "component": "diode",
+      "kind": "limit",
+      "claim": "Silicon power diodes typically experience a forward voltage drop between 1 V and 1.5 V at their full rated current.",
+      "quantity": {
+        "value": 1.5,
+        "unit": "V"
+      },
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "044706d36d51",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "When reverse voltage reaches a specific breakdown voltage, the diode's high reverse resistance sharply decreases.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "e12670604876",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Zener diodes utilize reverse breakdown behavior to regulate voltage levels in circuits.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "9066f5cb18c5",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Avalanche diodes protect electronic circuits from damaging high voltage surges using breakdown properties.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "3bafc86a978a",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Tunnel, Gunn, and IMPATT diodes demonstrate negative resistance characteristics suitable for switching and microwave circuits.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "5cc3e10cf6ce",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Varactor diodes allow electronic tuning of radio and television receiver circuits.",
+      "sources": [
+        {
+          "title": "Diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "0dd866232617",
+      "component": "led",
+      "kind": "behavior",
+      "claim": "An LED emits light when current flows through its semiconductor via electron and hole recombination.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "65b5aa17ea7c",
+      "component": "led",
+      "kind": "limit",
+      "claim": "LEDs are electrically limited to low voltage and generally to direct current power supplies.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "7c11d221e614",
+      "component": "led",
+      "kind": "limit",
+      "claim": "LEDs are susceptible to damage from electrostatic discharge.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "f65ea6736ecb",
+      "component": "led",
+      "kind": "property",
+      "claim": "LED light output is not spectrally or spatially coherent.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "72c967fc1a98",
+      "component": "led",
+      "kind": "property",
+      "claim": "The spectrum of an LED has a narrow bandwidth typically between 50 and 100 nm.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "9e17a98b4a69",
+      "component": "led",
+      "kind": "property",
+      "claim": "LED operating voltage increases as the emitted wavelengths shorten from red to violet.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "50dbcb139e4b",
+      "component": "led",
+      "kind": "formula",
+      "claim": "Ultraviolet LEDs can emit wavelengths down to 240 nm using specific quantum well layers.",
+      "sources": [
+        {
+          "title": "Light-emitting diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Light-emitting_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "170e14729e27",
+      "component": "zener diode",
+      "kind": "wiring",
+      "claim": "A Zener diode permits current to flow in reverse from cathode to anode when voltage surpasses the Zener voltage.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b09a3178a642",
+      "component": "zener diode",
+      "kind": "behavior",
+      "claim": "Reverse-biased Zener diodes allow controlled breakdown to keep the voltage across terminals near the Zener breakdown voltage.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "03e044859013",
+      "component": "zener diode",
+      "kind": "behavior",
+      "claim": "Diodes up to approximately 5.6 volts are dominated by the Zener effect, while higher voltages involve avalanche breakdown.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "1bfd9e300839",
+      "component": "zener diode",
+      "kind": "property",
+      "claim": "A Zener diode with a 5.6 V rating has temperature coefficients that nearly cancel out for temperature-critical uses.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "294a4bcc9876",
+      "component": "zener diode",
+      "kind": "property",
+      "claim": "Commonly available Zener diodes have breakdown voltages varying from 1.2 V to 200 V.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "0bbe760e0fdd",
+      "component": "zener diode",
+      "kind": "property",
+      "claim": "Commonly available Zener diodes feature typical voltage tolerances of 5% and 10%.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "a3e9d15bd317",
+      "component": "zener diode",
+      "kind": "limit",
+      "claim": "High current or overheating can cause thermal damage to the junction and shift or destroy the Zener voltage.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "666ca72df180",
+      "component": "zener diode",
+      "kind": "behavior",
+      "claim": "Zeners under 5.6 V have a rounded IV curve near breakdown requiring careful biasing condition selection.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b9cdbcac4144",
+      "component": "zener diode",
+      "kind": "property",
+      "claim": "The depletion region in a Zener diode is very thin at less than 1 micrometer.",
+      "sources": [
+        {
+          "title": "Zener diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07"
     }
   ]
 }

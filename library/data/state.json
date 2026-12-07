@@ -11,6 +11,18 @@
     "en:Inductor": {
       "last": "2026-12-06T04:21:20.999Z",
       "facts": 12
+    },
+    "en:Diode": {
+      "last": "2026-12-07T04:38:39.212Z",
+      "facts": 12
+    },
+    "en:Light-emitting diode": {
+      "last": "2026-12-07T04:38:39.212Z",
+      "facts": 7
+    },
+    "en:Zener diode": {
+      "last": "2026-12-07T04:38:39.212Z",
+      "facts": 9
     }
   }
 }
