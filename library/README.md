@@ -1,9 +1,11 @@
 # GetSimulated library tooling
 
-Tooling that sits next to the simulator but is separate from it. It reads `assets/js/core.js` (solver), `assets/js/parts.js` (part library) and `assets/js/generator.js` (circuit generator), and writes to `library/data/`, `assets/knowledge/` and, for part proposals, to `assets/js/parts.js` through a pull request. This folder is **not** uploaded to InfinityFree.
+Tooling that sits next to the simulator but is separate from it. It reads `assets/js/core.js` (solver), `assets/js/parts.js` (generated part data) and `assets/js/generator.js` (circuit generator), and writes to `library/data/`, `assets/knowledge/` and, for part proposals, to `library/parts/` through a pull request. This folder is **not** uploaded to InfinityFree.
 
 ```
 library/
+  parts/                  the part catalog: one JSON file per component (see library/parts/README.md)
+    kinds/ packages/ templates/ components/
   part-queue.json         candidate part codes for the proposal job (maintainer-curated)
   topics.json             Wikipedia topics for the fact collection job
   data/                   facts.json, state.json, experiments.json, part-state.json
@@ -13,7 +15,9 @@ library/
   src/learn.js            fact collection job
   src/providers.js        client for the hosted text-processing APIs (fallback, call budget)
   src/wiki.js, extract.js, store.js
-  src/parts/schema.js     rules for transistor entries
+  src/catalog/catalog.js  loads and validates the catalog, renders assets/js/parts.js
+  src/catalog/build.js    regenerates assets/js/parts.js (also --validate, --check)
+  src/parts/schema.js     rules for transistor entries (derived from parts/kinds/)
   src/parts/bench.js      solver bench: driven / not driven circuit for each part
   src/parts/check.js      CI check of the whole part library
   src/parts/propose.js    part proposal job
@@ -23,7 +27,8 @@ library/
 ## Workflows
 | Workflow | When | What it does |
 |---|---|---|
-| `ci.yml` | push / pull request touching `assets/js` or `library` | syntax check of the browser scripts, experiments, part library check |
+| `ci.yml` | push / pull request touching `assets/js` or `library` | syntax check of the browser scripts, catalog validation, experiments, part library check |
+| `catalog-build.yml` | push touching `library/parts` | validate the catalog, regenerate `assets/js/parts.js`, run CI, redeploy on `main` |
 | `knowledge-update.yml` | daily 03:17 UTC | collect facts, run experiments, commit the knowledge pack, redeploy |
 | `part-proposals.yml` | Mondays 04:23 UTC | propose the next part from the queue and open a **pull request** |
 | `part-reviewed.yml` | a proposal pull request is merged | mark the parts whose checklist box is ticked as reviewed, log it, redeploy |
@@ -38,14 +43,14 @@ library/
 Fact status: `unverified` (one source) → `cross-checked` (2+ sources) → `reviewed` (set `"reviewed": true` in `data/facts.json` after checking).
 
 ## Part proposals (`part-proposals.yml`)
-Goal: grow the part library over time without a person typing every entry, but without letting unchecked data reach the live site.
+Goal: grow the part catalog over time without a person typing every entry, but without letting unchecked data reach the live site.
 
 1. The next candidate is taken from `part-queue.json` (code, kind and package are written by the maintainer and are trusted hints). Supported kinds: `npn`, `pnp`, `nmos`, `pmos`; packages: `TO92`, `TO220`.
 2. **Every active provider is asked independently** for the part's leg order, gain (single value, range and gain groups) or threshold, on-resistance and power rating (with the Wikipedia page for the code as optional context). At least two providers must be configured.
 3. A proposal is accepted only if the answers **agree**: identical leg order, gain within 2x, threshold within 0.4 V, on-resistance within 2x, gate limit within 25%, power within 50% (when stated). The gain range and groups are kept only when every provider gives them and the ends agree within 1.5x. The MOSFET constant `k` is computed from the on-resistance, not guessed.
-4. The entry must pass the **schema** (`schema.js`: valid leg letters, value ranges per package) and the **solver bench** (`bench.js`): the part is wired into a switching circuit and must conduct about 27 mA when driven and block when not driven.
-5. The entry is written into `assets/js/parts.js` between the `proposed-parts` markers with `proposed: true`, and the workflow opens a **pull request** with a review checklist. CI is started on the branch explicitly.
-6. **Review and merge:** check each part against its datasheet, **tick its box** in the pull request, then merge. After the merge `part-reviewed.yml` replaces `proposed: true` with `reviewed: true` for every ticked part, writes an entry at the top of `LOG.md` and redeploys. Parts with an unticked box stay `proposed`.
+4. The entry must pass the **schema** (`schema.js`, derived from `parts/kinds/`) and the **solver bench** (`bench.js`): the part is wired into a switching circuit and must conduct about 27 mA when driven and block when not driven.
+5. The entry is written as `library/parts/components/<CODE>.json` with `"proposed": true`, `assets/js/parts.js` is regenerated, and the workflow opens a **pull request** with a review checklist. CI is started on the branch explicitly.
+6. **Review and merge:** check each part against its datasheet, **tick its box** in the pull request, then merge. After the merge `part-reviewed.yml` replaces `"proposed": true` with `"reviewed": true` in the file of every ticked part, regenerates `parts.js`, writes an entry at the top of `LOG.md` and redeploys. Parts with an unticked box stay `proposed`.
 7. Rejected candidates are recorded in `data/part-state.json` with the reason and are not retried; delete the entry there to retry.
 
 > [!IMPORTANT]
@@ -56,6 +61,7 @@ One-time setup: in the repository open **Settings → Actions → General → Wo
 ## Running locally
 ```
 cd library
+node src/catalog/build.js                          # validate the catalog and regenerate assets/js/parts.js
 node src/smoke.js                                  # experiments only, no key needed
 node src/parts/check.js                            # part library check, no key needed
 GEMINI_API_KEY=... node src/learn.js               # collect facts (3 topics, at most 8 calls)
@@ -69,6 +75,6 @@ Requires Node 20+. No dependencies.
 ## Limitations
 - The only fact source is Wikipedia (CC BY-SA 4.0; every fact keeps a link to its source). Datasheets and forums are not used (robots.txt and copyright need to be checked first).
 - Wikipedia facts are sentences, not structured part data; part proposals therefore rely on the providers' own knowledge, which is why they go through a pull request.
-- Parts with other packages (SOT-23, TO-3, metal can) or other kinds (JFET, Darlington) are not supported by the simulator yet.
+- Parts with other packages (SOT-23, TO-3, metal can) or other kinds (JFET, Darlington, ICs) are not supported by the simulator yet.
 - There is no user telemetry and the simulator does not load the knowledge pack yet.
 - Web text is treated as untrusted data, but no system is immune to prompt injection; that is why output is validated and facts start as `unverified`.
