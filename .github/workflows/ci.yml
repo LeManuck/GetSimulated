@@ -1,5 +1,6 @@
 # Verifies that the headless solver, the experiment lab and the part library still pass. Needs no secrets.
-# Also started explicitly by the part proposal workflow, because pull requests created with GITHUB_TOKEN do not trigger it.
+# Also started explicitly by the part proposal and catalog build workflows, because pull requests and commits created
+# with GITHUB_TOKEN do not trigger it.
 name: Simulator CI
 
 on:
@@ -29,6 +30,9 @@ jobs:
           node-version: 20
       - name: Syntax check browser scripts
         run: for f in assets/js/*.js; do node --check "$f" || exit 1; done
+      - name: Validate part catalog (JSON files, kinds, templates)
+        working-directory: library
+        run: node src/catalog/build.js --validate
       - name: Run experiments
         working-directory: library
         run: node src/smoke.js

@@ -1,0 +1,50 @@
+# Rebuilds assets/js/parts.js whenever the part catalog (library/parts/) changes, so that adding or editing a component
+# only means editing one JSON file, even from the GitHub web editor or a phone. Validates the catalog first; an invalid
+# file makes this run fail with the list of problems. The regenerated file is committed to the same branch, then CI is
+# started on it (commits made with GITHUB_TOKEN do not start other workflows), and on main the site is redeployed.
+name: Build part catalog
+
+on:
+  push:
+    paths:
+      - 'library/parts/**'
+      - 'library/src/catalog/**'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: build-catalog-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate the catalog and regenerate parts.js
+        working-directory: library
+        run: node src/catalog/build.js
+
+      - name: Commit, run CI and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/parts.js
+          if git diff --cached --quiet; then
+            echo "assets/js/parts.js is already up to date"
+            exit 0
+          fi
+          git commit -m "chore(parts): regenerate parts.js"
+          git push
+          gh workflow run ci.yml --ref "$BRANCH"
+          if [ "$BRANCH" = "main" ]; then gh workflow run deploy.yml --ref main; fi

@@ -45,7 +45,9 @@ jobs:
       - name: Check part library
         if: steps.propose.outputs.codes != ''
         working-directory: library
-        run: node src/parts/check.js
+        run: |
+          node src/catalog/build.js --check
+          node src/parts/check.js
 
       - name: Open pull request
         if: steps.propose.outputs.codes != ''
@@ -57,7 +59,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           BRANCH="parts/proposal-$(date -u +%Y%m%d-%H%M)"
           git switch -c "$BRANCH"
-          git add assets/js/parts.js library/data/part-state.json
+          git add assets/js/parts.js library/parts/components library/data/part-state.json
           git commit -m "feat(parts): propose $CODES"
           git push -u origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" --title "Add proposed parts: $CODES" --body-file "$RUNNER_TEMP/proposal.md"

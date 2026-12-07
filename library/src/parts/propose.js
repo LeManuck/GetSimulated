@@ -1,8 +1,9 @@
 // Part proposal job. Takes the next candidates from library/part-queue.json, asks every active provider for the part's
 // data independently, accepts a part only when two providers agree, runs the result through the schema and the solver
-// bench, and writes accepted entries into assets/js/parts.js between the proposed-parts markers (each marked
-// `proposed: true`). The workflow then opens a pull request; nothing reaches main without a person merging it. After the
-// merge, .github/workflows/part-reviewed.yml marks the parts whose checklist box was ticked as reviewed.
+// bench, and writes each accepted part as a component file in library/parts/components/ (marked `proposed: true`),
+// then regenerates assets/js/parts.js. The workflow then opens a pull request; nothing reaches main without a person
+// merging it. After the merge, .github/workflows/part-reviewed.yml marks the parts whose checklist box was ticked as
+// reviewed.
 //
 // IMPORTANT: the values come from text-processing providers, not from a datasheet. Two providers agreeing on the leg
 // order makes a wrong answer much less likely but not impossible, so every proposal must be checked against the real
@@ -12,22 +13,19 @@
 // PROPOSAL_SUMMARY (path of the markdown summary used as the pull request body), GITHUB_OUTPUT (set by Actions).
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
-import { createRequire } from 'node:module';
 import { createClient, Budget, BudgetExceeded } from '../providers.js';
 import { fetchWikipedia } from '../wiki.js';
-import { LIB, ROOT, readJson, writeJson } from '../store.js';
+import { LIB, readJson, writeJson } from '../store.js';
 import { validateEntry, legsFor, isBjt, pinsOk, noteOk, rangeOk, CODE_RE, GROUP_RE, TYPES, PACKAGES } from './schema.js';
 import { exerciseTransistor } from './bench.js';
+import { loadCatalog, validateCatalog, renderPartsJs, writeComponent, PARTS_JS } from '../catalog/catalog.js';
 
 const MAX_PARTS = Number(process.env.MAX_PARTS || 1);
 const budget = new Budget(Number(process.env.API_BUDGET || 8));
 const client = createClient(budget);
 const day = new Date().toISOString().slice(0, 10);
 
-const PARTS_JS = path.join(ROOT, 'assets/js/parts.js');
 const P = { queue: path.join(LIB, 'part-queue.json'), state: path.join(LIB, 'data/part-state.json') };
-const MARK = '// <<< proposed-parts';
 // Used only when no provider states a power rating (datasheets rarely give a free-air figure)
 const PMAX_DEFAULT = { TO92: 0.5, TO220: 2 };
 
@@ -162,40 +160,18 @@ function agree(cands, item) {
   return { ok: true, entry: e, pmaxDefault };
 }
 
-const fmtVal = v => Array.isArray(v) ? `[${v.join(', ')}]`
-  : v && typeof v === 'object' ? `{ ${Object.entries(v).map(([k, x]) => `'${k}': ${fmtVal(x)}`).join(', ')} }`
-  : typeof v === 'string' ? `'${v}'` : String(v);
-function fmtEntry(code, e) {
-  const order = ['type', 'package', 'pins', 'hfe', 'hfeRange', 'hfeGroups', 'vth', 'k', 'vgmax', 'pmax', 'note', 'proposed'];
-  return `    '${code}': { ${order.filter(k => e[k] !== undefined).map(k => `${k}: ${fmtVal(e[k])}`).join(', ')} },`;
-}
-
-// Insert the formatted entries before the end marker and prove that the file still evaluates with those entries in it
-function insertEntries(text, added) {
-  const idx = text.indexOf(MARK);
-  if (idx < 0) throw new Error('proposed-parts marker not found in parts.js');
-  const lineStart = text.lastIndexOf('\n', idx) + 1;
-  const out = text.slice(0, lineStart) + added.map(a => fmtEntry(a.code, a.entry)).join('\n') + '\n' + text.slice(lineStart);
-  const db = vm.runInNewContext(out + '\nPARTDB', {});
-  for (const a of added) {
-    const got = db.transistors[a.code];
-    if (!got || got.type !== a.entry.type || got.pins !== a.entry.pins) throw new Error(`inserted entry for ${a.code} did not load`);
-  }
-  return out;
-}
-
 const datasheetLink = code => `https://www.google.com/search?q=${encodeURIComponent(code + ' datasheet')}`;
 
 async function main() {
   const queue = readJson(P.queue, { queue: [] }).queue;
   const state = readJson(P.state, { parts: {} });
-  const existing = createRequire(import.meta.url)(PARTS_JS).transistors;
+  const known = new Set(Object.keys(loadCatalog().components));
 
   if (client.providers.length < 2) {
     console.log(`[parts] needs at least 2 active providers (found ${client.providers.length}); nothing to do.`);
     return;
   }
-  const todo = queue.filter(q => q && CODE_RE.test(q.code) && !existing[q.code] && !state.parts[q.code]).slice(0, MAX_PARTS);
+  const todo = queue.filter(q => q && CODE_RE.test(q.code) && !known.has(q.code) && !state.parts[q.code]).slice(0, MAX_PARTS);
   if (!todo.length) { console.log('[parts] the queue is empty.'); return; }
   console.log(`[parts] providers: ${client.providers.join(', ')}; candidates: ${todo.map(t => t.code).join(', ')}`);
 
@@ -237,22 +213,33 @@ async function main() {
 
       added.push({ code: item.code, entry: res.entry, bench, pmaxDefault: res.pmaxDefault, providers: answers.map(a => a.provider) });
       state.parts[item.code] = { status: 'proposed', date: day, providers: answers.map(a => a.provider) };
-      console.log(`[parts] ${item.code}: accepted ${fmtEntry(item.code, res.entry).trim()}`);
+      console.log(`[parts] ${item.code}: accepted ${JSON.stringify(res.entry)}`);
     } catch (e) {
       if (e instanceof BudgetExceeded) { console.log(`[parts] ${e.message}; stopping`); break; }
       console.warn(`[parts] ${item.code}: ${e.message}`);
     }
   }
 
-  if (added.length) fs.writeFileSync(PARTS_JS, insertEntries(fs.readFileSync(PARTS_JS, 'utf8'), added));
+  if (added.length) {
+    // One component file per accepted part, then regenerate assets/js/parts.js from the whole catalog
+    const cat = loadCatalog();
+    for (const a of added) {
+      const comp = { kind: isBjt(a.entry.type) ? 'bjt' : 'mosfet', ...a.entry };
+      cat.components[a.code] = comp;
+      writeComponent(cat, a.code, comp);
+    }
+    const errors = validateCatalog(cat);
+    if (errors.length) throw new Error('catalog invalid after adding parts: ' + errors.join('; '));
+    fs.writeFileSync(PARTS_JS, renderPartsJs(cat));
+  }
   if (added.length || rejected.length) writeJson(P.state, state);
 
   if (process.env.PROPOSAL_SUMMARY && (added.length || rejected.length)) {
     const L = [];
     if (added.length) {
       L.push('## Proposed parts', '',
-        'Added by the scheduled part proposal job. **The values come from two independent text-processing providers that agreed with each other, not from a datasheet.** Check every item below before merging.', '',
-        '**Ticking a box in the checklist is your statement that you checked that part against its datasheet.** After the merge a workflow marks every ticked part as reviewed (`proposed: true` becomes `reviewed: true`) and logs it in `LOG.md`. Unticked parts stay proposed.', '',
+        'Added by the scheduled part proposal job as files in `library/parts/components/`. **The values come from two independent text-processing providers that agreed with each other, not from a datasheet.** Check every item below before merging.', '',
+        '**Ticking a box in the checklist is your statement that you checked that part against its datasheet.** After the merge a workflow marks every ticked part as reviewed (`"proposed": true` becomes `"reviewed": true` in its file) and logs it in `LOG.md`. Unticked parts stay proposed.', '',
         '| Code | Kind | Package | Legs (top to bottom) | Parameters | Solver bench (driven) |', '|---|---|---|---|---|---|');
       for (const a of added) {
         const e = a.entry;
