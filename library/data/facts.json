@@ -919,6 +919,376 @@
       ],
       "first_seen": "2026-12-07",
       "last_seen": "2026-12-07"
+    },
+    {
+      "id": "b5c9272120ae",
+      "component": "schottky diode",
+      "kind": "behavior",
+      "claim": "A schottky diode features a low forward voltage drop and very fast switching action.",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "aa645f615f29",
+      "component": "schottky diode",
+      "kind": "property",
+      "claim": "The metal side functions as the anode and the n-type semiconductor acts as the cathode.",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "e29229da9d6c",
+      "component": "schottky diode",
+      "kind": "limit",
+      "claim": "The reverse leakage current increases dramatically with lowering the forward voltage.",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "1ff906d20cd7",
+      "component": "schottky diode",
+      "kind": "behavior",
+      "claim": "Small-signal schottky diodes have a switching time of about 100 ps.",
+      "quantity": {
+        "value": 100,
+        "unit": "ps"
+      },
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "66051a7d0ff4",
+      "component": "schottky diode",
+      "kind": "wiring",
+      "claim": "Schottky diodes are often wired as antisaturation clamps in schottky transistors.",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "1248238c886d",
+      "component": "schottky diode",
+      "kind": "behavior",
+      "claim": "High speed allows switch-mode power converters to operate at frequencies from 200 kHz to 2 MHz.",
+      "quantity": {
+        "value": 200,
+        "unit": "kHz"
+      },
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "a5abb2400ba3",
+      "component": "schottky diode",
+      "kind": "behavior",
+      "claim": "Small-area schottky diodes operate as RF detectors and mixers up to frequencies of 50 GHz.",
+      "quantity": {
+        "value": 50,
+        "unit": "GHz"
+      },
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "1c2bf9035b19",
+      "component": "schottky diode",
+      "kind": "limit",
+      "claim": "For silicon-metal schottky diodes, the reverse voltage rating is typically 50 V or less.",
+      "quantity": {
+        "value": 50,
+        "unit": "V"
+      },
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "4d8546be62b6",
+      "component": "schottky diode",
+      "kind": "limit",
+      "claim": "High reverse voltage designs for schottky diodes can reach up to 200 V.",
+      "quantity": {
+        "value": 200,
+        "unit": "V"
+      },
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "42857d61fe23",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A flyback diode is wired in antiparallel across an inductive load to eliminate voltage spikes.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "e1ba7d9ba370",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "The flyback diode remains reverse-biased and non-conductive while the control switch is closed.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "a624589e49bd",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "When the switch opens, the induced reverse voltage forward-biases the flyback diode to conduct current.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "c896eb798543",
+      "component": "diode",
+      "kind": "limit",
+      "claim": "The voltage across the inductor is clamped to the forward voltage of the diode, around 0.7 to 1.5 volts.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "0e93130f7a33",
+      "component": "diode",
+      "kind": "property",
+      "claim": "Schottky diodes are preferred as flyback diodes in switching converters due to their low forward drop of approximately 0.2 V.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "33555eb212c0",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "To minimize electromagnetic radiation, the flyback diode must be wired as physically close to the inductor as possible.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "b42dddff6a90",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "Using a flyback diode causes a delayed drop-out of DC coil relay contacts due to continued current circulation.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "b145014799c9",
+      "component": "diode",
+      "kind": "formula",
+      "claim": "The loop voltage equation during diode conduction is given by minus L dI dt equals R1 times I plus VD.",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "ff067baac423",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "A bipolar junction transistor uses both electrons and electron holes as charge carriers for its operation.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "20d6e9959498",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "A small current injected at one terminal of a bipolar junction transistor controls a much larger current between the other two terminals.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "ffaf989c4767",
+      "component": "transistor",
+      "kind": "type",
+      "claim": "Bipolar junction transistors exist as PNP and NPN types based on the doping arrangements of their three main terminal regions.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "8bb68eb3bda7",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "A discrete bipolar junction transistor features three leads designated for connection to the emitter, base, and collector regions.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "2dfb6f527bd7",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "In a bipolar junction transistor, the emitter region is heavily doped compared to the base and collector layers.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "2b21032915bd",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "In typical operation of a bipolar junction transistor, the base-emitter junction is forward biased and the base-collector junction is reverse biased.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "82301c06ece3",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "Germanium transistors exhibit a greater tendency toward thermal runaway and turn on at lower voltages because their p-n junctions have a lower forward bias than silicon.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
+    },
+    {
+      "id": "8aba682e7abd",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "The collector-emitter current in a bipolar junction transistor can be controlled either by the base-emitter current or by the base-emitter voltage.",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ],
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08"
     }
   ]
 }
