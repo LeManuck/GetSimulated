@@ -1,0 +1,12 @@
+{
+  "kind": "bjt",
+  "type": "npn",
+  "package": "TO92",
+  "pins": "CBE",
+  "hfe": 250,
+  "hfeRange": [110, 800],
+  "hfeGroups": { "A": [110, 220], "B": [200, 450], "C": [420, 800] },
+  "pmax": 0.5,
+  "note": "General-purpose NPN, Ic max 100 mA",
+  "order": 2
+}

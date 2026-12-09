@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, LIB, readJson, writeJson } from '../store.js';
 import { CODE_RE } from './schema.js';
+import { loadCatalog, validateCatalog, renderPartsJs, writeComponent, PARTS_JS } from '../catalog/catalog.js';
 
 const body = process.env.PR_BODY || '';
 const pr = process.env.PR_NUMBER || '?';
@@ -17,19 +18,22 @@ const ticked = codesOf(/^\s*[-*]\s+\[[xX]\]\s+\*\*([A-Z0-9]{3,12})\*\*/gm);
 const unticked = codesOf(/^\s*[-*]\s+\[ \]\s+\*\*([A-Z0-9]{3,12})\*\*/gm);
 if (!ticked.length) { console.log('[reviewed] no ticked checklist items; nothing to do.'); process.exit(0); }
 
-// 1. assets/js/parts.js: proposed: true -> reviewed: true on the entry line of each ticked code
-const PARTS_JS = path.join(ROOT, 'assets/js/parts.js');
-const lines = fs.readFileSync(PARTS_JS, 'utf8').split('\n');
+// 1. library/parts/components/<CODE>.json: proposed -> reviewed, then regenerate assets/js/parts.js
+const cat = loadCatalog();
 const done = [];
 for (const code of ticked) {
-  const i = lines.findIndex(l => l.trimStart().startsWith(`'${code}':`));
-  if (i >= 0 && lines[i].includes('proposed: true')) {
-    lines[i] = lines[i].replace('proposed: true', 'reviewed: true');
+  const c = cat.components[code];
+  if (c && c.proposed === true) {
+    delete c.proposed;
+    c.reviewed = true;
+    writeComponent(cat, code, c);
     done.push(code);
   }
 }
 if (!done.length) { console.log('[reviewed] the ticked parts are not marked as proposed; nothing to do.'); process.exit(0); }
-fs.writeFileSync(PARTS_JS, lines.join('\n'));
+const errors = validateCatalog(cat);
+if (errors.length) throw new Error('catalog invalid after marking: ' + errors.join('; '));
+fs.writeFileSync(PARTS_JS, renderPartsJs(cat));
 
 // 2. library/data/part-state.json
 const statePath = path.join(LIB, 'data/part-state.json');
@@ -42,8 +46,8 @@ const logPath = path.join(ROOT, 'LOG.md');
 const log = fs.readFileSync(logPath, 'utf8');
 const entry = [
   `## ${day}: ${done.join(', ')} marked as reviewed (pull request #${pr})`,
-  '**Changes** (automatic, `.github/workflows/part-reviewed.yml`; files: `assets/js/parts.js`, `library/data/part-state.json`)',
-  `- The review checklist of the merged proposal pull request was ticked for ${done.join(', ')} (leg order and parameters checked against the datasheet by the maintainer), so \`proposed: true\` became \`reviewed: true\`.`,
+  '**Changes** (automatic, `.github/workflows/part-reviewed.yml`; files: `library/parts/components/*.json`, `assets/js/parts.js`, `library/data/part-state.json`)',
+  `- The review checklist of the merged proposal pull request was ticked for ${done.join(', ')} (leg order and parameters checked against the datasheet by the maintainer), so \`proposed\` was replaced by \`reviewed: true\` in the component file.`,
   '',
   '**Notes**',
   `- Unticked items stay proposed: ${unticked.length ? unticked.join(', ') : 'none'}.`,

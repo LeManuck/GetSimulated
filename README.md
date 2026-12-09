@@ -32,7 +32,7 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 | Category | Highlights |
 |---|---|
 | 🧲 **Simulation** | Modified Nodal Analysis, backward Euler transient simulation, Newton-Raphson for diodes, LEDs, BJTs and MOSFETs. |
-| 🔌 **Parts** | Battery, AC source, resistor, capacitor (4 types), inductor, LED (4 colours), diode (4 codes), switch, GND and **13 real transistor codes** with correct leg order and package. |
+| 🔌 **Parts** | Battery, AC source, resistor, capacitor (4 types), inductor, LED (4 colours), diode (4 codes), switch, GND and **14 real transistor codes** with correct leg order and package. Every part is a JSON file in an editable [part catalog](library/parts/README.md). |
 | 🔥 **Heat and failure** | Every part has a temperature. Short circuits, an LED without a resistor, reversed polarized capacitors or an over-voltage make parts overheat and explode, with flash, sparks and smoke. |
 | 🪛 **Editor** | Drag from a pin to wire, automatic routing, bendable wires, T junctions, rotate, undo/redo, zoom and pan, save/load in the browser. |
 | 📈 **Oscilloscope** | 10 × 8 divisions, Volt/div and Time/div, Auto/Normal/Single trigger, edge and level, Y position, Autoset, Vpp/Max/Min/frequency readout. |
@@ -63,15 +63,18 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 
 ## 🔩 Supported parts
 
+The list below is a snapshot. The source of truth is the folder [`library/parts/components/`](library/parts/components/): one JSON file per part.
+
 <details>
 <summary><b>Transistor codes</b> (click to expand)</summary>
 
-Leg order is listed from top to bottom in the picture (= left to right seen from the flat side of a TO-92 or the front of a TO-220). B/G = Base/Gate, C/D = Collector/Drain, E/S = Emitter/Source. hFE, Vth and k are typical datasheet values (k is derived from Rds(on)), not guarantees.
+Leg order is listed from top to bottom in the picture (= left to right seen from the flat side of a TO-92 or the front of a TO-220). B/G = Base/Gate, C/D = Collector/Drain, E/S = Emitter/Source. hFE, Vth and k are typical datasheet values (k is derived from Rds(on)), not guarantees. Bipolar parts with a gain range or gain groups (for example BC547 groups A, B, C) offer a **Gain (hFE)** selector in the inspector.
 
 | Code | Kind | Package | Legs (top → bottom) | hFE or Vth, k | Max power without heatsink |
 |---|---|---|---|---|---|
 | 2N3904 | NPN | TO-92 | E · B · C | hFE 150 | 0.625 W |
 | BC547 | NPN | TO-92 | C · B · E | hFE 250 | 0.5 W |
+| BC548 | NPN | TO-92 | C · B · E | hFE 295 | 0.5 W |
 | BC337 | NPN | TO-92 | C · B · E | hFE 250 | 0.625 W |
 | PN2222A | NPN | TO-92 | E · B · C | hFE 200 | 0.625 W |
 | TIP31C | Power NPN | TO-220 | B · C · E | hFE 50 | 2 W |
@@ -86,7 +89,7 @@ Leg order is listed from top to bottom in the picture (= left to right seen from
 
 Different leg orders are deliberate: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 with opposite collector legs; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Wire by pin name, not by position.
 
-Parts added later by the proposal job (see below) are marked `proposed: true` in `assets/js/parts.js` until someone checks them against a datasheet, and are not listed in this table.
+Parts added later by the proposal job (see below) carry `"proposed": true` in their file until someone checks them against a datasheet, and are not listed in this table.
 
 </details>
 
@@ -132,7 +135,7 @@ index.html               page markup
 assets/css/style.css     styles
 assets/js/i18n.js        localisation helper: loc(), applyI18n(), active language
 assets/js/lang-id.js     Indonesian dictionary (English strings are the source text)
-assets/js/parts.js       part library: transistors, diodes, LED colours, capacitor types (data only)
+assets/js/parts.js       part data for the simulator (GENERATED from library/parts/, do not edit by hand)
 assets/js/core.js        component tables, state, wire routing, MNA solver, transistor models, thermal model
 assets/js/scope.js       digital oscilloscope
 assets/js/editor.js      canvas interaction, undo/redo, save/load, keyboard
@@ -140,8 +143,9 @@ assets/js/app.js         toolbar, Pick Parts, inspector, drawing, effects, main 
 assets/js/generator.js   circuit generator: design formulas (also usable from Node)
 assets/js/gen-ui.js      circuit generator dialog
 assets/knowledge/        generated knowledge pack (data, not used by the simulator yet)
+library/parts/           the part catalog: kinds, packages, templates and one JSON file per component
 library/                 headless solver harness, experiment lab, scheduled data update, part proposals
-.github/workflows/       CI, scheduled data update, part proposals, FTP deploy
+.github/workflows/       CI, catalog build, scheduled data update, part proposals, FTP deploy
 ```
 
 Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
@@ -150,9 +154,11 @@ Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.
 
 ### Adding a part
 
-Transistors, diodes, LED colours and capacitor types are plain data in [`assets/js/parts.js`](assets/js/parts.js); the field reference is at the top of that file. Adding a part of an existing kind is one new entry: `core.js`, the picker and the inspector build their tables from it. Give it a one-line `note`, and add an Indonesian translation of that note to `assets/js/lang-id.js` if you want it translated (missing translations fall back to English). A new component *kind* (for example a JFET) still needs solver and drawing code.
+Parts of an existing kind (bipolar transistor, MOSFET, diode, LED colour, capacitor type) are plain JSON files in [`library/parts/components/`](library/parts/components/), one file per part. To add one, copy the matching template from [`library/parts/templates/`](library/parts/templates/), name the new file after the part code, fill in the datasheet values and commit; this works in the GitHub web editor, even on a phone. A workflow validates the file, regenerates `assets/js/parts.js` and redeploys, and tells you what to fix if a value is out of range. Field reference and rules: [`library/parts/README.md`](library/parts/README.md).
 
-**Automatic proposals:** a weekly workflow takes the next code from [`library/part-queue.json`](library/part-queue.json), lets two independent providers propose its data, verifies it in the solver and opens a **pull request** with a review checklist. Nothing is merged automatically, and the values are not taken from a datasheet, so every proposal must be checked against the real datasheet. Details: [`library/README.md`](library/README.md).
+A new *kind* of component (for example a JFET or a voltage regulator IC) or a new package still needs solver and drawing code, because a kind defines behaviour, not only numbers.
+
+**Automatic proposals:** a weekly workflow takes the next code from [`library/part-queue.json`](library/part-queue.json), lets two independent providers propose its data, verifies it in the solver and opens a **pull request** with a review checklist. Nothing is merged automatically, and the values are not taken from a datasheet, so every proposal must be checked against the real datasheet; ticking the box in the pull request marks the part as reviewed automatically after the merge. Details: [`library/README.md`](library/README.md).
 
 ---
 
@@ -160,11 +166,12 @@ Transistors, diodes, LED colours and capacitor types are plain data in [`assets/
 
 ```bash
 cd library
+node src/catalog/build.js  # validates library/parts and regenerates assets/js/parts.js
 node src/smoke.js          # runs every experiment in the headless solver (Node 20+, no dependencies)
 node src/parts/check.js    # validates every part and runs each transistor in a driven / not driven circuit
 ```
 
-The smoke test loads the browser scripts into a `node:vm` context with a fake DOM, builds each circuit, runs it and compares the result with theory. It also checks every circuit the generator produces. CI runs a syntax check of all `assets/js/*.js` files plus both tests on every push and pull request.
+The smoke test loads the browser scripts into a `node:vm` context with a fake DOM, builds each circuit, runs it and compares the result with theory. It also checks every circuit the generator produces. CI runs a syntax check of all `assets/js/*.js` files, the catalog validation and both tests on every push and pull request.
 
 More about the experiment lab, the scheduled data update and part proposals: [`library/README.md`](library/README.md).
 
@@ -186,16 +193,17 @@ More about the experiment lab, the scheduled data update and part proposals: [`l
 Ideas, not promises:
 
 - [ ] Verify transistor leg orders and parameters against datasheets and mark parts as reviewed
+- [ ] Component kinds defined as data (IC regulators, op-amps) with a macro model in the solver
+- [ ] Import a user-made part library file in the browser
 - [ ] More generator patterns and more part codes
 - [ ] Reverse breakdown for LEDs and diodes, Early effect, MOSFET body diode
 - [ ] Use the knowledge pack inside the simulator
-- [ ] More component kinds (for example JFET, op-amp)
 
 ---
 
 ## 🤝 Contributing
 
-Pull requests are welcome. Please keep code and comments in English and route user-facing text through `loc()`.
+Pull requests are welcome, including new parts: copy a template from `library/parts/templates/`. Please keep code and comments in English and route user-facing text through `loc()`.
 
 > [!IMPORTANT]
 > Every review or change must be recorded at the very top of [`LOG.md`](LOG.md).

@@ -1,0 +1,8 @@
+{
+  "kind": "capacitor",
+  "name": "Electrolytic",
+  "short": "Elco",
+  "polarized": true,
+  "vmax": 16,
+  "order": 1
+}

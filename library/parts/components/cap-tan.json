@@ -1,0 +1,8 @@
+{
+  "kind": "capacitor",
+  "name": "Tantalum",
+  "short": "Tantalum",
+  "polarized": true,
+  "vmax": 10,
+  "order": 3
+}

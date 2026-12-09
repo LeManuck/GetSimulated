@@ -1,0 +1,7 @@
+{
+  "_id": "led-orange",
+  "_help": "Copy this file to library/parts/components/led-<colour>.json (lower case colour), delete the keys that start with an underscore and fill in the values. parts.js is regenerated automatically.",
+  "kind": "led",
+  "name": "Orange",
+  "vf": 2
+}

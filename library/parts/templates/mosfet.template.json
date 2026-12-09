@@ -1,0 +1,13 @@
+{
+  "_id": "IRF999",
+  "_help": "Copy this file to library/parts/components/<CODE>.json, name the file after the part code, delete the keys that start with an underscore and fill in the values from the datasheet. parts.js is regenerated automatically.",
+  "kind": "mosfet",
+  "type": "nmos",
+  "package": "TO220",
+  "pins": "GDS",
+  "vth": 3,
+  "k": 1.6,
+  "vgmax": 20,
+  "pmax": 2,
+  "note": "N-channel MOSFET, Id max 33 A"
+}

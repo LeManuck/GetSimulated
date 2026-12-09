@@ -1,5 +1,6 @@
 # After a part proposal pull request is merged, marks the parts whose review checklist box was ticked as reviewed
-# (proposed: true -> reviewed: true in assets/js/parts.js) and records it in LOG.md. Unticked parts stay proposed.
+# ("proposed": true becomes "reviewed": true in the component file, then assets/js/parts.js is regenerated) and records it
+# in LOG.md. Unticked parts stay proposed.
 # Commits made with GITHUB_TOKEN do not start other workflows, so the deploy is started explicitly.
 name: Mark reviewed parts
 
@@ -45,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/js/parts.js library/data/part-state.json LOG.md
+          git add assets/js/parts.js library/parts/components library/data/part-state.json LOG.md
           git commit -m "chore(parts): mark reviewed parts from PR #$PR_NUMBER"
           git push
           gh workflow run deploy.yml --ref main

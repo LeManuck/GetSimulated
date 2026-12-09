@@ -7,6 +7,22 @@
 
 ---
 
+## 2026-12-06: Part catalog: one JSON file per component
+**Changes** (branch `feature/part-catalog`; new: `library/parts/**`, `library/src/catalog/catalog.js`, `library/src/catalog/build.js`, `.github/workflows/catalog-build.yml`; changed: `assets/js/parts.js`, `library/src/parts/schema.js`, `propose.js`, `mark-reviewed.js`, `.github/workflows/ci.yml`, `part-proposals.yml`, `part-reviewed.yml`, `library/README.md`, `README.md`, `README.id.md`)
+- **Catalog:** every component is now a JSON file in `library/parts/components/` (14 transistors, 4 diodes, 4 LED colours, 4 capacitor types, moved from `parts.js` with the same values and the same order). `kinds/` define the fields, ranges and where each kind ends up (`bjt`, `mosfet`, `diode`, `led`, `capacitor`), `packages/` list the physical packages (`TO92`, `TO220`) with the power range allowed for them, and `templates/` hold one copy-ready example per kind. Templates are validated too, so they cannot go stale.
+- **`assets/js/parts.js` is now generated** from the catalog by `library/src/catalog/build.js` (header says so). The simulator itself did not change: `core.js` still reads `PARTDB`, and the output has the same shape and order as before.
+- **Validation:** `catalog.js` checks every file against its kind (required fields, unknown fields, enums, number ranges, pin letters, gain ranges and groups, text rules, id = file name). `schema.js` no longer holds its own copy of the rules; it derives them from `kinds/bjt.json` and `mosfet.json`.
+- **Automation:** `catalog-build.yml` runs on every push that touches `library/parts/`: it validates the catalog, regenerates `parts.js`, commits it to the same branch, starts CI and, on `main`, redeploys. So adding or changing a part means editing one JSON file, even in the GitHub web editor on a phone. `ci.yml` validates the catalog instead of comparing generated output.
+- **Proposals and review marking:** `propose.js` writes `library/parts/components/<CODE>.json` (with `"proposed": true`) and regenerates `parts.js`; the `proposed-parts` markers in `parts.js` are gone. `mark-reviewed.js` edits the component file (`proposed` becomes `reviewed: true`) and regenerates `parts.js`. Both workflows commit `library/parts/components`.
+- **Docs:** `library/parts/README.md` (how to add or change a part, field tables per kind, what is not data yet), updated `library/README.md`, `README.md` and `README.id.md`.
+
+**Notes**
+- Not yet verified in CI at the time of writing: the generated `parts.js` was written by hand to match the generator output exactly; `catalog-build.yml` regenerates it on the first push to `main` if it differs.
+- A new kind of component (JFET, IC regulator, op-amp) or a new package still needs solver and drawing code; the catalog only covers kinds the solver already knows. Planned as a next step: kinds defined as data with a macro model.
+- The weekly proposal job and the review marker were changed together with this; both run for the first time against the new layout at the next proposal.
+
+---
+
 ## 2026-12-06: Automatic review marking for proposed parts; BC548 reviewed
 **Changes** (pushed to `main`; files: `.github/workflows/part-reviewed.yml` and `library/src/parts/mark-reviewed.js` (new); `library/src/parts/propose.js`, `library/README.md`, `assets/js/parts.js`, `library/data/part-state.json`)
 - **Automation:** when a part proposal pull request (branch `parts/proposal-*`) is merged, `part-reviewed.yml` reads its review checklist. For every ticked box `proposed: true` becomes `reviewed: true` in `parts.js`, the part is marked reviewed in `part-state.json`, an entry is added at the top of this log, and the site is redeployed. Unticked parts stay `proposed`. Ticking a box is the maintainer's statement that the part was checked against its datasheet.
@@ -393,8 +409,8 @@
 ---
 
 ## Known limitations (current)
-- Transistor leg orders and parameters in `parts.js` were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job stay `proposed` until their review box is ticked in the pull request.
+- Transistor leg orders and parameters in the catalog were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job stay `proposed` until their review box is ticked in the pull request.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
-- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. Only TO-92 and TO-220 transistors of four kinds are supported.
+- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages.

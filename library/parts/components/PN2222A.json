@@ -1,0 +1,11 @@
+{
+  "kind": "bjt",
+  "type": "npn",
+  "package": "TO92",
+  "pins": "EBC",
+  "hfe": 200,
+  "hfeRange": [100, 300],
+  "pmax": 0.625,
+  "note": "NPN, Ic max 600 mA",
+  "order": 4
+}

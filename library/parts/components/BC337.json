@@ -1,0 +1,12 @@
+{
+  "kind": "bjt",
+  "type": "npn",
+  "package": "TO92",
+  "pins": "CBE",
+  "hfe": 250,
+  "hfeRange": [100, 630],
+  "hfeGroups": { "16": [100, 250], "25": [160, 400], "40": [250, 630] },
+  "pmax": 0.625,
+  "note": "NPN, Ic max 800 mA",
+  "order": 3
+}

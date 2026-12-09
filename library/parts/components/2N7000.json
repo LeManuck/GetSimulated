@@ -1,0 +1,12 @@
+{
+  "kind": "mosfet",
+  "type": "nmos",
+  "package": "TO92",
+  "pins": "SGD",
+  "vth": 2.1,
+  "k": 0.0127,
+  "vgmax": 20,
+  "pmax": 0.4,
+  "note": "N-channel MOSFET, Id max 200 mA",
+  "order": 9
+}

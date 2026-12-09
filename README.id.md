@@ -32,7 +32,7 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 | Kategori | Unggulan |
 |---|---|
 | 🧲 **Simulasi** | Modified Nodal Analysis, simulasi transien backward Euler, Newton-Raphson untuk dioda, LED, BJT, dan MOSFET. |
-| 🔌 **Komponen** | Baterai, sumber AC, resistor, kapasitor (4 tipe), induktor, LED (4 warna), dioda (4 kode), saklar, GND, dan **13 kode transistor nyata** dengan urutan kaki dan kemasan yang benar. |
+| 🔌 **Komponen** | Baterai, sumber AC, resistor, kapasitor (4 tipe), induktor, LED (4 warna), dioda (4 kode), saklar, GND, dan **14 kode transistor nyata** dengan urutan kaki dan kemasan yang benar. Setiap komponen adalah file JSON di [katalog komponen](library/parts/README.md) yang mudah diedit. |
 | 🔥 **Panas dan kerusakan** | Setiap komponen punya suhu. Korsleting, LED tanpa resistor, kapasitor berkutub terbalik, atau tegangan berlebih membuat komponen panas lalu meledak, lengkap dengan kilatan, percikan, dan asap. |
 | 🪛 **Editor** | Seret dari pin untuk menyambung kabel, rute otomatis, kabel bisa ditekuk, sambungan T, putar, undo/redo, zoom dan geser, simpan/muat di browser. |
 | 📈 **Osiloskop** | 10 × 8 div, Volt/div dan Time/div, pemicu Auto/Normal/Single, tepi dan level, posisi Y, Autoset, hasil ukur Vpp/Max/Min/frekuensi. |
@@ -63,15 +63,18 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 
 ## 🔩 Komponen yang didukung
 
+Daftar di bawah hanyalah cuplikan. Sumber kebenarannya adalah folder [`library/parts/components/`](library/parts/components/): satu file JSON per komponen.
+
 <details>
 <summary><b>Kode transistor</b> (klik untuk membuka)</summary>
 
-Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari sisi datar TO-92 atau sisi depan TO-220). B/G = Basis/Gate, C/D = Kolektor/Drain, E/S = Emitor/Source. hFE, Vth, dan k adalah nilai tipikal lembar data (k diturunkan dari Rds(on)), bukan jaminan.
+Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari sisi datar TO-92 atau sisi depan TO-220). B/G = Basis/Gate, C/D = Kolektor/Drain, E/S = Emitor/Source. hFE, Vth, dan k adalah nilai tipikal lembar data (k diturunkan dari Rds(on)), bukan jaminan. Transistor bipolar yang punya rentang atau grup gain (misalnya BC547 grup A, B, C) menampilkan pilihan **Penguatan (hFE)** di inspektor.
 
 | Kode | Jenis | Kemasan | Kaki (atas → bawah) | hFE atau Vth, k | Daya maks tanpa heatsink |
 |---|---|---|---|---|---|
 | 2N3904 | NPN | TO-92 | E · B · C | hFE 150 | 0,625 W |
 | BC547 | NPN | TO-92 | C · B · E | hFE 250 | 0,5 W |
+| BC548 | NPN | TO-92 | C · B · E | hFE 295 | 0,5 W |
 | BC337 | NPN | TO-92 | C · B · E | hFE 250 | 0,625 W |
 | PN2222A | NPN | TO-92 | E · B · C | hFE 200 | 0,625 W |
 | TIP31C | NPN daya | TO-220 | B · C · E | hFE 50 | 2 W |
@@ -86,7 +89,7 @@ Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari
 
 Urutan kaki yang berbeda itu disengaja: 2N3904 (E-B-C) dan BC547 (C-B-E) sama-sama NPN TO-92 tetapi kaki kolektornya berlawanan; 2N7000 (S-G-D) dan BS170 (D-G-S) sama-sama MOSFET N TO-92 dengan drain dan source terbalik. Sambungkan kabel berdasarkan nama pin, bukan posisi.
 
-Komponen yang ditambahkan belakangan oleh job proposal (lihat di bawah) ditandai `proposed: true` di `assets/js/parts.js` sampai ada yang mengeceknya dengan lembar data, dan tidak ada di tabel ini.
+Komponen yang ditambahkan belakangan oleh job proposal (lihat di bawah) membawa `"proposed": true` di filenya sampai ada yang mengeceknya dengan lembar data, dan tidak ada di tabel ini.
 
 </details>
 
@@ -132,7 +135,7 @@ index.html               kerangka halaman
 assets/css/style.css     gaya tampilan
 assets/js/i18n.js        pembantu lokalisasi: loc(), applyI18n(), bahasa aktif
 assets/js/lang-id.js     kamus bahasa Indonesia (string English adalah teks sumber)
-assets/js/parts.js       pustaka komponen: transistor, dioda, warna LED, tipe kapasitor (hanya data)
+assets/js/parts.js       data komponen untuk simulator (DIHASILKAN dari library/parts/, jangan diedit manual)
 assets/js/core.js        tabel komponen, state, rute kabel, solver MNA, model transistor, model panas
 assets/js/scope.js       osiloskop digital
 assets/js/editor.js      interaksi kanvas, undo/redo, simpan/muat, keyboard
@@ -140,8 +143,9 @@ assets/js/app.js         toolbar, Pick Parts, inspektor, gambar, efek, loop utam
 assets/js/generator.js   pembuat rangkaian: rumus desain (bisa juga dipakai dari Node)
 assets/js/gen-ui.js      jendela pembuat rangkaian
 assets/knowledge/        knowledge pack hasil generate (data, belum dipakai simulator)
+library/parts/           katalog komponen: jenis, kemasan, template, dan satu file JSON per komponen
 library/                 harness solver headless, lab eksperimen, pembaruan data terjadwal, proposal komponen
-.github/workflows/       CI, pembaruan data terjadwal, proposal komponen, deploy FTP
+.github/workflows/       CI, build katalog, pembaruan data terjadwal, proposal komponen, deploy FTP
 ```
 
 Urutan muat: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
@@ -150,9 +154,11 @@ Urutan muat: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor
 
 ### Menambah komponen
 
-Transistor, dioda, warna LED, dan tipe kapasitor adalah data biasa di [`assets/js/parts.js`](assets/js/parts.js); acuan field ada di bagian atas file itu. Menambah komponen dari jenis yang sudah ada cukup satu entri baru: `core.js`, pemilih komponen, dan inspektor membangun tabelnya dari data itu. Beri satu baris `note`, dan tambahkan terjemahan Indonesia untuk note itu di `assets/js/lang-id.js` bila ingin diterjemahkan (terjemahan yang tidak ada akan jatuh ke English). *Jenis* komponen baru (misalnya JFET) tetap butuh kode solver dan gambar.
+Komponen dari jenis yang sudah ada (transistor bipolar, MOSFET, dioda, warna LED, tipe kapasitor) adalah file JSON biasa di [`library/parts/components/`](library/parts/components/), satu file per komponen. Untuk menambah, salin template yang sesuai dari [`library/parts/templates/`](library/parts/templates/), beri nama file sesuai kode komponen, isi nilai dari lembar data, lalu commit; ini bisa dilakukan di editor web GitHub, bahkan lewat ponsel. Sebuah workflow memvalidasi file itu, membuat ulang `assets/js/parts.js`, dan men-deploy ulang, serta memberi tahu apa yang perlu diperbaiki bila ada nilai di luar batas. Acuan field dan aturan: [`library/parts/README.md`](library/parts/README.md).
 
-**Proposal otomatis:** workflow mingguan mengambil kode berikutnya dari [`library/part-queue.json`](library/part-queue.json), meminta dua penyedia independen mengusulkan datanya, memverifikasinya di solver, lalu membuka **pull request** dengan daftar periksa. Tidak ada yang digabung otomatis, dan nilainya tidak diambil dari lembar data, jadi setiap proposal wajib dicek dengan lembar data aslinya. Rincian: [`library/README.md`](library/README.md).
+*Jenis* komponen baru (misalnya JFET atau IC regulator tegangan) atau kemasan baru tetap butuh kode solver dan gambar, karena sebuah jenis menentukan perilaku, bukan hanya angka.
+
+**Proposal otomatis:** workflow mingguan mengambil kode berikutnya dari [`library/part-queue.json`](library/part-queue.json), meminta dua penyedia independen mengusulkan datanya, memverifikasinya di solver, lalu membuka **pull request** dengan daftar periksa. Tidak ada yang digabung otomatis, dan nilainya tidak diambil dari lembar data, jadi setiap proposal wajib dicek dengan lembar data aslinya; mencentang kotak di pull request menandai komponen sebagai reviewed secara otomatis setelah merge. Rincian: [`library/README.md`](library/README.md).
 
 ---
 
@@ -160,11 +166,12 @@ Transistor, dioda, warna LED, dan tipe kapasitor adalah data biasa di [`assets/j
 
 ```bash
 cd library
+node src/catalog/build.js  # memvalidasi library/parts dan membuat ulang assets/js/parts.js
 node src/smoke.js          # menjalankan semua eksperimen di solver headless (Node 20+, tanpa dependensi)
 node src/parts/check.js    # memvalidasi setiap komponen dan menjalankan tiap transistor di rangkaian aktif / tidak aktif
 ```
 
-Smoke test memuat skrip browser ke konteks `node:vm` dengan DOM palsu, membangun tiap rangkaian, menjalankannya, dan membandingkan hasilnya dengan teori. Tes ini juga memeriksa setiap rangkaian yang dihasilkan pembuat rangkaian. CI menjalankan cek sintaks semua file `assets/js/*.js` ditambah kedua tes ini pada setiap push dan pull request.
+Smoke test memuat skrip browser ke konteks `node:vm` dengan DOM palsu, membangun tiap rangkaian, menjalankannya, dan membandingkan hasilnya dengan teori. Tes ini juga memeriksa setiap rangkaian yang dihasilkan pembuat rangkaian. CI menjalankan cek sintaks semua file `assets/js/*.js`, validasi katalog, dan kedua tes ini pada setiap push dan pull request.
 
 Tentang lab eksperimen, pembaruan data terjadwal, dan proposal komponen: [`library/README.md`](library/README.md).
 
@@ -186,16 +193,17 @@ Tentang lab eksperimen, pembaruan data terjadwal, dan proposal komponen: [`libra
 Ide, bukan janji:
 
 - [ ] Verifikasi urutan kaki dan parameter transistor terhadap lembar data, lalu tandai komponen sebagai reviewed
+- [ ] Jenis komponen yang didefinisikan sebagai data (IC regulator, op-amp) dengan model makro di solver
+- [ ] Impor file library komponen buatan pengguna di browser
 - [ ] Lebih banyak pola pembuat rangkaian dan kode komponen
 - [ ] Tembus balik LED dan dioda, efek Early, dioda bodi MOSFET
 - [ ] Memakai knowledge pack di dalam simulator
-- [ ] Jenis komponen baru (misalnya JFET, op-amp)
 
 ---
 
 ## 🤝 Kontribusi
 
-Pull request diterima. Mohon tulis kode dan komentar dalam bahasa English dan lewatkan teks untuk pengguna lewat `loc()`.
+Pull request diterima, termasuk komponen baru: salin template dari `library/parts/templates/`. Mohon tulis kode dan komentar dalam bahasa English dan lewatkan teks untuk pengguna lewat `loc()`.
 
 > [!IMPORTANT]
 > Setiap review atau perubahan wajib dicatat di bagian paling atas [`LOG.md`](LOG.md) (ditulis dalam bahasa English).
