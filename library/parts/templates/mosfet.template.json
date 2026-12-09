@@ -1,13 +1,23 @@
 {
+  // HOW TO USE: copy this file into library/parts/components/ and rename it after the part code (for example IRF640N.json).
+  // Delete the line with "_id" and every comment you do not need. Comments (//) are allowed in catalog files.
+  // Fill in the values from the datasheet, commit, and the site is rebuilt automatically.
   "_id": "IRF999",
-  "_help": "Copy this file to library/parts/components/<CODE>.json, name the file after the part code, delete the keys that start with an underscore and fill in the values from the datasheet. parts.js is regenerated automatically.",
-  "kind": "mosfet",
-  "type": "nmos",
-  "package": "TO220",
-  "pins": "GDS",
-  "vth": 3,
-  "k": 1.6,
-  "vgmax": 20,
-  "pmax": 2,
-  "note": "N-channel MOSFET, Id max 33 A"
+
+  "kind": "mosfet",             // what the part is: a MOSFET. Keep as is.
+  "model": "mosfet-level1",     // how the simulator computes it (see library/parts/models/). Optional: left out = default model.
+
+  "type": "nmos",               // channel: nmos or pmos
+  "package": "TO220",           // physical package: TO92 or TO220 (library/parts/packages/)
+  "pins": "GDS",                // leg order from top to bottom as drawn: G, D and S in some order. Left to right seen from the flat side (TO-92) or the front (TO-220)
+
+  // Values of the model mosfet-level1:
+  "vth": 3,                     // gate threshold voltage in volts, positive also for P-channel (0.5 to 6)
+  "k": 1.6,                     // square-law constant in A/V^2 (0.001 to 50) = 1 / (2 x Rds(on) x (Vgs - Vth)) from the datasheet on-resistance
+  "vgmax": 20,                  // maximum gate-source voltage in volts (8 to 30); above it the gate breaks down
+
+  "pmax": 2,                    // power in watts the part can dissipate without a heatsink (TO-92: 0.2 to 1.5, TO-220: 0.5 to 5)
+  "note": "N-channel MOSFET, Id max 33 A"   // one-line English description shown in the inspector
+
+  // Optional extras: "order": 5 (position in lists), "reviewed": true (checked against the datasheet)
 }

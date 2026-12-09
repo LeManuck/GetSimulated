@@ -1,7 +1,15 @@
 {
+  // HOW TO USE: copy this file into library/parts/components/ and rename it led-<colour> in lower case (for example led-white.json).
+  // Delete the line with "_id" and every comment you do not need. Comments (//) are allowed in catalog files.
   "_id": "led-orange",
-  "_help": "Copy this file to library/parts/components/led-<colour>.json (lower case colour), delete the keys that start with an underscore and fill in the values. parts.js is regenerated automatically.",
-  "kind": "led",
-  "name": "Orange",
-  "vf": 2
+
+  "kind": "led",                // what the part is: an LED colour. Keep as is.
+  "model": "led-shockley",      // how the simulator computes it (see library/parts/models/). Optional: left out = default model.
+
+  "name": "Orange",             // English colour name shown in the inspector
+
+  // Values of the model led-shockley:
+  "vf": 2                       // typical forward voltage in volts at about 10 mA (1 to 4.5). The glow colour in the picture follows this value
+
+  // Optional extras: "order": 5 (position in lists; the colour with order 1 is the default), "reviewed": true
 }
