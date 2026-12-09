@@ -1289,6 +1289,384 @@
       ],
       "first_seen": "2026-12-08",
       "last_seen": "2026-12-08"
+    },
+    {
+      "id": "a84d83907f43",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "The insulated gate voltage determines the conductivity of a MOSFET to amplify or switch signals.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "702799b67df6",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Steady-state or low-frequency conditions require almost no input current to control the load current.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "5155063a8408",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Rapid switching or high frequencies may require significant current to charge and discharge gate capacitance.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "2675e15de3e8",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Applying voltage to the gate of an enhancement mode MOSFET increases device conductivity.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "e890767de2b0",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Applying voltage at the gate of a depletion mode transistor reduces conductivity.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "632d1c5aa256",
+      "component": "mosfet",
+      "kind": "type",
+      "claim": "MOSFETs can be constructed with either a p-type or n-type channel.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "a53c331db209",
+      "component": "mosfet",
+      "kind": "wiring",
+      "claim": "Applying a voltage between the gate and body modulates conductivity and controls current flow between drain and source.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "ba892a94b735",
+      "component": "mosfet",
+      "kind": "property",
+      "claim": "A MOS structure is electrically equivalent to a planar capacitor where one electrode is a semiconductor.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "99a1e65ca0d1",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "An operational amplifier amplifies the difference in voltage between its two differential inputs.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "b73e94e523cb",
+      "component": "operational amplifier",
+      "kind": "formula",
+      "claim": "The output voltage is equal to the open-loop gain multiplied by the difference between non-inverting and inverting inputs.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "2361705b593d",
+      "component": "operational amplifier",
+      "kind": "limit",
+      "claim": "Integrated circuit op amps typically feature an open-loop gain magnitude of 100,000 or more.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "9f3b03295eff",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "Without negative feedback, an open-loop op amp acts as a comparator and can be easily driven into saturation.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "729f963d684b",
+      "component": "operational amplifier",
+      "kind": "wiring",
+      "claim": "Negative feedback applies a portion of the output voltage back to the inverting input to stabilize circuit behavior.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "c9e593298f1b",
+      "component": "operational amplifier",
+      "kind": "formula",
+      "claim": "The closed-loop voltage gain of a non-inverting amplifier configuration is determined by the formula 1 plus Rf divided by Rg.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "086fd173af30",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "When operating in linear mode, the voltage difference between the non-inverting and inverting pins is negligibly small.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "6fb7538079b8",
+      "component": "operational amplifier",
+      "kind": "property",
+      "claim": "An ideal operational amplifier possesses an arbitrarily high open-loop gain.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "9fd06d8f9732",
+      "component": "operational amplifier",
+      "kind": "property",
+      "claim": "An ideal op amp has infinite input impedance, resulting in zero input current.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "4099603d127f",
+      "component": "operational amplifier",
+      "kind": "property",
+      "claim": "An ideal op amp features zero output impedance, allowing it to source or sink unbounded output current.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "335bee4d194c",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "Under negative feedback, the output drives itself to make the voltage difference between the two inputs zero.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "d6c3bedf0d58",
+      "component": "operational amplifier",
+      "kind": "limit",
+      "claim": "Real operational amplifiers exhibit a finite open-loop gain rather than an infinite one.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "d93932720e2e",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Ohm's law defines the current as the voltage divided by the resistance, expressed as I equals V over R.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "55edb9fd8afb",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Voltage across a conductor equals the product of current and resistance, represented as V equals I times R.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "0c7ed0c4204d",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Current can be calculated using electrical conductance as I equals G times V where G is the reciprocal of resistance.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "7a121f5f8e5c",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Electrical conductance G is defined as the reciprocal of resistance R.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "88b11ddb9947",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Ohmic materials maintain a constant resistance value that is independent of the flowing current.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "ce8cd02ae409",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Non-ohmic materials do not follow Ohm's law and have a resistance that varies.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
+    },
+    {
+      "id": "c2620d686cfc",
+      "component": "battery",
+      "kind": "property",
+      "claim": "A thermocouple can serve as a stable voltage source characterized by its internal resistance.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09"
     }
   ]
 }

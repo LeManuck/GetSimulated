@@ -35,6 +35,18 @@
     "en:Bipolar junction transistor": {
       "last": "2026-12-08T04:28:43.898Z",
       "facts": 8
+    },
+    "en:MOSFET": {
+      "last": "2026-12-09T04:54:20.092Z",
+      "facts": 8
+    },
+    "en:Operational amplifier": {
+      "last": "2026-12-09T04:54:20.092Z",
+      "facts": 12
+    },
+    "en:Ohm's law": {
+      "last": "2026-12-09T04:54:20.092Z",
+      "facts": 7
     }
   }
 }
