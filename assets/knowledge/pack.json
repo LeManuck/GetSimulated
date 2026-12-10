@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-09T04:54:20.092Z",
+  "generated": "2026-12-10T05:06:18.625Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 116,
+    "facts": 148,
     "byStatus": {
-      "unverified": 116
+      "unverified": 148
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -25,6 +25,19 @@
       ]
     },
     {
+      "id": "a46e7856aee0",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "A capacitive divider gives Vout as C1 over (C1 plus C2) times Vin.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "29a9f5acd917",
       "component": "capacitor",
       "kind": "property",
@@ -38,6 +51,19 @@
       ]
     },
     {
+      "id": "bda18cba54b7",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "A discharging capacitor voltage decreases exponentially according to V(t) = V0 * e^(-t / (R * C)).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "67126f44bac3",
       "component": "capacitor",
       "kind": "property",
@@ -47,6 +73,23 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "4769f8aafcc6",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "After one time constant, the charge or voltage remaining on the discharging capacitor drops to 36.8% of its starting value.",
+      "quantity": {
+        "value": 36.8,
+        "unit": "%"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
         }
       ]
     },
@@ -73,6 +116,58 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "5ac6799c6cce",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "As angular frequency approaches infinity, a capacitor behaves like a short circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "66684e9103c5",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "As angular frequency approaches zero, a capacitor behaves like an open circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "e1c122a1e3db",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Capacitive coupling between conductors can be simulated using distributed parasitic capacitances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "46543e785ab6",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Capacitive dividers block DC input.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
         }
       ]
     },
@@ -155,6 +250,45 @@
       ]
     },
     {
+      "id": "cbac016d0148",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Taking the output voltage across the capacitor in a series RC circuit yields a low-pass filter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "27999f7965ca",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "The complex impedance ZC of a capacitor in the Laplace domain is 1 / (C * s).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "31000a26b7e9",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The cutoff frequency fc where signal power is halved is calculated as 1 / (2 * pi * R * C).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "d24c33ed7259",
       "component": "capacitor",
       "kind": "property",
@@ -172,6 +306,32 @@
       ]
     },
     {
+      "id": "0ee92170fc53",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The RC time constant tau equals resistance R multiplied by capacitance C.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "71bbabbb00b1",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The voltage ratio of an RC divider is 1 divided by (1 plus jωRC).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "6731271d2cba",
       "component": "capacitor",
       "kind": "behavior",
@@ -181,6 +341,58 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "420aab708cd9",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "When excited by a step input V1, the voltage across the capacitor follows VC(t) = V1 * (1 - e^(-t / (R * C))).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "916bfbd7b65d",
+      "component": "conductor",
+      "kind": "property",
+      "claim": "Conductors can be modeled using lumped elements by including parasitic mutual inductances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "afdde5076b49",
+      "component": "conductor",
+      "kind": "limit",
+      "claim": "In transmission line conductors, continuous changes in charge density prevent the use of lumped element rules.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "31e7aaee5248",
+      "component": "conductor",
+      "kind": "wiring",
+      "claim": "The algebraic sum of currents in conductors meeting at any junction is equal to zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -449,6 +661,45 @@
       ]
     },
     {
+      "id": "c857041149d3",
+      "component": "divider",
+      "kind": "behavior",
+      "claim": "The effective source impedance of a divider is the parallel of its two impedances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "6d4ee0b4ba13",
+      "component": "divider",
+      "kind": "formula",
+      "claim": "Vout equals Z2 divided by (Z1 plus Z2) times Vin.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "1661dcfef4d1",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "An inductive divider gives Vout as L2 over (L1 plus L2) times Vin.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "ca6694fa5da0",
       "component": "inductor",
       "kind": "property",
@@ -471,6 +722,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "d1c38472032b",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Induced electric fields created by an inductor are not completely confined to the component.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -523,6 +787,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "72c70b905a08",
+      "component": "inductor",
+      "kind": "limit",
+      "claim": "Kirchhoff's voltage law requires that time-varying magnetic field effects remain confined within inductors.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -964,6 +1241,19 @@
       ]
     },
     {
+      "id": "15267ed5f49d",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "A resistive divider cannot produce an output voltage greater than its input voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "2d608efcd7de",
       "component": "resistor",
       "kind": "property",
@@ -1072,6 +1362,32 @@
       ]
     },
     {
+      "id": "12bf9c81a448",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "For a resistive divider, Vout equals R2 over (R1 plus R2) times Vin.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "7b8d6bf675ea",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "If R1 equals R2, the divider outputs half the input voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "a5b6957be2f9",
       "component": "resistor",
       "kind": "formula",
@@ -1167,6 +1483,45 @@
       ]
     },
     {
+      "id": "99a7b897d7ad",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Resistor voltage drops are calculated via Ohm's law when formulating loop equations with Kirchhoff's voltage law.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "8346745de064",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Taking the output voltage across the resistor in a series RC circuit yields a high-pass filter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "21a7d150f559",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "The complex impedance ZR of a resistor in the Laplace domain is a real value equal to its resistance R.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "f1d5077caed5",
       "component": "resistor",
       "kind": "wiring",
@@ -1202,6 +1557,19 @@
         {
           "title": "Ohm's law (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ]
+    },
+    {
+      "id": "15fc8435460c",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "When excited by a step input V1, the voltage across the resistor follows VR(t) = V1 * e^(-t / (R * C)).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
         }
       ]
     },
@@ -1443,6 +1811,58 @@
         {
           "title": "Bipolar junction transistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "4b1c8938ca3c",
+      "component": "voltage source",
+      "kind": "behavior",
+      "claim": "The sum of directed potential differences around a closed loop with voltage sources and loads is zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "32af63c33645",
+      "component": "wire",
+      "kind": "limit",
+      "claim": "Constant net charge in wires is violated when capacitive coupling occurs between wires at high frequencies.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "5bd5cc988cb0",
+      "component": "wire",
+      "kind": "property",
+      "claim": "Real wires exhibit self-inductance and can couple to each other both inductively and capacitively.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "ed03c7bee385",
+      "component": "wire",
+      "kind": "property",
+      "claim": "Unlike ideal conductors, physical wires have a finite signal propagation delay.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },

@@ -47,6 +47,18 @@
     "en:Ohm's law": {
       "last": "2026-12-09T04:54:20.092Z",
       "facts": 7
+    },
+    "en:Kirchhoff's circuit laws": {
+      "last": "2026-12-10T05:06:18.625Z",
+      "facts": 11
+    },
+    "en:Voltage divider": {
+      "last": "2026-12-10T05:06:18.625Z",
+      "facts": 9
+    },
+    "en:RC circuit": {
+      "last": "2026-12-10T05:06:18.625Z",
+      "facts": 12
     }
   }
 }
