@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-10T05:06:18.625Z",
+  "generated": "2026-12-11T04:59:19.022Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 148,
+    "facts": 183,
     "byStatus": {
-      "unverified": 148
+      "unverified": 183
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -237,6 +237,19 @@
       ]
     },
     {
+      "id": "4e7ec1bb934d",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Electronic filters using capacitors, chokes, and resistors are used to smooth the pulsating DC output of a rectifier.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
       "id": "3548ed8139fb",
       "component": "capacitor",
       "kind": "behavior",
@@ -436,6 +449,71 @@
       ]
     },
     {
+      "id": "7b623a3cb467",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A full-wave rectifier can be built using two diodes with a center-tapped transformer or four diodes in a bridge configuration.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "1501c142c645",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "A rectifier converts alternating current that periodically reverses direction into direct current flowing in a single direction.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "0c983134eef2",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A three-phase full-wave rectifier circuit utilizing a center-tapped transformer requires a total of six connected diodes.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "bc94f5c66ebf",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "An automobile alternator utilizes nine total diodes, with six operating as a full-wave rectifier specifically for charging the battery.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "e58711d7da35",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "An uncontrolled three-phase half-wave midpoint rectifier circuit requires three diodes, connecting one diode to each phase.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
       "id": "9066f5cb18c5",
       "component": "diode",
       "kind": "type",
@@ -462,6 +540,19 @@
       ]
     },
     {
+      "id": "0ae5f9ec5ba5",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "Half-wave rectification for a single-phase supply requires a single diode, whereas a three-phase supply requires three diodes.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
       "id": "ad6441cc0f62",
       "component": "diode",
       "kind": "type",
@@ -471,6 +562,19 @@
         {
           "title": "Diode (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ]
+    },
+    {
+      "id": "10dca1d164ac",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Rectifier construction includes vacuum tube diodes, semiconductor diodes, silicon-controlled rectifiers, mercury-arc valves, and metal oxide plates.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
         }
       ]
     },
@@ -514,6 +618,32 @@
         {
           "title": "Diode (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ]
+    },
+    {
+      "id": "1d5d2f8f18ff",
+      "component": "diode",
+      "kind": "formula",
+      "claim": "The average DC output voltage of an ideal half-wave rectifier equals the peak phase input voltage divided by pi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "73e640646136",
+      "component": "diode",
+      "kind": "formula",
+      "claim": "The average output voltage of an ideal single-phase full-wave rectifier is equal to two times the peak voltage divided by pi.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
         }
       ]
     },
@@ -566,6 +696,19 @@
         {
           "title": "Diode (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ]
+    },
+    {
+      "id": "892bb5b3d336",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Thyristors are controlled solid-state switches used in high-power rectifiers to pass current unidirectionally and regulate output voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Rectifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Rectifier"
         }
       ]
     },
@@ -713,6 +856,23 @@
       ]
     },
     {
+      "id": "707fa9713fae",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "At zero frequency, the voltage across the inductor leads the input signal by 90 degrees.",
+      "quantity": {
+        "value": 90,
+        "unit": "degrees"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
       "id": "c835ed9aca45",
       "component": "inductor",
       "kind": "behavior",
@@ -722,6 +882,32 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "42d1280f32be",
+      "component": "inductor",
+      "kind": "wiring",
+      "claim": "In a series RL circuit, the transfer function from input voltage to inductor voltage is L*s / (R + L*s).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "1ca49a6425cf",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "In an RL DC power supply circuit, the inductor passes direct current bias and prevents radio frequency signals from entering the power supply.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
         }
       ]
     },
@@ -748,6 +934,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "21110642f95d",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "Inductors are typically built from coils of wire which introduce unwanted series resistance that affects circuit performance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
         }
       ]
     },
@@ -804,6 +1003,45 @@
       ]
     },
     {
+      "id": "07fc16a917d3",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Subjected to a voltage step V, the voltage across the inductor decreases over time as V * exp(-t * R / L).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "ff15c31a56cc",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "The complex impedance of an inductor equals its inductance multiplied by the complex frequency s.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "a6883c8ccab1",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "The cutoff frequency fc where half power is reached in an RL filter equals R / (2 * pi * L).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
       "id": "e35393b96a12",
       "component": "inductor",
       "kind": "formula",
@@ -813,6 +1051,32 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "5b42973cb9d1",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "The time constant τ of a series RL circuit equals L / R.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "ca97e7cce973",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "The transfer functions of a series RL circuit have a single pole situated at s = -R/L.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
         }
       ]
     },
@@ -886,6 +1150,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "6e9c5ad46af9",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "When the output is taken across the inductor in a series RL circuit, the circuit operates as a high-pass filter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
         }
       ]
     },
@@ -1388,6 +1665,19 @@
       ]
     },
     {
+      "id": "1cacc6a15804",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "In a series RL circuit, the transfer function from input voltage to resistor voltage is R / (R + L*s).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
       "id": "a5b6957be2f9",
       "component": "resistor",
       "kind": "formula",
@@ -1496,6 +1786,19 @@
       ]
     },
     {
+      "id": "01d9d765e51f",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Subjected to a voltage step V, the voltage across the resistor rises according to V * (1 - exp(-t * R / L)).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
       "id": "8346745de064",
       "component": "resistor",
       "kind": "behavior",
@@ -1570,6 +1873,162 @@
         {
           "title": "RC circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "95d76119d470",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "When the output is taken across the resistor in a series RL circuit, the circuit operates as a low-pass filter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RL circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "46aba227bb95",
+      "component": "rlc circuit",
+      "kind": "behavior",
+      "claim": "A critically damped rlc circuit has a damping factor equal to one, placing it on the exact border of oscillation.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "e0474131bc45",
+      "component": "rlc circuit",
+      "kind": "wiring",
+      "claim": "An rlc circuit consists of a resistor, an inductor, and a capacitor connected either in series or in parallel.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "0cb1f0ad560f",
+      "component": "rlc circuit",
+      "kind": "behavior",
+      "claim": "Circuits where the inductor and capacitor are connected in parallel achieve a maximum impedance at resonance instead of a minimum.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "40399737b615",
+      "component": "rlc circuit",
+      "kind": "behavior",
+      "claim": "Circuits with damping factor greater than one are overdamped, meaning any natural oscillation is completely suppressed.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "30d5aa11948d",
+      "component": "rlc circuit",
+      "kind": "behavior",
+      "claim": "Circuits with damping factor less than one are underdamped and will exhibit ringing or oscillation when disturbed.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "326c4c80f9ff",
+      "component": "rlc circuit",
+      "kind": "formula",
+      "claim": "The angular resonance frequency is related to the frequency in hertz by the proportion omega zero equals two pi f zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "63f720fe8edb",
+      "component": "rlc circuit",
+      "kind": "formula",
+      "claim": "The filter bandwidth delta omega is equal to twice the damping attenuation alpha in radians per second.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "8acc469436cb",
+      "component": "rlc circuit",
+      "kind": "behavior",
+      "claim": "The resonant frequency in a series circuit is defined as the frequency where the total impedance reaches a minimum and is purely resistive.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "94651d6382c6",
+      "component": "rlc circuit",
+      "kind": "behavior",
+      "claim": "The rlc circuit behaves as a second-order circuit where any voltage or current is described by a second-order differential equation.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "167dabc653db",
+      "component": "rlc circuit",
+      "kind": "formula",
+      "claim": "The undamped resonance frequency of a driven rlc circuit is calculated as one divided by the square root of inductance times capacitance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "9245086e1f27",
+      "component": "rlc circuit",
+      "kind": "formula",
+      "claim": "The unitless damping factor zeta is related to attenuation alpha and angular resonance frequency by zeta equals alpha divided by omega zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RLC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RLC_circuit"
         }
       ]
     },

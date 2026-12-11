@@ -59,6 +59,18 @@
     "en:RC circuit": {
       "last": "2026-12-10T05:06:18.625Z",
       "facts": 12
+    },
+    "en:RL circuit": {
+      "last": "2026-12-11T04:59:19.022Z",
+      "facts": 12
+    },
+    "en:RLC circuit": {
+      "last": "2026-12-11T04:59:19.022Z",
+      "facts": 12
+    },
+    "en:Rectifier": {
+      "last": "2026-12-11T04:59:19.022Z",
+      "facts": 11
     }
   }
 }
