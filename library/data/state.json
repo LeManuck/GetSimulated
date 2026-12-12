@@ -71,6 +71,18 @@
     "en:Rectifier": {
       "last": "2026-12-11T04:59:19.022Z",
       "facts": 11
+    },
+    "en:Voltage regulator": {
+      "last": "2026-12-12T04:52:09.935Z",
+      "facts": 8
+    },
+    "en:555 timer IC": {
+      "last": "2026-12-12T04:52:09.935Z",
+      "facts": 12
+    },
+    "en:Potentiometer": {
+      "last": "2026-12-12T04:52:09.935Z",
+      "facts": 10
     }
   }
 }

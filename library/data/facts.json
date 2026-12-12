@@ -2613,6 +2613,454 @@
       ],
       "first_seen": "2026-12-11",
       "last_seen": "2026-12-11"
+    },
+    {
+      "id": "fa192ac24077",
+      "component": "voltage regulator",
+      "kind": "behavior",
+      "claim": "A voltage regulator is an electrical system designed to automatically maintain a constant voltage output.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "f2c459b4f68a",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A basic voltage regulator can be constructed using a resistor connected in series with a forward-biased diode.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "eebf27a9432a",
+      "component": "zener diode",
+      "kind": "behavior",
+      "claim": "Zener diode regulators utilize the fixed reverse voltage of a zener diode to provide regulated outputs at higher voltages.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "ddcedeed4639",
+      "component": "voltage regulator",
+      "kind": "behavior",
+      "claim": "Feedback voltage regulators operate by comparing actual output voltage to a reference voltage and amplifying the difference.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "72d81daf02c0",
+      "component": "voltage regulator",
+      "kind": "behavior",
+      "claim": "Increasing open-loop gain in a feedback voltage regulator tends to increase accuracy while reducing stability.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "635b6069617e",
+      "component": "voltage regulator",
+      "kind": "safety",
+      "claim": "Many voltage regulators feature over-current protection to stop sourcing or limit current when output current is too high.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "8fe3b0504ecc",
+      "component": "electromagnet",
+      "kind": "behavior",
+      "claim": "Electromechanical regulators coil sensing wire to create an electromagnet whose magnetic field attracts a moving ferrous core.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "7848a6502efb",
+      "component": "automatic voltage regulator",
+      "kind": "behavior",
+      "claim": "An automatic voltage regulator measures generator output, compares it to a set point, and adjusts field winding excitation.",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "629ff4e7249a",
+      "component": "integrated circuit",
+      "kind": "property",
+      "claim": "The standard 555 package integrates 25 transistors, 2 diodes, and 15 resistors on a silicon chip.",
+      "quantity": {
+        "value": 25,
+        "unit": "transistors"
+      },
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "3453b387f05f",
+      "component": "integrated circuit",
+      "kind": "property",
+      "claim": "The standard 555 timer is packaged into an 8-pin dual in-line package.",
+      "quantity": {
+        "value": 8,
+        "unit": "pins"
+      },
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "1dc013474a70",
+      "component": "integrated circuit",
+      "kind": "property",
+      "claim": "The 556 dual timer is packaged into a 14-pin dual in-line package combining two complete 555 timers.",
+      "quantity": {
+        "value": 14,
+        "unit": "pins"
+      },
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "57028f1e45b5",
+      "component": "integrated circuit",
+      "kind": "limit",
+      "claim": "Commercial NE555 parts operate within a temperature range of 0 degrees Celsius to plus 70 degrees Celsius.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "3ddeddfa4ef9",
+      "component": "integrated circuit",
+      "kind": "limit",
+      "claim": "Military SE555 parts operate within a temperature range of negative 55 degrees Celsius to plus 125 degrees Celsius.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "10648c08e18a",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "The internal voltage divider of bipolar timers consists of three identical 5 k ohm resistors connected between VCC and ground.",
+      "quantity": {
+        "value": 5,
+        "unit": "k ohm"
+      },
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "3f245b333b3e",
+      "component": "integrated circuit",
+      "kind": "behavior",
+      "claim": "When the control pin is not driven, the internal voltage divider creates an upper reference voltage of 2 thirds VCC and a lower reference of 1 third VCC.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "0e4dcd5b39a9",
+      "component": "integrated circuit",
+      "kind": "limit",
+      "claim": "The push-pull output drivers of bipolar 555 timers can supply up to 200 mA of output current.",
+      "quantity": {
+        "value": 200,
+        "unit": "mA"
+      },
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "3b6d98d891b1",
+      "component": "integrated circuit",
+      "kind": "type",
+      "claim": "The 555 timer operates in astable mode as an electronic oscillator to produce a continuous stream of rectangular pulses.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "5e66f967cbdc",
+      "component": "integrated circuit",
+      "kind": "type",
+      "claim": "The 555 timer operates in monostable mode as a one-shot pulse generator.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "8e9c8debd791",
+      "component": "integrated circuit",
+      "kind": "type",
+      "claim": "The 555 timer operates in bistable mode as a set-reset latch.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "5a6e3e385c6d",
+      "component": "integrated circuit",
+      "kind": "type",
+      "claim": "The 555 timer operates in Schmitt trigger mode to convert a noisy input into a clean digital output.",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "b13f7b7a82fa",
+      "component": "potentiometer",
+      "kind": "wiring",
+      "claim": "A potentiometer functions as an adjustable voltage divider when connected using all three of its terminals.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "307c9652626b",
+      "component": "potentiometer",
+      "kind": "wiring",
+      "claim": "Connecting only an end terminal and the wiper configures the potentiometer to act as a two-terminal variable resistor or rheostat.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "683bfb4ddf64",
+      "component": "potentiometer",
+      "kind": "limit",
+      "claim": "Potentiometers are generally not suitable for directly managing power loads exceeding 1 W due to internal heat dissipation.",
+      "quantity": {
+        "value": 1,
+        "unit": "W"
+      },
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "fc633334bbdc",
+      "component": "potentiometer",
+      "kind": "wiring",
+      "claim": "On standard panel-mounted potentiometers, the movable wiper contact is connected to the center terminal.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "74e39988efb1",
+      "component": "potentiometer",
+      "kind": "type",
+      "claim": "Trimpots are compact preset potentiometers intended for rare adjustment during circuit calibration or fine-tuning.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "eca9ac1a042f",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "For a linear taper potentiometer, the resistance between the wiper and an end terminal changes proportionally with wiper displacement.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "c2a707334bf7",
+      "component": "potentiometer",
+      "kind": "property",
+      "claim": "A potentiometer with a 10 % log taper provides 10 percent of its total resistance at the midpoint of rotation.",
+      "quantity": {
+        "value": 10,
+        "unit": "%"
+      },
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "1d67cca8dc42",
+      "component": "potentiometer",
+      "kind": "property",
+      "claim": "The relationship between wiper position and electrical resistance can be manufactured to follow a linear or logarithmic curve.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "c37277bbf815",
+      "component": "potentiometer",
+      "kind": "type",
+      "claim": "Multiturn potentiometers allow finer adjustment by requiring multiple complete revolutions of the shaft across a helical or linear track.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
+    },
+    {
+      "id": "89f998852fd2",
+      "component": "potentiometer",
+      "kind": "property",
+      "claim": "Ganged potentiometers combine multiple resistive tracks and wipers that are actuated simultaneously by a single shared shaft.",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ],
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12"
     }
   ]
 }
