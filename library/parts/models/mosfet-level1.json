@@ -1,0 +1,13 @@
+{
+  "model": "mosfet-level1",
+  "title": "MOSFET, level 1 (square law)",
+  "kinds": ["mosfet"],
+  "implementedIn": "assets/js/core.js: fetEval() and the MOSFET branch of step()",
+  "doc": "Level 1 square-law model with channel-length modulation. Drain and source swap when the voltage is reversed. The gate draws no current.",
+  "fixed": { "channelLengthModulation": 0.02, "leakage": "1 nS drain to source" },
+  "fields": {
+    "vth": { "required": true, "number": [0.5, 6], "doc": "Gate threshold voltage in volts, as a positive number (also for P-channel)." },
+    "k": { "required": true, "number": [0.001, 50], "doc": "Square-law constant in A/V^2. Derive it from the datasheet on-resistance: k = 1 / (2 x Rds(on) x (Vgs - Vth))." },
+    "vgmax": { "required": true, "number": [8, 30], "doc": "Maximum gate-source voltage in volts, as a positive number. Above it the gate insulator breaks down (the part overheats and explodes)." }
+  }
+}

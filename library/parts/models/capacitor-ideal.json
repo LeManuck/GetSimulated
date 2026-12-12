@@ -1,0 +1,12 @@
+{
+  "model": "capacitor-ideal",
+  "title": "Capacitor, ideal with working-voltage limit",
+  "kinds": ["capacitor"],
+  "implementedIn": "assets/js/core.js: the capacitor branch of step(), pwr() and CAPV",
+  "doc": "Ideal capacitor (backward Euler). A polarized capacitor also has a reverse protection diode inside, so reversed voltage is clamped near -1 V and heats the part. Above the working voltage the part overheats and explodes. The capacitance itself is typed by the user in the inspector.",
+  "fixed": { "esr": "none", "reverseDiode": "about 1 V at 10 mA, polarized types only" },
+  "fields": {
+    "polarized": { "required": true, "boolean": true, "doc": "true for polarized types (pin 1 is plus); they get the reverse protection diode." },
+    "vmax": { "required": true, "number": [1, 1000], "doc": "Maximum working voltage in volts." }
+  }
+}

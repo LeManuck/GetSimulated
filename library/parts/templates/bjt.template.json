@@ -1,13 +1,23 @@
 {
+  // HOW TO USE: copy this file into library/parts/components/ and rename it after the part code (for example BC639.json).
+  // Delete the line with "_id" and every comment you do not need. Comments (//) are allowed in catalog files.
+  // Fill in the values from the datasheet, commit, and the site is rebuilt automatically.
   "_id": "BC999",
-  "_help": "Copy this file to library/parts/components/<CODE>.json, name the file after the part code, delete the keys that start with an underscore and fill in the values from the datasheet. parts.js is regenerated automatically.",
-  "kind": "bjt",
-  "type": "npn",
-  "package": "TO92",
-  "pins": "CBE",
-  "hfe": 200,
-  "hfeRange": [110, 800],
-  "hfeGroups": { "A": [110, 220], "B": [200, 450] },
-  "pmax": 0.5,
-  "note": "General-purpose NPN, Ic max 100 mA"
+
+  "kind": "bjt",                // what the part is: a bipolar transistor. Keep as is.
+  "model": "bjt-ebers-moll",    // how the simulator computes it (see library/parts/models/). Optional: left out = default model.
+
+  "type": "npn",                // polarity: npn or pnp
+  "package": "TO92",            // physical package: TO92 or TO220 (library/parts/packages/)
+  "pins": "CBE",                // leg order from top to bottom as drawn: B, C and E in some order. Left to right seen from the flat side (TO-92) or the front (TO-220)
+
+  // Values of the model bjt-ebers-moll:
+  "hfe": 200,                   // typical DC current gain (20 to 1000), used by default
+  "hfeRange": [110, 800],       // optional: [min, max] gain from the datasheet; hfe must lie inside it
+  "hfeGroups": { "A": [110, 220], "B": [200, 450] },   // optional: gain groups from the datasheet; the inspector offers each one
+
+  "pmax": 0.5,                  // power in watts the part can dissipate without a heatsink (TO-92: 0.2 to 1.5, TO-220: 0.5 to 5)
+  "note": "General-purpose NPN, Ic max 100 mA"   // one-line English description shown in the inspector
+
+  // Optional extras: "order": 5 (position in lists), "reviewed": true (checked against the datasheet)
 }
