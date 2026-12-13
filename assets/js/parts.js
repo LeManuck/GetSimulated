@@ -45,5 +45,756 @@ const PARTDB = {
   }
 };
 
+// Part schema for the in-page import of user parts (userparts.js): definitions of kinds, models and packages, and the
+// catalog components as source data. Not used by the solver.
+const PARTSCHEMA = {
+ "kinds": {
+  "bjt": {
+   "kind": "bjt",
+   "title": "Bipolar junction transistor (NPN, PNP)",
+   "table": "transistors",
+   "shape": "object",
+   "keyQuote": true,
+   "idPattern": "^[A-Z0-9]{3,12}$",
+   "defaultModel": "bjt-ebers-moll",
+   "fields": {
+    "type": {
+     "required": true,
+     "enum": [
+      "npn",
+      "pnp"
+     ],
+     "doc": "Polarity of the transistor."
+    },
+    "package": {
+     "required": true,
+     "enum": "@packages",
+     "doc": "Physical package; one of the files in library/parts/packages/."
+    },
+    "pins": {
+     "required": true,
+     "pins": "BCE",
+     "doc": "Leg order from top to bottom as drawn, three letters B, C, E in some order. Equals left to right when the part is viewed from the flat side (TO-92) or the front (TO-220)."
+    },
+    "@model": true,
+    "pmax": {
+     "required": true,
+     "number": "@package.pmax",
+     "doc": "Maximum power in watts without a heatsink; the allowed range depends on the package."
+    },
+    "note": {
+     "required": true,
+     "text": {
+      "min": 8,
+      "max": 80
+     },
+     "doc": "One-line English description shown in the inspector. No quotes, links or markup."
+    },
+    "model": {
+     "meta": true,
+     "enum": "@models",
+     "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind."
+    },
+    "order": {
+     "meta": true,
+     "number": [
+      1,
+      1000
+     ],
+     "doc": "Optional sort position in lists; parts without it come last, sorted by code."
+    },
+    "reviewed": {
+     "boolean": true,
+     "doc": "true once the leg order and values were checked against the datasheet."
+    },
+    "proposed": {
+     "boolean": true,
+     "doc": "true on entries added by the proposal job until they are reviewed."
+    }
+   }
+  },
+  "capacitor": {
+   "kind": "capacitor",
+   "title": "Capacitor type",
+   "table": "capacitors",
+   "shape": "object",
+   "keyQuote": false,
+   "idPrefix": "cap-",
+   "idPattern": "^cap-[a-z]{2,12}$",
+   "defaultModel": "capacitor-ideal",
+   "fields": {
+    "name": {
+     "required": true,
+     "text": {
+      "min": 2,
+      "max": 24
+     },
+     "doc": "English type name shown in the inspector (translated through lang-id.js)."
+    },
+    "short": {
+     "required": true,
+     "text": {
+      "min": 2,
+      "max": 12
+     },
+     "doc": "Short name used in canvas labels."
+    },
+    "@model": true,
+    "model": {
+     "meta": true,
+     "enum": "@models",
+     "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind."
+    },
+    "order": {
+     "meta": true,
+     "number": [
+      1,
+      1000
+     ],
+     "doc": "Optional sort position in lists; the first type is the default one."
+    },
+    "reviewed": {
+     "boolean": true,
+     "doc": "true once the values were checked."
+    },
+    "proposed": {
+     "boolean": true,
+     "doc": "true on entries added by the proposal job until they are reviewed."
+    }
+   }
+  },
+  "diode": {
+   "kind": "diode",
+   "title": "Diode",
+   "table": "diodes",
+   "shape": "array",
+   "idAs": "code",
+   "idPattern": "^[A-Z0-9]{3,12}$",
+   "defaultModel": "diode-shockley",
+   "fields": {
+    "@model": true,
+    "model": {
+     "meta": true,
+     "enum": "@models",
+     "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind."
+    },
+    "order": {
+     "meta": true,
+     "number": [
+      1,
+      1000
+     ],
+     "doc": "Optional sort position in lists; the first diode is the default one."
+    },
+    "reviewed": {
+     "boolean": true,
+     "doc": "true once the value was checked against the datasheet."
+    },
+    "proposed": {
+     "boolean": true,
+     "doc": "true on entries added by the proposal job until they are reviewed."
+    }
+   }
+  },
+  "led": {
+   "kind": "led",
+   "title": "LED colour",
+   "table": "leds",
+   "shape": "array",
+   "idPrefix": "led-",
+   "idPattern": "^led-[a-z]{3,12}$",
+   "defaultModel": "led-shockley",
+   "fields": {
+    "name": {
+     "required": true,
+     "text": {
+      "min": 2,
+      "max": 20
+     },
+     "doc": "English colour name shown in the inspector (translated through lang-id.js)."
+    },
+    "@model": true,
+    "model": {
+     "meta": true,
+     "enum": "@models",
+     "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind."
+    },
+    "order": {
+     "meta": true,
+     "number": [
+      1,
+      1000
+     ],
+     "doc": "Optional sort position in lists; the first colour is the default one."
+    },
+    "reviewed": {
+     "boolean": true,
+     "doc": "true once the value was checked."
+    },
+    "proposed": {
+     "boolean": true,
+     "doc": "true on entries added by the proposal job until they are reviewed."
+    }
+   }
+  },
+  "mosfet": {
+   "kind": "mosfet",
+   "title": "MOSFET (N-channel, P-channel)",
+   "table": "transistors",
+   "shape": "object",
+   "keyQuote": true,
+   "idPattern": "^[A-Z0-9]{3,12}$",
+   "defaultModel": "mosfet-level1",
+   "fields": {
+    "type": {
+     "required": true,
+     "enum": [
+      "nmos",
+      "pmos"
+     ],
+     "doc": "Channel type."
+    },
+    "package": {
+     "required": true,
+     "enum": "@packages",
+     "doc": "Physical package; one of the files in library/parts/packages/."
+    },
+    "pins": {
+     "required": true,
+     "pins": "GDS",
+     "doc": "Leg order from top to bottom as drawn, three letters G, D, S in some order. Equals left to right when the part is viewed from the flat side (TO-92) or the front (TO-220)."
+    },
+    "@model": true,
+    "pmax": {
+     "required": true,
+     "number": "@package.pmax",
+     "doc": "Maximum power in watts without a heatsink; the allowed range depends on the package."
+    },
+    "note": {
+     "required": true,
+     "text": {
+      "min": 8,
+      "max": 80
+     },
+     "doc": "One-line English description shown in the inspector. No quotes, links or markup."
+    },
+    "model": {
+     "meta": true,
+     "enum": "@models",
+     "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind."
+    },
+    "order": {
+     "meta": true,
+     "number": [
+      1,
+      1000
+     ],
+     "doc": "Optional sort position in lists; parts without it come last, sorted by code."
+    },
+    "reviewed": {
+     "boolean": true,
+     "doc": "true once the leg order and values were checked against the datasheet."
+    },
+    "proposed": {
+     "boolean": true,
+     "doc": "true on entries added by the proposal job until they are reviewed."
+    }
+   }
+  }
+ },
+ "models": {
+  "bjt-ebers-moll": {
+   "model": "bjt-ebers-moll",
+   "title": "Bipolar transistor, Ebers-Moll",
+   "kinds": [
+    "bjt"
+   ],
+   "implementedIn": "assets/js/core.js: bjtEval() and the bipolar branch of step()",
+   "doc": "Large-signal Ebers-Moll model with a forward current gain that comes from the part. The gain can be the typical value, an end of the datasheet range or a datasheet gain group; the inspector lets the user choose.",
+   "fixed": {
+    "saturationCurrent": "1e-14 A",
+    "thermalVoltage": "25.85 mV",
+    "reverseBeta": 2
+   },
+   "fields": {
+    "hfe": {
+     "required": true,
+     "number": [
+      20,
+      1000
+     ],
+     "doc": "Typical DC current gain; the simulator uses it by default."
+    },
+    "hfeRange": {
+     "range": [
+      20,
+      2000
+     ],
+     "contains": "hfe",
+     "doc": "Optional [min, max] gain from the datasheet. The inspector offers the minimum and the maximum. hfe must lie inside it."
+    },
+    "hfeGroups": {
+     "groups": {
+      "max": 6,
+      "name": "^[A-Z0-9-]{1,6}$",
+      "range": [
+       20,
+       2000
+      ]
+     },
+     "doc": "Optional gain groups from the datasheet, for example { \"A\": [110, 220], \"B\": [200, 450] }. The inspector offers each group; the simulated gain is the middle of the range (geometric mean)."
+    }
+   }
+  },
+  "capacitor-ideal": {
+   "model": "capacitor-ideal",
+   "title": "Capacitor, ideal with working-voltage limit",
+   "kinds": [
+    "capacitor"
+   ],
+   "implementedIn": "assets/js/core.js: the capacitor branch of step(), pwr() and CAPV",
+   "doc": "Ideal capacitor (backward Euler). A polarized capacitor also has a reverse protection diode inside, so reversed voltage is clamped near -1 V and heats the part. Above the working voltage the part overheats and explodes. The capacitance itself is typed by the user in the inspector.",
+   "fixed": {
+    "esr": "none",
+    "reverseDiode": "about 1 V at 10 mA, polarized types only"
+   },
+   "fields": {
+    "polarized": {
+     "required": true,
+     "boolean": true,
+     "doc": "true for polarized types (pin 1 is plus); they get the reverse protection diode."
+    },
+    "vmax": {
+     "required": true,
+     "number": [
+      1,
+      1000
+     ],
+     "doc": "Maximum working voltage in volts."
+    }
+   }
+  },
+  "diode-shockley": {
+   "model": "diode-shockley",
+   "title": "Diode, Shockley equation",
+   "kinds": [
+    "diode"
+   ],
+   "implementedIn": "assets/js/core.js: the diode branch of step() and isat()",
+   "doc": "Shockley diode with the saturation current calibrated so that the forward voltage is vf at 10 mA. Reverse current is almost zero; there is no reverse breakdown.",
+   "fixed": {
+    "emissionTimesThermalVoltage": "51.7 mV",
+    "calibrationCurrent": "10 mA"
+   },
+   "fields": {
+    "vf": {
+     "required": true,
+     "number": [
+      0.1,
+      1.5
+     ],
+     "doc": "Typical forward voltage in volts at about 10 mA."
+    }
+   }
+  },
+  "led-shockley": {
+   "model": "led-shockley",
+   "title": "LED, Shockley equation with light",
+   "kinds": [
+    "led"
+   ],
+   "implementedIn": "assets/js/core.js: the diode branch of step(); the glow colour is chosen from vf in assets/js/app.js (LED())",
+   "doc": "Same equation as the diode model. The brightness follows the current (full at about 15 mA) and the colour of the glow follows vf (about 3 V and up is blue, 2.05 V green, 1.95 V yellow, below that red).",
+   "fixed": {
+    "emissionTimesThermalVoltage": "51.7 mV",
+    "calibrationCurrent": "10 mA"
+   },
+   "fields": {
+    "vf": {
+     "required": true,
+     "number": [
+      1,
+      4.5
+     ],
+     "doc": "Typical forward voltage in volts at about 10 mA."
+    }
+   }
+  },
+  "mosfet-level1": {
+   "model": "mosfet-level1",
+   "title": "MOSFET, level 1 (square law)",
+   "kinds": [
+    "mosfet"
+   ],
+   "implementedIn": "assets/js/core.js: fetEval() and the MOSFET branch of step()",
+   "doc": "Level 1 square-law model with channel-length modulation. Drain and source swap when the voltage is reversed. The gate draws no current.",
+   "fixed": {
+    "channelLengthModulation": 0.02,
+    "leakage": "1 nS drain to source"
+   },
+   "fields": {
+    "vth": {
+     "required": true,
+     "number": [
+      0.5,
+      6
+     ],
+     "doc": "Gate threshold voltage in volts, as a positive number (also for P-channel)."
+    },
+    "k": {
+     "required": true,
+     "number": [
+      0.001,
+      50
+     ],
+     "doc": "Square-law constant in A/V^2. Derive it from the datasheet on-resistance: k = 1 / (2 x Rds(on) x (Vgs - Vth))."
+    },
+    "vgmax": {
+     "required": true,
+     "number": [
+      8,
+      30
+     ],
+     "doc": "Maximum gate-source voltage in volts, as a positive number. Above it the gate insulator breaks down (the part overheats and explodes)."
+    }
+   }
+  }
+ },
+ "packages": {
+  "TO220": {
+   "package": "TO220",
+   "title": "TO-220 package with metal tab",
+   "pins": 3,
+   "pmax": [
+    0.5,
+    5
+   ],
+   "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+  },
+  "TO92": {
+   "package": "TO92",
+   "title": "TO-92 plastic package",
+   "pins": 3,
+   "pmax": [
+    0.2,
+    1.5
+   ],
+   "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+  }
+ },
+ "components": {
+  "1N4007": {
+   "kind": "diode",
+   "vf": 0.68,
+   "order": 2
+  },
+  "1N4148": {
+   "kind": "diode",
+   "vf": 0.72,
+   "order": 1
+  },
+  "1N5819": {
+   "kind": "diode",
+   "vf": 0.3,
+   "order": 3
+  },
+  "2N3904": {
+   "kind": "bjt",
+   "type": "npn",
+   "package": "TO92",
+   "pins": "EBC",
+   "hfe": 150,
+   "hfeRange": [
+    100,
+    300
+   ],
+   "pmax": 0.625,
+   "note": "General-purpose NPN, Ic max 200 mA",
+   "order": 1
+  },
+  "2N3906": {
+   "kind": "bjt",
+   "type": "pnp",
+   "package": "TO92",
+   "pins": "EBC",
+   "hfe": 120,
+   "hfeRange": [
+    100,
+    300
+   ],
+   "pmax": 0.625,
+   "note": "General-purpose PNP, Ic max 200 mA",
+   "order": 6
+  },
+  "2N7000": {
+   "kind": "mosfet",
+   "type": "nmos",
+   "package": "TO92",
+   "pins": "SGD",
+   "vth": 2.1,
+   "k": 0.0127,
+   "vgmax": 20,
+   "pmax": 0.4,
+   "note": "N-channel MOSFET, Id max 200 mA",
+   "order": 9
+  },
+  "BAT54": {
+   "kind": "diode",
+   "vf": 0.4,
+   "order": 4
+  },
+  "BC337": {
+   "kind": "bjt",
+   "type": "npn",
+   "package": "TO92",
+   "pins": "CBE",
+   "hfe": 250,
+   "hfeRange": [
+    100,
+    630
+   ],
+   "hfeGroups": {
+    "16": [
+     100,
+     250
+    ],
+    "25": [
+     160,
+     400
+    ],
+    "40": [
+     250,
+     630
+    ]
+   },
+   "pmax": 0.625,
+   "note": "NPN, Ic max 800 mA",
+   "order": 3
+  },
+  "BC547": {
+   "kind": "bjt",
+   "type": "npn",
+   "package": "TO92",
+   "pins": "CBE",
+   "hfe": 250,
+   "hfeRange": [
+    110,
+    800
+   ],
+   "hfeGroups": {
+    "A": [
+     110,
+     220
+    ],
+    "B": [
+     200,
+     450
+    ],
+    "C": [
+     420,
+     800
+    ]
+   },
+   "pmax": 0.5,
+   "note": "General-purpose NPN, Ic max 100 mA",
+   "order": 2
+  },
+  "BC548": {
+   "kind": "bjt",
+   "type": "npn",
+   "package": "TO92",
+   "pins": "CBE",
+   "hfe": 295,
+   "hfeRange": [
+    110,
+    800
+   ],
+   "hfeGroups": {
+    "A": [
+     110,
+     220
+    ],
+    "B": [
+     200,
+     450
+    ],
+    "C": [
+     420,
+     800
+    ]
+   },
+   "pmax": 0.5,
+   "note": "General-purpose NPN, Ic max 100 mA",
+   "reviewed": true
+  },
+  "BC557": {
+   "kind": "bjt",
+   "type": "pnp",
+   "package": "TO92",
+   "pins": "CBE",
+   "hfe": 250,
+   "hfeRange": [
+    125,
+    800
+   ],
+   "hfeGroups": {
+    "A": [
+     125,
+     250
+    ],
+    "B": [
+     220,
+     475
+    ],
+    "C": [
+     420,
+     800
+    ]
+   },
+   "pmax": 0.5,
+   "note": "General-purpose PNP, Ic max 100 mA",
+   "order": 7
+  },
+  "BS170": {
+   "kind": "mosfet",
+   "type": "nmos",
+   "package": "TO92",
+   "pins": "DGS",
+   "vth": 2.1,
+   "k": 0.0127,
+   "vgmax": 20,
+   "pmax": 0.83,
+   "note": "N-channel MOSFET, Id max 500 mA",
+   "order": 10
+  },
+  "IRF540N": {
+   "kind": "mosfet",
+   "type": "nmos",
+   "package": "TO220",
+   "pins": "GDS",
+   "vth": 3,
+   "k": 1.6,
+   "vgmax": 20,
+   "pmax": 2,
+   "note": "N-channel MOSFET, Id max 33 A",
+   "order": 12
+  },
+  "IRF9540N": {
+   "kind": "mosfet",
+   "type": "pmos",
+   "package": "TO220",
+   "pins": "GDS",
+   "vth": 3,
+   "k": 0.6,
+   "vgmax": 20,
+   "pmax": 2,
+   "note": "P-channel MOSFET, Id max 23 A",
+   "order": 13
+  },
+  "IRLZ44N": {
+   "kind": "mosfet",
+   "type": "nmos",
+   "package": "TO220",
+   "pins": "GDS",
+   "vth": 1.7,
+   "k": 6.9,
+   "vgmax": 16,
+   "pmax": 2,
+   "note": "Logic-level N-channel MOSFET, Id max 47 A",
+   "order": 11
+  },
+  "PN2222A": {
+   "kind": "bjt",
+   "type": "npn",
+   "package": "TO92",
+   "pins": "EBC",
+   "hfe": 200,
+   "hfeRange": [
+    100,
+    300
+   ],
+   "pmax": 0.625,
+   "note": "NPN, Ic max 600 mA",
+   "order": 4
+  },
+  "TIP31C": {
+   "kind": "bjt",
+   "type": "npn",
+   "package": "TO220",
+   "pins": "BCE",
+   "hfe": 50,
+   "pmax": 2,
+   "note": "Power NPN, Ic max 3 A (2 W without heatsink)",
+   "order": 5
+  },
+  "TIP32C": {
+   "kind": "bjt",
+   "type": "pnp",
+   "package": "TO220",
+   "pins": "BCE",
+   "hfe": 50,
+   "pmax": 2,
+   "note": "Power PNP, Ic max 3 A (2 W without heatsink)",
+   "order": 8
+  },
+  "cap-cer": {
+   "kind": "capacitor",
+   "name": "Ceramic",
+   "short": "Ceramic",
+   "polarized": false,
+   "vmax": 50,
+   "order": 2
+  },
+  "cap-elco": {
+   "kind": "capacitor",
+   "name": "Electrolytic",
+   "short": "Elco",
+   "polarized": true,
+   "vmax": 16,
+   "order": 1
+  },
+  "cap-film": {
+   "kind": "capacitor",
+   "name": "Film / Mylar",
+   "short": "Film",
+   "polarized": false,
+   "vmax": 63,
+   "order": 4
+  },
+  "cap-tan": {
+   "kind": "capacitor",
+   "name": "Tantalum",
+   "short": "Tantalum",
+   "polarized": true,
+   "vmax": 10,
+   "order": 3
+  },
+  "led-blue": {
+   "kind": "led",
+   "name": "Blue",
+   "vf": 3,
+   "order": 4
+  },
+  "led-green": {
+   "kind": "led",
+   "name": "Green",
+   "vf": 2.1,
+   "order": 3
+  },
+  "led-red": {
+   "kind": "led",
+   "name": "Red",
+   "vf": 1.8,
+   "order": 1
+  },
+  "led-yellow": {
+   "kind": "led",
+   "name": "Yellow",
+   "vf": 2,
+   "order": 2
+  }
+ }
+};
+
 // Node.js (headless tests) can require this file; in the browser it is a plain global.
 if (typeof module !== 'undefined' && module.exports) module.exports = PARTDB;
