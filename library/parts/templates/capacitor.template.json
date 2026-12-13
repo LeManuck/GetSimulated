@@ -1,9 +1,17 @@
 {
+  // HOW TO USE: copy this file into library/parts/components/ and rename it cap-<type> in lower case (for example cap-mica.json).
+  // Delete the line with "_id" and every comment you do not need. Comments (//) are allowed in catalog files.
   "_id": "cap-example",
-  "_help": "Copy this file to library/parts/components/cap-<type>.json (lower case type), delete the keys that start with an underscore and fill in the values. parts.js is regenerated automatically.",
-  "kind": "capacitor",
-  "name": "Example type",
-  "short": "Example",
-  "polarized": false,
-  "vmax": 50
+
+  "kind": "capacitor",          // what the part is: a capacitor type. Keep as is.
+  "model": "capacitor-ideal",   // how the simulator computes it (see library/parts/models/). Optional: left out = default model.
+
+  "name": "Example type",       // English type name shown in the inspector
+  "short": "Example",           // short name used in canvas labels
+
+  // Values of the model capacitor-ideal:
+  "polarized": false,           // true for electrolytic and tantalum types (pin 1 is plus); they get a reverse protection diode
+  "vmax": 50                    // maximum working voltage in volts; above it the part overheats and explodes
+
+  // Optional extras: "order": 5 (position in lists; the type with order 1 is the default), "reviewed": true
 }

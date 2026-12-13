@@ -1,0 +1,13 @@
+{
+  "model": "bjt-ebers-moll",
+  "title": "Bipolar transistor, Ebers-Moll",
+  "kinds": ["bjt"],
+  "implementedIn": "assets/js/core.js: bjtEval() and the bipolar branch of step()",
+  "doc": "Large-signal Ebers-Moll model with a forward current gain that comes from the part. The gain can be the typical value, an end of the datasheet range or a datasheet gain group; the inspector lets the user choose.",
+  "fixed": { "saturationCurrent": "1e-14 A", "thermalVoltage": "25.85 mV", "reverseBeta": 2 },
+  "fields": {
+    "hfe": { "required": true, "number": [20, 1000], "doc": "Typical DC current gain; the simulator uses it by default." },
+    "hfeRange": { "range": [20, 2000], "contains": "hfe", "doc": "Optional [min, max] gain from the datasheet. The inspector offers the minimum and the maximum. hfe must lie inside it." },
+    "hfeGroups": { "groups": { "max": 6, "name": "^[A-Z0-9-]{1,6}$", "range": [20, 2000] }, "doc": "Optional gain groups from the datasheet, for example { \"A\": [110, 220], \"B\": [200, 450] }. The inspector offers each group; the simulated gain is the middle of the range (geometric mean)." }
+  }
+}

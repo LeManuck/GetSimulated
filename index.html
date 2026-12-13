@@ -17,7 +17,7 @@
       </svg>
     </div>
     <div class="brand-info">
-      <span class="brand-name">GetSimulated <span class="badge-ver">v1.12</span></span>
+      <span class="brand-name">GetSimulated <span class="badge-ver"></span></span>
       <span class="brand-sub" data-i18n="Electronic Circuit Simulator">Electronic Circuit Simulator</span>
     </div>
   </div>
@@ -210,10 +210,11 @@
   </div>
 </div>
 
-<!-- Required load order: i18n -> language dictionary -> parts -> core (tables + solver) -> scope -> editor -> app (UI + boot).
+<!-- Required load order: i18n -> language dictionary -> version -> parts -> core (tables + solver) -> scope -> editor -> app (UI + boot).
      The circuit generator is loaded last. -->
 <script src="assets/js/i18n.js?v=20261206"></script>
 <script src="assets/js/lang-id.js?v=20261206"></script>
+<script src="assets/js/version.js?v=20261207"></script>
 <script src="assets/js/parts.js?v=20261206"></script>
 <script src="assets/js/core.js?v=20261206"></script>
 <script src="assets/js/scope.js?v=20261206"></script>

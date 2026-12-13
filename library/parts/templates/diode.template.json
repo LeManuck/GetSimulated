@@ -1,6 +1,13 @@
 {
+  // HOW TO USE: copy this file into library/parts/components/ and rename it after the diode code (for example 1N5408.json).
+  // Delete the line with "_id" and every comment you do not need. Comments (//) are allowed in catalog files.
   "_id": "1N9999",
-  "_help": "Copy this file to library/parts/components/<CODE>.json, name the file after the diode code, delete the keys that start with an underscore and fill in the value from the datasheet. parts.js is regenerated automatically.",
-  "kind": "diode",
-  "vf": 0.7
+
+  "kind": "diode",              // what the part is: a diode. Keep as is.
+  "model": "diode-shockley",    // how the simulator computes it (see library/parts/models/). Optional: left out = default model.
+
+  // Values of the model diode-shockley:
+  "vf": 0.7                     // typical forward voltage in volts at about 10 mA (0.1 to 1.5); Schottky diodes are around 0.3 to 0.4
+
+  // Optional extras: "order": 5 (position in lists; the diode with order 1 is the default), "reviewed": true
 }

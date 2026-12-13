@@ -5,15 +5,15 @@
   "shape": "object",
   "keyQuote": true,
   "idPattern": "^[A-Z0-9]{3,12}$",
+  "defaultModel": "mosfet-level1",
   "fields": {
     "type": { "required": true, "enum": ["nmos", "pmos"], "doc": "Channel type." },
     "package": { "required": true, "enum": "@packages", "doc": "Physical package; one of the files in library/parts/packages/." },
     "pins": { "required": true, "pins": "GDS", "doc": "Leg order from top to bottom as drawn, three letters G, D, S in some order. Equals left to right when the part is viewed from the flat side (TO-92) or the front (TO-220)." },
-    "vth": { "required": true, "number": [0.5, 6], "doc": "Gate threshold voltage in volts, as a positive number (also for P-channel)." },
-    "k": { "required": true, "number": [0.001, 50], "doc": "Square-law constant in A/V^2. Derive it from the datasheet on-resistance: k = 1 / (2 x Rds(on) x (Vgs - Vth))." },
-    "vgmax": { "required": true, "number": [8, 30], "doc": "Maximum gate-source voltage in volts, as a positive number." },
+    "@model": true,
     "pmax": { "required": true, "number": "@package.pmax", "doc": "Maximum power in watts without a heatsink; the allowed range depends on the package." },
     "note": { "required": true, "text": { "min": 8, "max": 80 }, "doc": "One-line English description shown in the inspector. No quotes, links or markup." },
+    "model": { "meta": true, "enum": "@models", "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind." },
     "order": { "meta": true, "number": [1, 1000], "doc": "Optional sort position in lists; parts without it come last, sorted by code." },
     "reviewed": { "boolean": true, "doc": "true once the leg order and values were checked against the datasheet." },
     "proposed": { "boolean": true, "doc": "true on entries added by the proposal job until they are reviewed." }

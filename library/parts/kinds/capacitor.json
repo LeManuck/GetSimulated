@@ -6,11 +6,12 @@
   "keyQuote": false,
   "idPrefix": "cap-",
   "idPattern": "^cap-[a-z]{2,12}$",
+  "defaultModel": "capacitor-ideal",
   "fields": {
     "name": { "required": true, "text": { "min": 2, "max": 24 }, "doc": "English type name shown in the inspector (translated through lang-id.js)." },
     "short": { "required": true, "text": { "min": 2, "max": 12 }, "doc": "Short name used in canvas labels." },
-    "polarized": { "required": true, "boolean": true, "doc": "true for polarized types (pin 1 is plus); they are simulated with a reverse protection diode." },
-    "vmax": { "required": true, "number": [1, 1000], "doc": "Maximum working voltage in volts." },
+    "@model": true,
+    "model": { "meta": true, "enum": "@models", "doc": "Which behaviour model the simulator uses (library/parts/models/). Optional: left out means the default model of the kind." },
     "order": { "meta": true, "number": [1, 1000], "doc": "Optional sort position in lists; the first type is the default one." },
     "reviewed": { "boolean": true, "doc": "true once the values were checked." },
     "proposed": { "boolean": true, "doc": "true on entries added by the proposal job until they are reviewed." }

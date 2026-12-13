@@ -1,0 +1,11 @@
+{
+  "model": "diode-shockley",
+  "title": "Diode, Shockley equation",
+  "kinds": ["diode"],
+  "implementedIn": "assets/js/core.js: the diode branch of step() and isat()",
+  "doc": "Shockley diode with the saturation current calibrated so that the forward voltage is vf at 10 mA. Reverse current is almost zero; there is no reverse breakdown.",
+  "fixed": { "emissionTimesThermalVoltage": "51.7 mV", "calibrationCurrent": "10 mA" },
+  "fields": {
+    "vf": { "required": true, "number": [0.1, 1.5], "doc": "Typical forward voltage in volts at about 10 mA." }
+  }
+}
