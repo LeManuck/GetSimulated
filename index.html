@@ -210,12 +210,15 @@
   </div>
 </div>
 
-<!-- Required load order: i18n -> language dictionary -> version -> parts -> core (tables + solver) -> scope -> editor -> app (UI + boot).
-     The circuit generator is loaded last. -->
+<!-- Required load order: i18n -> language dictionary -> version -> parts -> part check -> user parts -> core (tables + solver)
+     -> scope -> editor -> app (UI + boot). The circuit generator is loaded last. User parts must come before core.js,
+     because core.js builds its tables from PARTDB when it loads. -->
 <script src="assets/js/i18n.js?v=20261206"></script>
 <script src="assets/js/lang-id.js?v=20261206"></script>
-<script src="assets/js/version.js?v=20261207"></script>
-<script src="assets/js/parts.js?v=20261206"></script>
+<script src="assets/js/version.js?v=20261213"></script>
+<script src="assets/js/parts.js?v=20261213"></script>
+<script src="assets/js/partcheck.js?v=20261213"></script>
+<script src="assets/js/userparts.js?v=20261213"></script>
 <script src="assets/js/core.js?v=20261206"></script>
 <script src="assets/js/scope.js?v=20261206"></script>
 <script src="assets/js/editor.js?v=20261206"></script>
