@@ -1,6 +1,6 @@
 // GetSimulated part catalog: loads the JSON files in library/parts/, validates them against the kind and model
-// definitions and renders assets/js/parts.js (PARTDB). Shared by the build script, the CI check, the proposal job and the
-// review marker.
+// definitions and renders assets/js/parts.js (PARTDB and PARTSCHEMA). Shared by the build script, the CI check, the
+// proposal job and the review marker.
 //
 // library/parts/
 //   kinds/       what a kind of component is (package, pins, type, status flags) and which model it uses by default
@@ -10,35 +10,20 @@
 //   components/  one JSON file per component, named after its id (BC547.json, led-red.json, cap-elco.json)
 //   templates/   copy-ready, commented examples per kind; they are validated too, so they cannot go stale
 // Files may contain // comments (they are stripped before parsing).
+//
+// The validation rules live in assets/js/partcheck.js, which the browser loads too (the in-page import of user parts),
+// so that the build and the browser accept exactly the same files.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { LIB, ROOT } from '../store.js';
+
+const PartCheck = createRequire(import.meta.url)(path.join(ROOT, 'assets/js/partcheck.js'));
+export const { BAD_TEXT, parseJsonc, modelOf, fieldsOf, rangeIn, pinsIn, validateComponent, partEntry } = PartCheck;
+const { modelsOfKind } = PartCheck;
 
 export const DIR = path.join(LIB, 'parts');
 export const PARTS_JS = path.join(ROOT, 'assets/js/parts.js');
-// Characters and words that must not appear in text that is written into a source file
-export const BAD_TEXT = /https?:|www\.|[<>`'"\\]|ignore|instruction|prompt/i;
-
-// JSON with // line comments. A // inside a string is kept.
-export function parseJsonc(text) {
-  let out = '', inStr = false, esc = false;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    if (inStr) {
-      out += ch;
-      if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false;
-      continue;
-    }
-    if (ch === '"') { inStr = true; out += ch; continue; }
-    if (ch === '/' && text[i + 1] === '/') {
-      while (i < text.length && text[i] !== '\n') i++;
-      out += '\n';
-      continue;
-    }
-    out += ch;
-  }
-  return JSON.parse(out);
-}
 
 function readDir(sub, suffix, errors) {
   const dir = path.join(DIR, sub), out = {};
@@ -64,94 +49,6 @@ export function loadCatalog() {
     templates: readDir('templates', '.template.json', errors),
     errors,
   };
-}
-
-// ---------- kinds, models and fields ----------
-const modelsOfKind = (cat, kind) => Object.values(cat.models).filter(m => Array.isArray(m.kinds) && m.kinds.includes(kind)).map(m => m.model);
-
-// The model a component uses: its own "model" or the default of its kind
-export const modelOf = (cat, comp) => cat.models[comp.model ?? cat.kinds[comp.kind]?.defaultModel];
-
-// Fields of a component = the fields of its kind with the fields of its model spliced in at the "@model" position
-export function fieldsOf(kind, model) {
-  const out = {};
-  for (const [name, spec] of Object.entries(kind.fields || {})) {
-    if (name === '@model') Object.assign(out, model?.fields || {});
-    else out[name] = spec;
-  }
-  return out;
-}
-
-// ---------- validation ----------
-const within = (v, [a, b]) => typeof v === 'number' && Number.isFinite(v) && v >= a && v <= b;
-export const rangeIn = (r, bounds) => Array.isArray(r) && r.length === 2 && within(r[0], bounds) && within(r[1], bounds) && r[0] <= r[1];
-export const pinsIn = (pins, letters) => typeof pins === 'string' && pins.length === 3 && [...pins].sort().join('') === [...letters].sort().join('');
-
-// Returns a message when the value is wrong, otherwise null
-function checkField(spec, v, comp, cat) {
-  if (spec.boolean) return typeof v === 'boolean' ? null : 'must be true or false';
-  if (spec.enum) {
-    const list = spec.enum === '@packages' ? Object.keys(cat.packages) : spec.enum === '@models' ? modelsOfKind(cat, comp.kind) : spec.enum;
-    return list.includes(v) ? null : `must be one of ${list.join(', ')}`;
-  }
-  if (spec.pins) return pinsIn(v, spec.pins) ? null : `must be three letters, a permutation of ${spec.pins}`;
-  if (spec.number) {
-    const range = spec.number === '@package.pmax' ? cat.packages[comp.package]?.pmax : spec.number;
-    if (!range) return 'cannot be checked because the package is unknown';
-    return within(v, range) ? null : `must be a number between ${range[0]} and ${range[1]}`;
-  }
-  if (spec.range) {
-    if (!rangeIn(v, spec.range)) return `must be [min, max] with ${spec.range[0]} <= min <= max <= ${spec.range[1]}`;
-    const c = spec.contains ? comp[spec.contains] : undefined;
-    if (typeof c === 'number' && (c < v[0] * 0.99 || c > v[1] * 1.01)) return `${spec.contains} must lie inside the range`;
-    return null;
-  }
-  if (spec.groups) {
-    const g = spec.groups;
-    if (!v || typeof v !== 'object' || Array.isArray(v)) return 'must be an object of [min, max] pairs';
-    const keys = Object.keys(v);
-    if (!keys.length || keys.length > g.max) return `must hold 1 to ${g.max} groups`;
-    const re = new RegExp(g.name);
-    for (const k of keys) {
-      if (!re.test(k)) return `invalid group name "${k}"`;
-      if (!rangeIn(v[k], g.range)) return `group ${k} must be [min, max] within ${g.range.join(' to ')}`;
-    }
-    return null;
-  }
-  if (spec.text) {
-    const t = spec.text;
-    return typeof v === 'string' && v.length >= t.min && v.length <= t.max && !BAD_TEXT.test(v)
-      ? null : `must be ${t.min} to ${t.max} characters without quotes, links or markup`;
-  }
-  return null;
-}
-
-// Returns a list of problems (empty when the component is valid)
-export function validateComponent(id, comp, cat) {
-  if (!comp || typeof comp !== 'object' || Array.isArray(comp)) return ['not a JSON object'];
-  const kind = cat.kinds[comp.kind];
-  if (!kind || !kind.fields) return [`unknown kind "${comp.kind}"`];
-  const modelId = comp.model ?? kind.defaultModel;
-  const model = cat.models[modelId];
-  if (!model || !modelsOfKind(cat, comp.kind).includes(modelId)) {
-    return [`unknown model "${modelId}" for kind ${comp.kind} (available: ${modelsOfKind(cat, comp.kind).join(', ') || 'none'})`];
-  }
-  const fields = fieldsOf(kind, model);
-  const p = [];
-  if (!new RegExp(kind.idPattern).test(id)) p.push(`id "${id}" does not match ${kind.idPattern}`);
-  for (const key of Object.keys(comp)) {
-    if (key !== 'kind' && !key.startsWith('_') && !(key in fields)) p.push(`unknown field "${key}" for kind ${comp.kind} with model ${modelId}`);
-  }
-  for (const [name, spec] of Object.entries(fields)) {
-    const v = comp[name];
-    if (v === undefined) {
-      if (spec.required) p.push(`missing field "${name}"`);
-      continue;
-    }
-    const bad = checkField(spec, v, comp, cat);
-    if (bad) p.push(`${name}: ${bad}`);
-  }
-  return p;
 }
 
 // Returns a list of error messages for the whole catalog (empty when everything is valid)
@@ -231,6 +128,20 @@ function val(v) {
 
 const byOrder = (a, b) => (a[1].order ?? 1e6) - (b[1].order ?? 1e6) || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
+// The kind, model and package definitions and the catalog components as data, for the in-page import of user parts
+// (userparts.js uses it with partcheck.js to validate a file and to offer the existing parts as a starting point).
+// PARTDB above is derived from the same files; build.js checks that PartCheck.partEntry agrees with it.
+function schemaBlock(cat) {
+  const data = { kinds: cat.kinds, models: cat.models, packages: cat.packages, components: cat.components };
+  return [
+    '',
+    '// Part schema for the in-page import of user parts (userparts.js): definitions of kinds, models and packages, and the',
+    '// catalog components as source data. Not used by the solver.',
+    `const PARTSCHEMA = ${JSON.stringify(data, null, 1)};`,
+    '',
+  ].join('\n');
+}
+
 // The model is written to PARTDB only when a component chose one other than the default of its kind (so the simulator
 // can switch on it); otherwise the output stays as small as before.
 export function renderPartsJs(cat) {
@@ -249,5 +160,5 @@ export function renderPartsJs(cat) {
     const [open, close] = isArray ? ['[', ']'] : ['{', '}'];
     return lines.length ? `  ${table}: ${open}\n${lines.join(',\n')}\n  ${close}` : `  ${table}: ${open}${close}`;
   });
-  return `${HEADER.join('\n')}\nconst PARTDB = {\n  schema: 1,\n\n${sections.join(',\n\n')}\n};\n${FOOTER}`;
+  return `${HEADER.join('\n')}\nconst PARTDB = {\n  schema: 1,\n\n${sections.join(',\n\n')}\n};\n${schemaBlock(cat)}${FOOTER}`;
 }
