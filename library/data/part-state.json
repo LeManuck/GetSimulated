@@ -13,6 +13,11 @@
       "status": "rejected",
       "date": "2026-12-07",
       "reason": "pin order disagrees (CBE vs EBC)"
+    },
+    "BC639": {
+      "status": "rejected",
+      "date": "2026-12-14",
+      "reason": "pin order disagrees (CBE vs EBC)"
     }
   }
 }
