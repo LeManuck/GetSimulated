@@ -83,6 +83,18 @@
     "en:Potentiometer": {
       "last": "2026-12-12T04:52:09.935Z",
       "facts": 10
+    },
+    "en:Electrolytic capacitor": {
+      "last": "2026-12-14T05:09:13.156Z",
+      "facts": 12
+    },
+    "en:Ceramic capacitor": {
+      "last": "2026-12-14T05:09:13.156Z",
+      "facts": 12
+    },
+    "en:Tantalum capacitor": {
+      "last": "2026-12-14T05:09:13.156Z",
+      "facts": 12
     }
   }
 }
