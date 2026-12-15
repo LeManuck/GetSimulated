@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-14T05:09:13.156Z",
+  "generated": "2026-12-15T04:59:52.140Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 249,
+    "facts": 275,
     "byStatus": {
-      "unverified": 249
+      "unverified": 275
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -2044,6 +2044,140 @@
       ]
     },
     {
+      "id": "fea38c9c9048",
+      "component": "photoresistor",
+      "kind": "safety",
+      "claim": "CdS and CdSe photoresistors are restricted in Europe due to cadmium RoHS ban",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "f28d5b557667",
+      "component": "photoresistor",
+      "kind": "type",
+      "claim": "CdS cells are inexpensive and common in consumer devices",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "54df62c18b7d",
+      "component": "photoresistor",
+      "kind": "type",
+      "claim": "Ge:Cu photoconductors are used for far‑infrared astronomy",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "d4b95c7a7ad7",
+      "component": "photoresistor",
+      "kind": "limit",
+      "claim": "in bright light resistance can drop to a few hundred ohms",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "54199fa68417",
+      "component": "photoresistor",
+      "kind": "limit",
+      "claim": "in darkness resistance can reach several megaohms",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "226ec7e55a76",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "latency from light to dark can be up to one second",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "31b74e154ff7",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "latency of about 10 ms to lower resistance when light appears",
+      "quantity": {
+        "value": 10,
+        "unit": "ms"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "4fe51b2164ff",
+      "component": "photoresistor",
+      "kind": "type",
+      "claim": "PbS and InSb LDRs are used for mid‑infrared detection",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "6b7542d55d86",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "resistance falls as light intensity rises",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
+      "id": "3e37c6133a43",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "sensitivity varies with ambient temperature",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ]
+    },
+    {
       "id": "b13f7b7a82fa",
       "component": "potentiometer",
       "kind": "wiring",
@@ -3031,6 +3165,214 @@
         {
           "title": "Tantalum capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "d9f34c1d8951",
+      "component": "thermistor",
+      "kind": "type",
+      "claim": "Negative-temperature-coefficient thermistors exhibit a decrease in resistance as temperature increases.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "1274ee5ba8af",
+      "component": "thermistor",
+      "kind": "property",
+      "claim": "NTC thermistors can achieve accuracies over wide temperature ranges such as plus or minus 0.1 degrees Celsius.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "de0eab0dcc60",
+      "component": "thermistor",
+      "kind": "type",
+      "claim": "Positive-temperature-coefficient thermistors exhibit an increase in resistance as temperature increases.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "235cebd7e08f",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "The B parameter equation models NTC thermistor resistance as a function of temperature using a characteristic constant B.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "afc12472b89c",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "The first-order linear approximation of resistance change is delta R equals k times delta T.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "e15e6b630ffe",
+      "component": "thermistor",
+      "kind": "limit",
+      "claim": "The operational temperature range of a thermistor is typically between -100 and 300 degrees Celsius.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "70487999c636",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "The Steinhart-Hart equation is a third-order approximation relating absolute temperature and resistance using parameters a, b, and c.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "f1becac5b76c",
+      "component": "thermistor",
+      "kind": "limit",
+      "claim": "The typical operating temperature range of a thermistor spans from -55 degrees Celsius to +150 degrees Celsius.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ]
+    },
+    {
+      "id": "3efd2e453477",
+      "component": "transformer",
+      "kind": "type",
+      "claim": "Ideal transformer is linear, lossless, and perfectly coupled.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "5de90cf01750",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Low leakage inductance improves voltage regulation; increased leakage limits short‑circuit current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "9a08b2af4c5d",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Primary current creates magnetic flux that induces voltage in the secondary coil.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "553a6bfef3f3",
+      "component": "transformer",
+      "kind": "formula",
+      "claim": "Primary load impedance equals turns ratio squared times secondary load impedance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "a6971a3de4e2",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Transfers energy between circuits without a direct metal connection.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "92498ab77b9f",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Used to step up or step down AC voltage levels.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "7126d587d010",
+      "component": "transformer",
+      "kind": "formula",
+      "claim": "Voltage ratio equals turns ratio.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ]
+    },
+    {
+      "id": "e48f55322ab6",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Windings have resistance and inductance; leakage flux causes leakage inductance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
         }
       ]
     },
