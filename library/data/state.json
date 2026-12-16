@@ -107,6 +107,18 @@
     "en:Transformer": {
       "last": "2026-12-15T04:59:52.140Z",
       "facts": 8
+    },
+    "en:Relay": {
+      "last": "2026-12-16T14:34:30.755Z",
+      "facts": 8
+    },
+    "en:Pull-up resistor": {
+      "last": "2026-12-16T14:34:30.755Z",
+      "facts": 11
+    },
+    "en:H-bridge": {
+      "last": "2026-12-16T14:34:30.755Z",
+      "facts": 9
     }
   }
 }
