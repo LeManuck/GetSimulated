@@ -1,0 +1,102 @@
+# Public part submissions: a "Submit a part" issue (.github/ISSUE_TEMPLATE/part-request.yml) is checked with the same rules
+# as the simulator, tested in the solver, and added to the catalog automatically as a PROPOSED part (not yet checked against a
+# datasheet). The issue is then closed with a comment. A problem is posted as a comment and the issue stays open: editing the
+# issue checks it again.
+#
+# The issue text is untrusted. It reaches the script only through an environment variable and is parsed as data, never run.
+# Commits made with GITHUB_TOKEN do not start other workflows, so the deploy is started explicitly.
+# Needs the repository setting Actions > General > Workflow permissions > Read and write permissions.
+name: Part submissions
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: part-submissions
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.event.issue.state == 'open' && github.event.issue.pull_request == null && startsWith(github.event.issue.title, '[Part]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Read the submission
+        id: submit
+        working-directory: library
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          DAILY_LIMIT: '10'
+          REPLY_FILE: ${{ runner.temp }}/reply.md
+        run: node src/parts/submit.js
+
+      - name: Build and check the catalog
+        id: verify
+        if: steps.submit.outputs.accepted != ''
+        continue-on-error: true
+        working-directory: library
+        shell: bash
+        run: |
+          { node src/catalog/build.js && node src/catalog/build.js --check && node src/parts/check.js; } 2>&1 | tee "$RUNNER_TEMP/verify.log"
+
+      - name: Publish
+        id: publish
+        if: steps.submit.outputs.accepted != '' && steps.verify.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODES: ${{ steps.submit.outputs.accepted }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/js/parts.js library/parts/components library/data/submissions.json
+          git commit -m "feat(parts): add $CODES from issue #$NUMBER (proposed)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
+
+      - name: Comment and close (added)
+        if: steps.publish.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/reply.md"
+          gh issue close "$NUMBER" --reason completed
+
+      - name: Comment (checks failed)
+        if: steps.submit.outputs.accepted != '' && steps.verify.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          {
+            echo "The automatic checks failed, so nothing was added. Fix the part file and edit this issue to try again; a maintainer can also read the workflow log."
+            echo
+            echo '```'
+            tail -n 25 "$RUNNER_TEMP/verify.log" | sed 's/```/\x27\x27\x27/g'
+            echo '```'
+          } > "$RUNNER_TEMP/failed.md"
+          gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/failed.md"
+
+      - name: Comment (not accepted)
+        if: steps.submit.outcome == 'success' && steps.submit.outputs.accepted == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/reply.md"
