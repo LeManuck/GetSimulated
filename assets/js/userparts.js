@@ -10,11 +10,14 @@
 //   - the catalog wins: an id that exists in the catalog is refused (and skipped if the catalog gets it later)
 //   - "reviewed" and "proposed" are dropped: nothing imported counts as checked against a datasheet
 //   - only the validated fields reach PARTDB; other "_" keys are dropped except a short "_source"
+// "Send to catalog" opens the GitHub issue form with the part file filled in; the workflow part-submissions.yml checks it
+// again and adds it to the public catalog automatically (as a proposed part).
 // Load order: parts.js -> partcheck.js -> userparts.js -> core.js.
 const UserParts = (() => {
   if (typeof PARTSCHEMA === 'undefined' || typeof PartCheck === 'undefined' || typeof document === 'undefined') return null;
 
-  const KEY = 'getsim-userparts', MAX_PARTS = 100, MAX_FILE = 100000;
+  const REPO = 'https://github.com/LeManuck/GetSimulated';
+  const KEY = 'getsim-userparts', MAX_PARTS = 100, MAX_FILE = 100000, MAX_URL = 7000;
   const cat = { kinds: PARTSCHEMA.kinds, models: PARTSCHEMA.models, packages: PARTSCHEMA.packages };
   const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
@@ -32,6 +35,9 @@ const UserParts = (() => {
       'My parts': 'Komponen saya',
       'No parts imported yet.': 'Belum ada komponen yang diimpor.',
       'Remove': 'Hapus',
+      'Send to catalog': 'Kirim ke katalog',
+      'Opens a GitHub issue with the part file filled in. Needs a GitHub account. A valid part is added to the public catalog automatically, as a proposed part.': 'Membuka isu GitHub dengan file komponen sudah terisi. Perlu akun GitHub. Komponen yang valid ditambahkan otomatis ke katalog publik sebagai komponen usulan.',
+      'This part is too long to send from here. Copy its file into the issue form yourself.': 'Komponen ini terlalu panjang untuk dikirim dari sini. Salin filenya ke formulir isu sendiri.',
       'Reload now': 'Muat ulang sekarang',
       'Added {n} part(s). Reload the page to use them (save your circuit first).': 'Ditambahkan {n} komponen. Muat ulang halaman untuk memakainya (simpan rangkaian dulu).',
       'Removed. Reload the page to apply (save your circuit first).': 'Dihapus. Muat ulang halaman untuk menerapkan (simpan rangkaian dulu).',
@@ -164,6 +170,10 @@ const UserParts = (() => {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
+  // The GitHub issue form with the part file filled in (field id part_file in .github/ISSUE_TEMPLATE/part-request.yml)
+  const submitUrl = (id, comp) => `${REPO}/issues/new?template=part-request.yml&title=${encodeURIComponent('[Part] ' + id)}` +
+    `&part_file=${encodeURIComponent(JSON.stringify(Object.assign({ _id: id }, comp), null, 2))}`;
+
   // ---------- dialog ----------
   const el = (tag, attrs, ...kids) => {
     const e = document.createElement(tag);
@@ -198,15 +208,24 @@ const UserParts = (() => {
   const close = () => { modal.hidden = true; };
   const reloadBtn = () => el('button', { class: 'pri', onclick: () => location.reload() }, loc('Reload now'));
 
+  function send(id) {
+    const comp = read()[id];
+    if (!comp) return;
+    const url = submitUrl(id, comp);
+    if (url.length > MAX_URL) { outBox.replaceChildren(); note(outBox, 'up-err', loc('This part is too long to send from here. Copy its file into the issue form yourself.')); return; }
+    window.open(url, '_blank', 'noopener');
+  }
+
   function renderList() {
     listBox.replaceChildren();
     const all = read(), ids = Object.keys(all);
     if (!ids.length) { listBox.append(el('div', { class: 'up-note' }, loc('No parts imported yet.'))); return; }
     for (const id of ids) {
-      const c = all[id], k = c && cat.kinds[c.kind];
+      const c = all[id], k = c && cat.kinds[c.kind], bad = skipped.includes(id);
       listBox.append(el('div', { class: 'up-row' },
         el('b', {}, id),
-        el('small', {}, (k ? loc(k.title) : '') + (skipped.includes(id) ? ' · ' + loc('not loaded') : '')),
+        el('small', {}, (k ? loc(k.title) : '') + (bad ? ' · ' + loc('not loaded') : '')),
+        bad ? null : el('button', { onclick: () => send(id) }, loc('Send to catalog')),
         el('button', { onclick: () => remove(id) }, loc('Remove'))));
     }
   }
@@ -275,7 +294,8 @@ const UserParts = (() => {
           el('div', { class: 'up-sec', style: 'border-bottom:none' },
             el('h4', {}, loc('My parts')),
             listBox,
-            el('div', { class: 'up-note' }, loc('Parts are stored in this browser only. Imported parts have not been checked against a datasheet.'))))));
+            el('div', { class: 'up-note' }, loc('Parts are stored in this browser only. Imported parts have not been checked against a datasheet.')),
+            el('div', { class: 'up-note' }, loc('Opens a GitHub issue with the part file filled in. Needs a GitHub account. A valid part is added to the public catalog automatically, as a proposed part.'))))));
     // Typing in the dialog must not trigger the editor shortcuts (R rotates, Space pauses, Delete deletes)
     modal.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') close(); });
     modal.addEventListener('click', e => { if (e.target === modal) close(); });

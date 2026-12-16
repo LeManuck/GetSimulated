@@ -1,0 +1,25 @@
+name: Submit a part
+description: Add a component to the public catalog by pasting a part file (.gspart)
+title: "[Part] "
+labels: ["part-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste the content of a part file. The easiest way is the **Send to catalog** button in the simulator's *Parts library*, which opens this form with the file already filled in.
+
+        A workflow checks the file with the same rules as the simulator. If it is valid and the solver tests pass, the part is added to the catalog automatically, marked as **proposed** (not yet checked against a datasheet), and this issue is closed. If not, the problems are posted here: edit this issue and it is checked again.
+  - type: textarea
+    id: part_file
+    attributes:
+      label: Part file (.gspart)
+      description: JSON with the part code in "_id". See library/parts/IMPORT.md for the format.
+      placeholder: |
+        {
+          "_id": "BC639",
+          "kind": "bjt",
+          "type": "npn",
+          ...
+        }
+    validations:
+      required: true
