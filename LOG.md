@@ -2,10 +2,68 @@
 
 > **REQUIRED:** every time the repository is reviewed OR changed (code, documents, configuration),
 > add a new entry at the **very top** of this log, directly below this rule, newest first.
-> Format: date, what was done, files touched, notes and issues. Name the version when a release changes what users see
-> (the version lives in `assets/js/version.js`).
+> Format: date, what was done, files touched, notes and issues.
+>
+> **Versions:** the version lives in `assets/js/version.js` (`APP_VERSION`, shown as the badge in the header) and follows
+> semantic versioning: **minor** (1.x.0) for a feature users can see, **patch** (1.x.y) for a fix, **major** (x.0.0) for a
+> change that breaks saved circuits or parts. Every release that changes what users see bumps `APP_VERSION` **and** has its
+> entry here, with the version in the heading (`## DATE: vX.Y.Z, title`) and a new row in the releases table below.
+> Changes without a visible effect (documents, tooling, workflows) and data-only changes (parts added or marked as
+> reviewed, knowledge refresh) have no version.
 > Entries for parts marked as reviewed are written automatically by `.github/workflows/part-reviewed.yml`.
 > Entries before 2026-12-01 are in [LOG-ARCHIVE.md](LOG-ARCHIVE.md).
+
+### Releases
+
+| Version | Date | What changed for users |
+|---|---|---|
+| 1.15.0 | 2026-12-16 | **Send to catalog**: a part from the Parts library can be submitted to the public catalog through a GitHub issue; valid parts are added automatically as proposed |
+| 1.14.0 | 2026-12-13 | **Parts library**: import your own components from `.gspart` files (or paste), get a commented blank file or a copy of a catalog part, use them like catalog parts |
+| 1.13.0 | 2026-12-06 | Header badge shows the real version; covers everything since 1.12.0: English source and localisation, circuit generator, hFE gain choices, part catalog and behaviour models |
+
+---
+
+## 2026-12-16: Log format: version rule and releases table
+**Changes** (`LOG.md`)
+- The rule at the top now says how versions work: when to bump `APP_VERSION` (minor, patch, major), that the version goes in the entry heading, and that data-only and tooling changes carry no version.
+- New **Releases** table with one row per version, newest first. It starts at 1.13.0; earlier versions are not listed (the badge was stuck at v1.12 before that).
+- Added the missing entries for v1.14.0 and v1.15.0 below.
+
+**Notes**
+- Nothing checks automatically that a feature bumps the version or that the log names it. A CI step that compares `APP_VERSION` with the newest versioned log entry could enforce the second half.
+
+---
+
+## 2026-12-16: v1.15.0, send parts to the public catalog (PR #11)
+**Changes** (new: `.github/ISSUE_TEMPLATE/part-request.yml`, `.github/workflows/part-submissions.yml`, `library/src/parts/submit.js`; changed: `assets/js/userparts.js`, `assets/js/version.js`, `library/parts/IMPORT.md`)
+- **Send to catalog.** Each part in *My parts* has a button that opens the GitHub issue form *Submit a part* with the part file already filled in (a GitHub account is needed).
+- **Automatic handling.** `part-submissions.yml` runs when such an issue is opened or edited (title starts with `[Part]`). `submit.js` reads the issue text only as data (through an environment variable, never run), validates it with the same rules as the simulator (`partcheck.js`) and writes the component with `proposed: true` and a `_source` (issue number and author). The workflow then rebuilds the catalog, runs `build.js --check` and the solver checks (`check.js`), commits to `main`, starts the deploy and closes the issue with a comment. A problem is posted as a comment and the issue stays open; editing the issue checks it again.
+- **Safety limits.** At most 5 parts per issue and 10 submitted parts per day for the whole repository (`library/data/submissions.json`). `reviewed` and `proposed` set by the sender are dropped; a code already in the catalog is refused. Text from the submission is quoted in a code block in comments, so it cannot become a link or a mention.
+- **Docs:** `library/parts/IMPORT.md` describes the flow and the limits.
+
+**Notes**
+- Needs the repository setting Actions > General > Workflow permissions > Read and write permissions. The label `part-request` is optional; the workflow filters on the title.
+- Not yet exercised end to end: the workflow can only run once it is on `main`. CI at merge time covered syntax and the catalog, not `submit.js` or the workflow.
+- Submitted parts are published without a person looking at them, so they are marked `proposed` (not checked against a datasheet) until a maintainer marks them `reviewed`.
+- Adding a part this way is a data change and does not bump the version.
+
+---
+
+## 2026-12-13: v1.14.0, Parts library: import `.gspart` files (PR #10)
+**Changes** (new: `assets/js/partcheck.js`, `assets/js/userparts.js`, `library/parts/IMPORT.md`; changed: `library/src/catalog/catalog.js`, `library/src/catalog/build.js`, `assets/js/parts.js` (generated), `index.html`, `assets/js/version.js`)
+- **Parts library dialog.** A header button opens a dialog to import a part file (choose a file or paste text), check it and add it. The part is stored in this browser (`localStorage`) and used like a catalog part after a reload. The dialog also gives a commented blank file per kind (built from the kind definition, so it is always current) and an editable copy of any catalog part, and lists the imported parts with a remove button.
+- **File format `.gspart`:** the same JSON as a file in `library/parts/components/`, with the part code in `"_id"` and `//` comments allowed; a file may hold several parts.
+- **One set of rules.** The validation moved out of `catalog.js` into `assets/js/partcheck.js`, which the build scripts and the browser both use, so both accept exactly the same files. `catalog.js` imports it and keeps its exports. `partEntry()` builds the `PARTDB` entry of a component; `build.js` now fails when it disagrees with the generated `parts.js` for any catalog component.
+- **`parts.js`** also carries `PARTSCHEMA` (kinds, models, packages and the catalog components as data), generated by `catalog.js`.
+- **Rules for imported parts:** the catalog wins (a code that exists in the catalog is refused, and skipped if the catalog gets it later); `reviewed` and `proposed` are dropped, so nothing imported counts as checked against a datasheet; only validated fields reach `PARTDB`. Typing in the dialog does not trigger the editor shortcuts. Indonesian texts are registered from `userparts.js` into `I18N.id`.
+- **Load order in `index.html`:** `parts.js`, `partcheck.js`, `userparts.js`, then `core.js`, because `core.js` builds its tables from `PARTDB` when it loads.
+
+**Verification**
+- CI passed on the pull request, including the new `build.js` check; the catalog-build workflow regenerated `parts.js` without trouble. The dialog was tried in the browser by the maintainer after the deploy; no problems were reported.
+
+**Notes**
+- Imported parts are private to one browser. The page has to be reloaded after adding or removing a part, because the lookup tables are built at load; save the circuit first.
+- A part still uses the drawing of its package (`TO92`, `TO220`). Pictures per part, packages as data, new kinds of component and SPICE models are not done.
 
 ---
 
@@ -180,8 +238,9 @@
 ---
 
 ## Known limitations (current)
-- Transistor leg orders and parameters in the catalog were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job stay `proposed` until their review box is ticked in the pull request.
+- Transistor leg orders and parameters in the catalog were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job or submitted through the Parts library stay `proposed` until a maintainer checks them against a datasheet and marks them `reviewed`.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
-- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages.
+- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, but a part still uses the drawing of its package.
+- Imported parts live in one browser only and need a page reload; submitted parts are published automatically without a person looking at them (see the v1.15.0 entry for the limits).
