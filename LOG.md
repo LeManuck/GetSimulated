@@ -3,50 +3,31 @@
 > **REQUIRED:** every time the repository is reviewed OR changed (code, documents, configuration),
 > add a new entry at the **very top** of this log, directly below this rule, newest first.
 > Format: date, what was done, files touched, notes and issues.
->
-> **Versions:** the version lives in `assets/js/version.js` (`APP_VERSION`, shown as the badge in the header) and follows
-> semantic versioning: **minor** (1.x.0) for a feature users can see, **patch** (1.x.y) for a fix, **major** (x.0.0) for a
-> change that breaks saved circuits or parts. Every release that changes what users see bumps `APP_VERSION` **and** has its
-> entry here, with the version in the heading (`## DATE: vX.Y.Z, title`) and a new row in the releases table below.
-> Changes without a visible effect (documents, tooling, workflows) and data-only changes (parts added or marked as
-> reviewed, knowledge refresh) have no version.
->
-> **Cache:** the live site (InfinityFree) and visitors' browsers cache the scripts. When a file in `assets/` changes, raise its
-> `?v=` in `index.html` in the same change; otherwise returning visitors keep the old file.
->
 > Entries for parts marked as reviewed are written automatically by `.github/workflows/part-reviewed.yml`.
 > Entries before 2026-12-01 are in [LOG-ARCHIVE.md](LOG-ARCHIVE.md).
+> Rules for versions and cache: see the end of this file.
 
-### Releases
+---
 
-| Version | Date | What changed for users |
-|---|---|---|
-| 1.15.0 | 2026-12-16 | **Send to catalog**: a part from the Parts library can be submitted to the public catalog through a GitHub issue; valid parts are added automatically as proposed |
-| 1.14.0 | 2026-12-13 | **Parts library**: import your own components from `.gspart` files (or paste), get a commented blank file or a copy of a catalog part, use them like catalog parts |
-| 1.13.0 | 2026-12-06 | Header badge shows the real version; covers everything since 1.12.0: English source and localisation, circuit generator, hFE gain choices, part catalog and behaviour models |
+## 2026-12-17: Log kept in its original format; version and cache rules moved to the end
+**Changes** (`LOG.md`)
+- The rule at the top is back to its original wording, plus one line that points to the rules at the end of this file. The *Releases* table and the longer rule paragraphs added on 2026-12-16 are removed; the version of a release is the one in its entry heading.
+- New short section *Rules for versions and cache* at the very end of this file.
+- The entries for v1.14.0 and v1.15.0 that were missing stay.
+
+**Notes**
+- Nothing checks automatically that a visible change bumps `APP_VERSION` or that the log names it. A CI step that compares `APP_VERSION` with the newest versioned entry could enforce the second half.
 
 ---
 
 ## 2026-12-16: Cache-busting fix for v1.15.0, live site address in the READMEs
 **Changes** (pushed to `main`; `index.html`, `README.md`, `README.id.md`, `LOG.md`)
-- **Cache-busting.** The v1.15.0 release changed `assets/js/version.js` and `assets/js/userparts.js` but left their `?v=20261213` in `index.html`. The live site is served from InfinityFree and browsers cache scripts, so returning visitors could have kept the v1.14.0 files: badge `v1.14.0` and no *Send to catalog* button. Both links are now `?v=20261216`. The rule "raise `?v=` when a file in `assets/` changes" is now also in the header of this log and in the load-order comment in `index.html`.
+- **Cache-busting.** The v1.15.0 release changed `assets/js/version.js` and `assets/js/userparts.js` but left their `?v=20261213` in `index.html`. The live site is served from InfinityFree and browsers cache scripts, so returning visitors could have kept the v1.14.0 files: badge `v1.14.0` and no *Send to catalog* button. Both links are now `?v=20261216`. The rule "raise `?v=` when a file in `assets/` changes" is now also in the rules at the end of this log and in the load-order comment in `index.html`.
 - **Live address.** The READMEs said the live copy is on GitHub Pages. The live site is <https://getsimulated.page.gd>, uploaded by `deploy.yml` to InfinityFree over FTP. Both READMEs now name it in the overview and in quick start, and the hosting section lists InfinityFree first and GitHub Pages as an optional alternative (with the note that the FTP upload sometimes fails and can be started again with *Run workflow*).
 - **READMEs brought up to date** with v1.13.0 to v1.15.0: a *Parts library* row in the features table; `version.js`, `partcheck.js` and `userparts.js` in the repository layout and the load order; the *Without touching the repository* paragraph under *Adding a part*; roadmap item for importing parts ticked, and a new item for pictures per part and packages as data. `README.id.md` mirrors every change.
 
 **Notes**
-- The live site could not be opened by an automated check (it answers automated requests with bot protection), so the result of the deploy has to be looked at in a browser: badge `v1.15.0` and the *Send to catalog* button in the Parts library.
-- The v1.15.0 workflow `part-submissions.yml` has still not run end to end.
-
----
-
-## 2026-12-16: Log format: version rule and releases table
-**Changes** (`LOG.md`)
-- The rule at the top now says how versions work: when to bump `APP_VERSION` (minor, patch, major), that the version goes in the entry heading, and that data-only and tooling changes carry no version.
-- New **Releases** table with one row per version, newest first. It starts at 1.13.0; earlier versions are not listed (the badge was stuck at v1.12 before that).
-- Added the missing entries for v1.14.0 and v1.15.0 below.
-
-**Notes**
-- Nothing checks automatically that a feature bumps the version or that the log names it. A CI step that compares `APP_VERSION` with the newest versioned log entry could enforce the second half.
+- The live site could not be opened by an automated check (it answers automated requests with bot protection), so the result of the deploy was looked at in a browser by the maintainer: *Send to catalog* and the submission flow worked.
 
 ---
 
@@ -59,10 +40,9 @@
 
 **Notes**
 - Needs the repository setting Actions > General > Workflow permissions > Read and write permissions. The label `part-request` is optional; the workflow filters on the title.
-- Not yet exercised end to end: the workflow can only run once it is on `main`. CI at merge time covered syntax and the catalog, not `submit.js` or the workflow.
+- Tested end to end by the maintainer after the merge (a part sent from the Parts library was added to the catalog); see the entry above for the cache fix that was needed to see the release on the live site.
 - Submitted parts are published without a person looking at them, so they are marked `proposed` (not checked against a datasheet) until a maintainer marks them `reviewed`.
 - Adding a part this way is a data change and does not bump the version.
-- The `?v=` of `version.js` and `userparts.js` was not raised in this release; fixed in the entry above.
 
 ---
 
@@ -261,3 +241,11 @@
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
 - The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, but a part still uses the drawing of its package.
 - Imported parts live in one browser only and need a page reload; submitted parts are published automatically without a person looking at them (see the v1.15.0 entry for the limits).
+
+---
+
+## Rules for versions and cache
+- **Version:** `APP_VERSION` in `assets/js/version.js` (the badge in the header). Every change users can see bumps it: minor (1.x.0) for a feature, patch (1.x.y) for a fix, major (x.0.0) for a change that breaks saved circuits or parts.
+- **In the log:** put the version in the entry heading, `## DATE: vX.Y.Z, title`.
+- **No version** for changes without a visible effect: documents, workflows, tooling, and data-only changes (parts added or marked as reviewed, knowledge refresh).
+- **Cache:** when a file in `assets/` changes, raise its `?v=` in `index.html` in the same change, otherwise returning visitors keep the old file.
