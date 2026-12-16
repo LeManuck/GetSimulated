@@ -10,6 +10,10 @@
 > entry here, with the version in the heading (`## DATE: vX.Y.Z, title`) and a new row in the releases table below.
 > Changes without a visible effect (documents, tooling, workflows) and data-only changes (parts added or marked as
 > reviewed, knowledge refresh) have no version.
+>
+> **Cache:** the live site (InfinityFree) and visitors' browsers cache the scripts. When a file in `assets/` changes, raise its
+> `?v=` in `index.html` in the same change; otherwise returning visitors keep the old file.
+>
 > Entries for parts marked as reviewed are written automatically by `.github/workflows/part-reviewed.yml`.
 > Entries before 2026-12-01 are in [LOG-ARCHIVE.md](LOG-ARCHIVE.md).
 
@@ -20,6 +24,18 @@
 | 1.15.0 | 2026-12-16 | **Send to catalog**: a part from the Parts library can be submitted to the public catalog through a GitHub issue; valid parts are added automatically as proposed |
 | 1.14.0 | 2026-12-13 | **Parts library**: import your own components from `.gspart` files (or paste), get a commented blank file or a copy of a catalog part, use them like catalog parts |
 | 1.13.0 | 2026-12-06 | Header badge shows the real version; covers everything since 1.12.0: English source and localisation, circuit generator, hFE gain choices, part catalog and behaviour models |
+
+---
+
+## 2026-12-16: Cache-busting fix for v1.15.0, live site address in the READMEs
+**Changes** (pushed to `main`; `index.html`, `README.md`, `README.id.md`, `LOG.md`)
+- **Cache-busting.** The v1.15.0 release changed `assets/js/version.js` and `assets/js/userparts.js` but left their `?v=20261213` in `index.html`. The live site is served from InfinityFree and browsers cache scripts, so returning visitors could have kept the v1.14.0 files: badge `v1.14.0` and no *Send to catalog* button. Both links are now `?v=20261216`. The rule "raise `?v=` when a file in `assets/` changes" is now also in the header of this log and in the load-order comment in `index.html`.
+- **Live address.** The READMEs said the live copy is on GitHub Pages. The live site is <https://getsimulated.page.gd>, uploaded by `deploy.yml` to InfinityFree over FTP. Both READMEs now name it in the overview and in quick start, and the hosting section lists InfinityFree first and GitHub Pages as an optional alternative (with the note that the FTP upload sometimes fails and can be started again with *Run workflow*).
+- **READMEs brought up to date** with v1.13.0 to v1.15.0: a *Parts library* row in the features table; `version.js`, `partcheck.js` and `userparts.js` in the repository layout and the load order; the *Without touching the repository* paragraph under *Adding a part*; roadmap item for importing parts ticked, and a new item for pictures per part and packages as data. `README.id.md` mirrors every change.
+
+**Notes**
+- The live site could not be opened by an automated check (it answers automated requests with bot protection), so the result of the deploy has to be looked at in a browser: badge `v1.15.0` and the *Send to catalog* button in the Parts library.
+- The v1.15.0 workflow `part-submissions.yml` has still not run end to end.
 
 ---
 
@@ -46,6 +62,7 @@
 - Not yet exercised end to end: the workflow can only run once it is on `main`. CI at merge time covered syntax and the catalog, not `submit.js` or the workflow.
 - Submitted parts are published without a person looking at them, so they are marked `proposed` (not checked against a datasheet) until a maintainer marks them `reviewed`.
 - Adding a part this way is a data change and does not bump the version.
+- The `?v=` of `version.js` and `userparts.js` was not raised in this release; fixed in the entry above.
 
 ---
 
