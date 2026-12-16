@@ -23,7 +23,7 @@
 GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript with **no dependencies and no server-side code**. Everything, including the solver, runs in the visitor's browser on desktop and mobile. Place parts, wire them up, watch voltages and currents on the oscilloscope, and see what happens when a circuit is wrong: components heat up and **explode**.
 
 > [!NOTE]
-> A live copy is published with GitHub Pages: <https://lemanuck.github.io/GetSimulated/>. You can also just open `index.html` locally.
+> The live site is <https://getsimulated.page.gd>, deployed automatically from `main` over FTP (see [Hosting and deploy](#-development)). You can also just open `index.html` locally.
 
 ---
 
@@ -33,6 +33,7 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 |---|---|
 | 🧲 **Simulation** | Modified Nodal Analysis, backward Euler transient simulation, Newton-Raphson for diodes, LEDs, BJTs and MOSFETs. |
 | 🔌 **Parts** | Battery, AC source, resistor, capacitor (4 types), inductor, LED (4 colours), diode (4 codes), switch, GND and **14 real transistor codes** with correct leg order and package. Every part is a JSON file in an editable [part catalog](library/parts/README.md). |
+| 📥 **Parts library** | Import your own parts from `.gspart` files in the browser, start from a commented blank file or a copy of a catalog part, and send a part to the public catalog with one button (needs a GitHub account). See [`library/parts/IMPORT.md`](library/parts/IMPORT.md). |
 | 🔥 **Heat and failure** | Every part has a temperature. Short circuits, an LED without a resistor, reversed polarized capacitors or an over-voltage make parts overheat and explode, with flash, sparks and smoke. |
 | 🪛 **Editor** | Drag from a pin to wire, automatic routing, bendable wires, T junctions, rotate, undo/redo, zoom and pan, save/load in the browser. |
 | 📈 **Oscilloscope** | 10 × 8 divisions, Volt/div and Time/div, Auto/Normal/Single trigger, edge and level, Y position, Autoset, Vpp/Max/Min/frequency readout. |
@@ -44,7 +45,7 @@ GetSimulated is a web-based circuit simulator: static HTML, CSS and JavaScript w
 
 ## 🚀 Quick start
 
-1. Open the [live demo](https://lemanuck.github.io/GetSimulated/), or download the repository and open `index.html` (keep the `assets/` folder next to it).
+1. Open the [live site](https://getsimulated.page.gd), or download the repository and open `index.html` (keep the `assets/` folder next to it).
 2. Press **Pick Parts**, choose a component and click the canvas to place it.
 3. **Press and drag from a pin** (the blue dot at the end of a part) to another pin to connect a wire.
 4. Select a part to see its voltage, current, power and temperature. Press **Reset Simulation** after fixing a failed circuit.
@@ -89,7 +90,7 @@ Leg order is listed from top to bottom in the picture (= left to right seen from
 
 Different leg orders are deliberate: 2N3904 (E-B-C) and BC547 (C-B-E) are both NPN TO-92 with opposite collector legs; 2N7000 (S-G-D) and BS170 (D-G-S) are both N-MOSFET TO-92 with drain and source swapped. Wire by pin name, not by position.
 
-Parts added later by the proposal job (see below) carry `"proposed": true` in their file until someone checks them against a datasheet, and are not listed in this table.
+Parts added later by the proposal job or submitted through the Parts library (see below) carry `"proposed": true` in their file until someone checks them against a datasheet, and are not listed in this table.
 
 </details>
 
@@ -135,7 +136,10 @@ index.html               page markup
 assets/css/style.css     styles
 assets/js/i18n.js        localisation helper: loc(), applyI18n(), active language
 assets/js/lang-id.js     Indonesian dictionary (English strings are the source text)
+assets/js/version.js     APP_VERSION and the header badge
 assets/js/parts.js       part data for the simulator (GENERATED from library/parts/, do not edit by hand)
+assets/js/partcheck.js   part validation rules, shared by the build scripts and the browser
+assets/js/userparts.js   Parts library dialog: imports user parts into the browser, sends parts to the catalog
 assets/js/core.js        component tables, state, wire routing, MNA solver, transistor models, thermal model
 assets/js/scope.js       digital oscilloscope
 assets/js/editor.js      canvas interaction, undo/redo, save/load, keyboard
@@ -143,18 +147,20 @@ assets/js/app.js         toolbar, Pick Parts, inspector, drawing, effects, main 
 assets/js/generator.js   circuit generator: design formulas (also usable from Node)
 assets/js/gen-ui.js      circuit generator dialog
 assets/knowledge/        generated knowledge pack (data, not used by the simulator yet)
-library/parts/           the part catalog: kinds, packages, templates and one JSON file per component
-library/                 headless solver harness, experiment lab, scheduled data update, part proposals
-.github/workflows/       CI, catalog build, scheduled data update, part proposals, FTP deploy
+library/parts/           the part catalog: kinds, models, packages, templates and one JSON file per component
+library/                 headless solver harness, experiment lab, scheduled data update, part proposals and submissions
+.github/workflows/       CI, catalog build, scheduled data update, part proposals and submissions, FTP deploy
 ```
 
-Load order: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
+Load order: `i18n.js`, `lang-id.js`, `version.js`, `parts.js`, `partcheck.js`, `userparts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
 
 </details>
 
 ### Adding a part
 
 Parts of an existing kind (bipolar transistor, MOSFET, diode, LED colour, capacitor type) are plain JSON files in [`library/parts/components/`](library/parts/components/), one file per part. To add one, copy the matching template from [`library/parts/templates/`](library/parts/templates/), name the new file after the part code, fill in the datasheet values and commit; this works in the GitHub web editor, even on a phone. A workflow validates the file, regenerates `assets/js/parts.js` and redeploys, and tells you what to fix if a value is out of range. Field reference and rules: [`library/parts/README.md`](library/parts/README.md).
+
+**Without touching the repository:** the *Parts library* button in the header imports a part file (`.gspart`) into your browser, and *Send to catalog* submits it as a GitHub issue; a valid part is added to the public catalog automatically, marked as proposed. Format and flow: [`library/parts/IMPORT.md`](library/parts/IMPORT.md).
 
 A new *kind* of component (for example a JFET or a voltage regulator IC) or a new package still needs solver and drawing code, because a kind defines behaviour, not only numbers.
 
@@ -178,11 +184,11 @@ More about the experiment lab, the scheduled data update and part proposals: [`l
 <details>
 <summary><b>Hosting and deploy</b></summary>
 
-**GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / root. The address is usually `https://<account>.github.io/GetSimulated/`.
+**InfinityFree (the live site, automatic):** every push to `main` runs `.github/workflows/deploy.yml`, which uploads `index.html` and `assets/` to `htdocs` over FTP; the site is served at <https://getsimulated.page.gd>. One-time setup: note the FTP details in the InfinityFree panel (Accounts → Manage → FTP Details) and add the repository secrets `FTP_SERVER` (the FTP hostname, not the site domain), `FTP_USERNAME` and `FTP_PASSWORD`. `README*.md`, `LOG.md`, `library/` and `.github/` are not uploaded. The upload sometimes fails briefly; the workflow retries once, and **Run workflow** in the Actions tab starts it again.
 
-**InfinityFree (automatic):** every push to `main` runs `.github/workflows/deploy.yml`, which uploads `index.html` and `assets/` to `htdocs` over FTP. One-time setup: note the FTP details in the InfinityFree panel (Accounts → Manage → FTP Details) and add the repository secrets `FTP_SERVER` (the FTP hostname, not the site domain), `FTP_USERNAME` and `FTP_PASSWORD`. `README*.md`, `LOG.md`, `library/` and `.github/` are not uploaded.
+**GitHub Pages (optional alternative):** Settings → Pages → *Deploy from a branch* → `main` / root. The address is usually `https://<account>.github.io/GetSimulated/`.
 
-**Cache:** the CSS and JS links in `index.html` carry a `?v=...` parameter. Change it whenever a file in `assets/` changes so browsers fetch the new version.
+**Cache:** the CSS and JS links in `index.html` carry a `?v=...` parameter. Raise it for every file in `assets/` that changes, in the same change, so returning visitors fetch the new version instead of a cached one.
 
 </details>
 
@@ -194,7 +200,8 @@ Ideas, not promises:
 
 - [ ] Verify transistor leg orders and parameters against datasheets and mark parts as reviewed
 - [ ] Component kinds defined as data (IC regulators, op-amps) with a macro model in the solver
-- [ ] Import a user-made part library file in the browser
+- [x] Import a user-made part in the browser (Parts library, v1.14.0) and send it to the public catalog (v1.15.0)
+- [ ] Pictures per part and packages defined as data, so a new package needs no drawing code
 - [ ] More generator patterns and more part codes
 - [ ] Reverse breakdown for LEDs and diodes, Early effect, MOSFET body diode
 - [ ] Use the knowledge pack inside the simulator

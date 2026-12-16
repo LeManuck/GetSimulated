@@ -23,7 +23,7 @@
 GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript statis **tanpa dependensi dan tanpa kode sisi server**. Semuanya, termasuk solver, berjalan di browser pengunjung, di desktop maupun ponsel. Pasang komponen, sambungkan kabel, lihat tegangan dan arus di osiloskop, dan lihat apa yang terjadi bila rangkaian salah: komponen memanas lalu **meledak**.
 
 > [!NOTE]
-> Salinan live tersedia lewat GitHub Pages: <https://lemanuck.github.io/GetSimulated/>. Kamu juga bisa langsung membuka `index.html` di komputer.
+> Situs live ada di <https://getsimulated.page.gd>, di-deploy otomatis dari `main` lewat FTP (lihat [Hosting dan deploy](#-pengembangan)). Kamu juga bisa langsung membuka `index.html` di komputer.
 
 ---
 
@@ -33,6 +33,7 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 |---|---|
 | 🧲 **Simulasi** | Modified Nodal Analysis, simulasi transien backward Euler, Newton-Raphson untuk dioda, LED, BJT, dan MOSFET. |
 | 🔌 **Komponen** | Baterai, sumber AC, resistor, kapasitor (4 tipe), induktor, LED (4 warna), dioda (4 kode), saklar, GND, dan **14 kode transistor nyata** dengan urutan kaki dan kemasan yang benar. Setiap komponen adalah file JSON di [katalog komponen](library/parts/README.md) yang mudah diedit. |
+| 📥 **Pustaka komponen** | Impor komponen buatan sendiri dari file `.gspart` di browser, mulai dari file kosong berkomentar atau salinan komponen katalog, dan kirim komponen ke katalog publik dengan satu tombol (perlu akun GitHub). Lihat [`library/parts/IMPORT.md`](library/parts/IMPORT.md). |
 | 🔥 **Panas dan kerusakan** | Setiap komponen punya suhu. Korsleting, LED tanpa resistor, kapasitor berkutub terbalik, atau tegangan berlebih membuat komponen panas lalu meledak, lengkap dengan kilatan, percikan, dan asap. |
 | 🪛 **Editor** | Seret dari pin untuk menyambung kabel, rute otomatis, kabel bisa ditekuk, sambungan T, putar, undo/redo, zoom dan geser, simpan/muat di browser. |
 | 📈 **Osiloskop** | 10 × 8 div, Volt/div dan Time/div, pemicu Auto/Normal/Single, tepi dan level, posisi Y, Autoset, hasil ukur Vpp/Max/Min/frekuensi. |
@@ -44,7 +45,7 @@ GetSimulated adalah simulator rangkaian berbasis web: HTML, CSS, dan JavaScript 
 
 ## 🚀 Mulai cepat
 
-1. Buka [demo live](https://lemanuck.github.io/GetSimulated/), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
+1. Buka [situs live](https://getsimulated.page.gd), atau unduh repositori ini lalu buka `index.html` (folder `assets/` harus berada di sebelahnya).
 2. Tekan **Pick Parts**, pilih komponen, lalu klik kanvas untuk menaruhnya.
 3. **Tekan dan seret dari pin** (titik biru di ujung komponen) ke pin lain untuk menyambung kabel.
 4. Pilih komponen untuk melihat tegangan, arus, daya, dan suhunya. Tekan **Reset Simulasi** setelah memperbaiki rangkaian yang rusak.
@@ -89,7 +90,7 @@ Urutan kaki ditulis dari atas ke bawah pada gambar (= kiri ke kanan dilihat dari
 
 Urutan kaki yang berbeda itu disengaja: 2N3904 (E-B-C) dan BC547 (C-B-E) sama-sama NPN TO-92 tetapi kaki kolektornya berlawanan; 2N7000 (S-G-D) dan BS170 (D-G-S) sama-sama MOSFET N TO-92 dengan drain dan source terbalik. Sambungkan kabel berdasarkan nama pin, bukan posisi.
 
-Komponen yang ditambahkan belakangan oleh job proposal (lihat di bawah) membawa `"proposed": true` di filenya sampai ada yang mengeceknya dengan lembar data, dan tidak ada di tabel ini.
+Komponen yang ditambahkan belakangan oleh job proposal atau dikirim lewat Pustaka komponen (lihat di bawah) membawa `"proposed": true` di filenya sampai ada yang mengeceknya dengan lembar data, dan tidak ada di tabel ini.
 
 </details>
 
@@ -135,7 +136,10 @@ index.html               kerangka halaman
 assets/css/style.css     gaya tampilan
 assets/js/i18n.js        pembantu lokalisasi: loc(), applyI18n(), bahasa aktif
 assets/js/lang-id.js     kamus bahasa Indonesia (string English adalah teks sumber)
+assets/js/version.js     APP_VERSION dan lencana versi di header
 assets/js/parts.js       data komponen untuk simulator (DIHASILKAN dari library/parts/, jangan diedit manual)
+assets/js/partcheck.js   aturan validasi komponen, dipakai skrip build dan browser
+assets/js/userparts.js   jendela Pustaka komponen: mengimpor komponen pengguna ke browser, mengirim komponen ke katalog
 assets/js/core.js        tabel komponen, state, rute kabel, solver MNA, model transistor, model panas
 assets/js/scope.js       osiloskop digital
 assets/js/editor.js      interaksi kanvas, undo/redo, simpan/muat, keyboard
@@ -143,18 +147,20 @@ assets/js/app.js         toolbar, Pick Parts, inspektor, gambar, efek, loop utam
 assets/js/generator.js   pembuat rangkaian: rumus desain (bisa juga dipakai dari Node)
 assets/js/gen-ui.js      jendela pembuat rangkaian
 assets/knowledge/        knowledge pack hasil generate (data, belum dipakai simulator)
-library/parts/           katalog komponen: jenis, kemasan, template, dan satu file JSON per komponen
-library/                 harness solver headless, lab eksperimen, pembaruan data terjadwal, proposal komponen
-.github/workflows/       CI, build katalog, pembaruan data terjadwal, proposal komponen, deploy FTP
+library/parts/           katalog komponen: jenis, model, kemasan, template, dan satu file JSON per komponen
+library/                 harness solver headless, lab eksperimen, pembaruan data terjadwal, proposal dan kiriman komponen
+.github/workflows/       CI, build katalog, pembaruan data terjadwal, proposal dan kiriman komponen, deploy FTP
 ```
 
-Urutan muat: `i18n.js`, `lang-id.js`, `parts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
+Urutan muat: `i18n.js`, `lang-id.js`, `version.js`, `parts.js`, `partcheck.js`, `userparts.js`, `core.js`, `scope.js`, `editor.js`, `app.js`, `generator.js`, `gen-ui.js`.
 
 </details>
 
 ### Menambah komponen
 
 Komponen dari jenis yang sudah ada (transistor bipolar, MOSFET, dioda, warna LED, tipe kapasitor) adalah file JSON biasa di [`library/parts/components/`](library/parts/components/), satu file per komponen. Untuk menambah, salin template yang sesuai dari [`library/parts/templates/`](library/parts/templates/), beri nama file sesuai kode komponen, isi nilai dari lembar data, lalu commit; ini bisa dilakukan di editor web GitHub, bahkan lewat ponsel. Sebuah workflow memvalidasi file itu, membuat ulang `assets/js/parts.js`, dan men-deploy ulang, serta memberi tahu apa yang perlu diperbaiki bila ada nilai di luar batas. Acuan field dan aturan: [`library/parts/README.md`](library/parts/README.md).
+
+**Tanpa menyentuh repositori:** tombol *Pustaka komponen* di header mengimpor file komponen (`.gspart`) ke browsermu, dan *Kirim ke katalog* mengirimnya sebagai isu GitHub; komponen yang valid ditambahkan otomatis ke katalog publik, ditandai sebagai proposed. Format dan alurnya: [`library/parts/IMPORT.md`](library/parts/IMPORT.md).
 
 *Jenis* komponen baru (misalnya JFET atau IC regulator tegangan) atau kemasan baru tetap butuh kode solver dan gambar, karena sebuah jenis menentukan perilaku, bukan hanya angka.
 
@@ -178,11 +184,11 @@ Tentang lab eksperimen, pembaruan data terjadwal, dan proposal komponen: [`libra
 <details>
 <summary><b>Hosting dan deploy</b></summary>
 
-**GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / root. Alamatnya biasanya `https://<akun>.github.io/GetSimulated/`.
+**InfinityFree (situs live, otomatis):** setiap push ke `main` menjalankan `.github/workflows/deploy.yml` yang meng-upload `index.html` dan `assets/` ke `htdocs` lewat FTP; situsnya disajikan di <https://getsimulated.page.gd>. Pengaturan satu kali: catat detail FTP di panel InfinityFree (Accounts → Manage → FTP Details) lalu tambahkan secret repositori `FTP_SERVER` (hostname FTP, bukan domain situs), `FTP_USERNAME`, dan `FTP_PASSWORD`. `README*.md`, `LOG.md`, `library/`, dan `.github/` tidak diupload. Upload kadang gagal sebentar; workflow mencoba ulang sekali, dan **Run workflow** di tab Actions menjalankannya lagi.
 
-**InfinityFree (otomatis):** setiap push ke `main` menjalankan `.github/workflows/deploy.yml` yang meng-upload `index.html` dan `assets/` ke `htdocs` lewat FTP. Pengaturan satu kali: catat detail FTP di panel InfinityFree (Accounts → Manage → FTP Details) lalu tambahkan secret repositori `FTP_SERVER` (hostname FTP, bukan domain situs), `FTP_USERNAME`, dan `FTP_PASSWORD`. `README*.md`, `LOG.md`, `library/`, dan `.github/` tidak diupload.
+**GitHub Pages (alternatif, opsional):** Settings → Pages → *Deploy from a branch* → `main` / root. Alamatnya biasanya `https://<akun>.github.io/GetSimulated/`.
 
-**Cache:** link CSS dan JS di `index.html` memakai parameter `?v=...`. Ubah nilainya setiap kali file di `assets/` berubah agar browser mengambil versi baru.
+**Cache:** link CSS dan JS di `index.html` memakai parameter `?v=...`. Naikkan nilainya untuk setiap file di `assets/` yang berubah, dalam perubahan yang sama, agar pengunjung yang kembali mengambil versi baru dan bukan versi dari cache.
 
 </details>
 
@@ -194,7 +200,8 @@ Ide, bukan janji:
 
 - [ ] Verifikasi urutan kaki dan parameter transistor terhadap lembar data, lalu tandai komponen sebagai reviewed
 - [ ] Jenis komponen yang didefinisikan sebagai data (IC regulator, op-amp) dengan model makro di solver
-- [ ] Impor file library komponen buatan pengguna di browser
+- [x] Impor komponen buatan pengguna di browser (Pustaka komponen, v1.14.0) dan kirim ke katalog publik (v1.15.0)
+- [ ] Gambar per komponen dan kemasan sebagai data, supaya kemasan baru tidak butuh kode gambar
 - [ ] Lebih banyak pola pembuat rangkaian dan kode komponen
 - [ ] Tembus balik LED dan dioda, efek Early, dioda bodi MOSFET
 - [ ] Memakai knowledge pack di dalam simulator
