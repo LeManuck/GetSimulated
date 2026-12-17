@@ -45,8 +45,8 @@ const PARTDB = {
   }
 };
 
-// Part schema for the in-page import of user parts (userparts.js): definitions of kinds, models and packages, and the
-// catalog components as source data. Not used by the solver.
+// Part schema for the in-page import of user parts (userparts.js) and the package pictures (pictures.js): definitions of
+// kinds, models and packages, and the catalog components as source data. Not used by the solver.
 const PARTSCHEMA = {
  "kinds": {
   "bjt": {
@@ -89,6 +89,10 @@ const PARTSCHEMA = {
       "max": 80
      },
      "doc": "One-line English description shown in the inspector. No quotes, links or markup."
+    },
+    "drawing": {
+     "drawing": true,
+     "doc": "Optional picture for the Picture view: a list of drawing steps (legs, box, circle, text) that replaces the picture of the package. See library/parts/IMPORT.md."
     },
     "model": {
      "meta": true,
@@ -277,6 +281,10 @@ const PARTSCHEMA = {
       "max": 80
      },
      "doc": "One-line English description shown in the inspector. No quotes, links or markup."
+    },
+    "drawing": {
+     "drawing": true,
+     "doc": "Optional picture for the Picture view: a list of drawing steps (legs, box, circle, text) that replaces the picture of the package. See library/parts/IMPORT.md."
     },
     "model": {
      "meta": true,
@@ -469,7 +477,72 @@ const PARTSCHEMA = {
     0.5,
     5
    ],
-   "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+   "note": "pmax is the allowed range in watts for a part without a heatsink. The picture is the drawing below; a part can replace it with its own drawing.",
+   "drawing": [
+    {
+     "op": "legs",
+     "to": 44,
+     "color": "#b6bcc8",
+     "width": 2.6
+    },
+    {
+     "op": "box",
+     "x": 84,
+     "y": -36,
+     "w": 18,
+     "h": 72,
+     "r": [
+      0,
+      7,
+      7,
+      0
+     ],
+     "fill": "#b6bcc8"
+    },
+    {
+     "op": "circle",
+     "x": 95,
+     "y": 0,
+     "r": 4.5,
+     "fill": "#4b5563"
+    },
+    {
+     "op": "box",
+     "x": 40,
+     "y": -36,
+     "w": 46,
+     "h": 72,
+     "r": [
+      3,
+      0,
+      0,
+      3
+     ],
+     "fill": "#23262d"
+    },
+    {
+     "op": "box",
+     "x": 40,
+     "y": -36,
+     "w": 5,
+     "h": 72,
+     "r": [
+      3,
+      0,
+      0,
+      3
+     ],
+     "fill": "rgba(255,255,255,.1)"
+    },
+    {
+     "op": "text",
+     "x": 63,
+     "y": 0,
+     "size": 8,
+     "fill": "#cbd5e1",
+     "text": "@code"
+    }
+   ]
   },
   "TO92": {
    "package": "TO92",
@@ -479,7 +552,51 @@ const PARTSCHEMA = {
     0.2,
     1.5
    ],
-   "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+   "note": "pmax is the allowed range in watts for a part without a heatsink. The picture is the drawing below; a part can replace it with its own drawing.",
+   "drawing": [
+    {
+     "op": "legs",
+     "to": 36,
+     "color": "#b6bcc8",
+     "width": 2.6
+    },
+    {
+     "op": "box",
+     "x": 34,
+     "y": -23,
+     "w": 48,
+     "h": 46,
+     "r": [
+      3,
+      23,
+      23,
+      3
+     ],
+     "fill": "#23262d"
+    },
+    {
+     "op": "box",
+     "x": 34,
+     "y": -23,
+     "w": 5,
+     "h": 46,
+     "r": [
+      3,
+      0,
+      0,
+      3
+     ],
+     "fill": "rgba(255,255,255,.12)"
+    },
+    {
+     "op": "text",
+     "x": 58,
+     "y": 0,
+     "size": 8,
+     "fill": "#cbd5e1",
+     "text": "@code"
+    }
+   ]
   }
  },
  "components": {
