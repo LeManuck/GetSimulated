@@ -3,5 +3,14 @@
   "title": "TO-220 package with metal tab",
   "pins": 3,
   "pmax": [0.5, 5],
-  "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+  "note": "pmax is the allowed range in watts for a part without a heatsink. The picture is the drawing below; a part can replace it with its own drawing.",
+  // Picture view. Pixels in the part's frame: x along the legs from the pin ends towards the body, y across them (legs at -24, 0 and 24).
+  "drawing": [
+    { "op": "legs", "to": 44, "color": "#b6bcc8", "width": 2.6 },
+    { "op": "box", "x": 84, "y": -36, "w": 18, "h": 72, "r": [0, 7, 7, 0], "fill": "#b6bcc8" },
+    { "op": "circle", "x": 95, "y": 0, "r": 4.5, "fill": "#4b5563" },
+    { "op": "box", "x": 40, "y": -36, "w": 46, "h": 72, "r": [3, 0, 0, 3], "fill": "#23262d" },
+    { "op": "box", "x": 40, "y": -36, "w": 5, "h": 72, "r": [3, 0, 0, 3], "fill": "rgba(255,255,255,.1)" },
+    { "op": "text", "x": 63, "y": 0, "size": 8, "fill": "#cbd5e1", "text": "@code" }
+  ]
 }
