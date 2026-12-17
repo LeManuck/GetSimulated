@@ -6,7 +6,7 @@
 //   kinds/       what a kind of component is (package, pins, type, status flags) and which model it uses by default
 //   models/      how a kind behaves in the solver: the values a part provides for that behaviour and the constants that are
 //                fixed inside the solver. A component file can choose a model with "model"; left out means the default.
-//   packages/    physical packages (TO92, TO220) and the power range allowed for them
+//   packages/    physical packages (TO92, TO220), the power range allowed for them and their picture ("drawing")
 //   components/  one JSON file per component, named after its id (BC547.json, led-red.json, cap-elco.json)
 //   templates/   copy-ready, commented examples per kind; they are validated too, so they cannot go stale
 // Files may contain // comments (they are stripped before parsing).
@@ -19,7 +19,7 @@ import { createRequire } from 'node:module';
 import { LIB, ROOT } from '../store.js';
 
 const PartCheck = createRequire(import.meta.url)(path.join(ROOT, 'assets/js/partcheck.js'));
-export const { BAD_TEXT, parseJsonc, modelOf, fieldsOf, rangeIn, pinsIn, validateComponent, partEntry } = PartCheck;
+export const { BAD_TEXT, parseJsonc, modelOf, fieldsOf, rangeIn, pinsIn, validateComponent, validatePackage, partEntry } = PartCheck;
 const { modelsOfKind } = PartCheck;
 
 export const DIR = path.join(LIB, 'parts');
@@ -70,8 +70,7 @@ export function validateCatalog(cat) {
     if (!m.fields || typeof m.fields !== 'object') errors.push(`models/${name}.json: missing "fields"`);
   }
   for (const [name, pk] of Object.entries(cat.packages)) {
-    if (pk.package !== name) errors.push(`packages/${name}.json: "package" must be "${name}"`);
-    if (!Array.isArray(pk.pmax) || pk.pmax.length !== 2) errors.push(`packages/${name}.json: "pmax" must be [min, max]`);
+    for (const m of validatePackage(name, pk)) errors.push(`packages/${name}.json: ${m}`);
   }
   for (const [id, c] of Object.entries(cat.components)) {
     for (const m of validateComponent(id, c, cat)) errors.push(`components/${id}.json: ${m}`);
@@ -84,9 +83,13 @@ export function validateCatalog(cat) {
 }
 
 // ---------- component files ----------
-const jsonVal = v => (v !== null && typeof v === 'object'
-  ? JSON.stringify(v).replace(/,/g, ', ').replace(/:/g, ': ').replace(/^\{/, '{ ').replace(/\}$/, ' }')
-  : JSON.stringify(v));
+// Values on one line: ranges, groups and lists of steps. Spacing is added outside strings only, so a colour such as
+// rgba(255,255,255,.12) is never changed.
+const jsonVal = v => {
+  if (v === null || typeof v !== 'object') return JSON.stringify(v);
+  if (Array.isArray(v)) return `[${v.map(jsonVal).join(', ')}]`;
+  return `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${jsonVal(x)}`).join(', ')} }`;
+};
 
 // Stable, readable JSON for a component file: "kind" first, then the fields in the order of the kind definition, with
 // ranges and groups on one line. Comments in an existing file are not kept.
@@ -129,14 +132,15 @@ function val(v) {
 const byOrder = (a, b) => (a[1].order ?? 1e6) - (b[1].order ?? 1e6) || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
 
 // The kind, model and package definitions and the catalog components as data, for the in-page import of user parts
-// (userparts.js uses it with partcheck.js to validate a file and to offer the existing parts as a starting point).
-// PARTDB above is derived from the same files; build.js checks that PartCheck.partEntry agrees with it.
+// (userparts.js uses it with partcheck.js to validate a file and to offer the existing parts as a starting point) and
+// for the pictures of the packages (pictures.js). PARTDB above is derived from the same files; build.js checks that
+// PartCheck.partEntry agrees with it.
 function schemaBlock(cat) {
   const data = { kinds: cat.kinds, models: cat.models, packages: cat.packages, components: cat.components };
   return [
     '',
-    '// Part schema for the in-page import of user parts (userparts.js): definitions of kinds, models and packages, and the',
-    '// catalog components as source data. Not used by the solver.',
+    '// Part schema for the in-page import of user parts (userparts.js) and the package pictures (pictures.js): definitions of',
+    '// kinds, models and packages, and the catalog components as source data. Not used by the solver.',
     `const PARTSCHEMA = ${JSON.stringify(data, null, 1)};`,
     '',
   ].join('\n');

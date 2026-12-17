@@ -37,13 +37,39 @@ In *My parts* press **Send to catalog**. It opens the GitHub issue form *Submit 
 
 Limits: 5 parts per issue and 10 submitted parts per day for the whole repository (`library/data/submissions.json`). Submitted parts stay `proposed` until a maintainer checks them against a datasheet and marks them `reviewed`.
 
+## A picture of your own (optional)
+
+In the Picture view a transistor is drawn from a list of **drawing steps**. By default it is the picture of its package (`drawing` in `library/parts/packages/TO92.json` or `TO220.json`). A part can replace it with its own `"drawing"`, for example a different body colour or text. Steps are drawn in order. Coordinates are pixels in the part's own frame: `x` runs along the legs from the pin ends towards the body, `y` across them, and the three legs sit at `y = -24, 0, 24`. Exactly one `legs` step is required.
+
+| Step (`op`) | Keys |
+|---|---|
+| `legs` | `to` (end of the legs, 10 to 60), optional `color`, `width` (1 to 5) |
+| `box` | `x`, `y`, `w`, `h`, `fill`, optional `r` (corner radius: one number, or four numbers for top-left, top-right, bottom-right, bottom-left) |
+| `circle` | `x`, `y`, `r`, `fill` |
+| `text` | `x`, `y`, optional `size` (4 to 16), `fill`, `text` (`@code` is the part code, or up to 16 letters, digits, spaces and `. + -`) |
+
+Colours are `#rgb`, `#rrggbb` or `rgba(r,g,b,a)`. `x` is between -20 and 160, `y` between -60 and 60, at most 24 steps. Anything else is refused with the step number and key, in the browser and in the build. Text stays upright when the part is rotated.
+
+Example: a TO-92 transistor with a blue body.
+
+```
+"drawing": [
+  { "op": "legs", "to": 36, "color": "#b6bcc8", "width": 2.6 },
+  { "op": "box", "x": 34, "y": -23, "w": 48, "h": 46, "r": [3, 23, 23, 3], "fill": "#1e3a8a" },
+  { "op": "text", "x": 58, "y": 0, "size": 8, "fill": "#e2e8f0", "text": "@code" }
+]
+```
+
+Keep the body inside the area of its package (TO-92: `x` up to 82, TO-220: up to 102): the simulator keeps wires and labels clear of that area. The schematic view is not affected; it follows the pin order.
+
 ## How it fits together
 
 | File | Role |
 |---|---|
-| `assets/js/partcheck.js` | The validation rules, used by the build scripts **and** the browser, so both accept exactly the same files |
+| `assets/js/partcheck.js` | The validation rules (also for pictures), used by the build scripts **and** the browser, so both accept exactly the same files |
 | `assets/js/parts.js` | Generated. `PARTDB` (what the solver uses) and `PARTSCHEMA` (kinds, models, packages and the catalog components as data) |
 | `assets/js/userparts.js` | The dialog; merges the stored parts into `PARTDB` before `core.js` builds its tables |
+| `assets/js/pictures.js` | Draws the Picture view of transistors from the drawing steps of the part or its package |
 | `.github/ISSUE_TEMPLATE/part-request.yml` | The *Submit a part* form |
 | `.github/workflows/part-submissions.yml` | Validates, tests, publishes and answers on the issue |
 
@@ -51,6 +77,7 @@ Limits: 5 parts per issue and 10 submitted parts per day for the whole repositor
 
 ## Not yet
 
-- Pictures per part and packages as data: a part still uses the drawing of its package (`TO92`, `TO220`).
+- Pictures for LEDs, diodes and capacitors (they are still drawn by code from the colour or type), and the schematic view.
+- A new package: it needs its place in the simulator (label and wire clearance), so only `TO92` and `TO220` are accepted; their pictures are data now.
 - Filling in a part from only its code with AI (the proposal pipeline `propose.js` could be used for that).
 - New kinds of component and SPICE models: they need solver code.

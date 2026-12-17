@@ -49,9 +49,64 @@ const PartCheck = (() => {
   const rangeIn = (r, bounds) => Array.isArray(r) && r.length === 2 && within(r[0], bounds) && within(r[1], bounds) && r[0] <= r[1];
   const pinsIn = (pins, letters) => typeof pins === 'string' && pins.length === 3 && [...pins].sort().join('') === [...letters].sort().join('');
 
+  // ---------- pictures ----------
+  // A picture is a list of drawing steps for the Picture view (pictures.js draws them). Coordinates are pixels in the
+  // part's own frame: x runs along the legs from the pin ends towards the body, y across them; the three legs sit at
+  // y = -24, 0 and 24. Only the steps and keys below are allowed, so a picture can never carry anything but shapes.
+  const HEXCOL = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+  const RGBACOL = /^rgba\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(?:0|1|0?\.\d{1,3})\s*\)$/;
+  const isColor = v => typeof v === 'string' && (HEXCOL.test(v) || (RGBACOL.test(v) && RGBACOL.exec(v).slice(1, 4).every(n => +n <= 255)));
+  const DX = { req: true, num: [-20, 160] }, DY = { req: true, num: [-60, 60] }, FILL = { req: true, col: true };
+  const DRAW = {
+    legs: { to: { req: true, num: [10, 60] }, color: { col: true }, width: { num: [1, 5] } },
+    box: { x: DX, y: DY, w: { req: true, num: [1, 120] }, h: { req: true, num: [1, 120] }, r: { rad: true }, fill: FILL },
+    circle: { x: DX, y: DY, r: { req: true, num: [0.5, 60] }, fill: FILL },
+    text: { x: DX, y: DY, size: { num: [4, 16] }, fill: { col: true }, text: { str: true } }
+  };
+
+  function checkDrawValue(rule, x) {
+    if (rule.num) return within(x, rule.num) ? null : `must be a number between ${rule.num[0]} and ${rule.num[1]}`;
+    if (rule.col) return isColor(x) ? null : 'must be a colour like #1a2b3c or rgba(255,255,255,.12)';
+    if (rule.rad) {
+      return within(x, [0, 60]) || (Array.isArray(x) && x.length === 4 && x.every(n => within(n, [0, 60])))
+        ? null : 'must be a number or four numbers (top-left, top-right, bottom-right, bottom-left) between 0 and 60';
+    }
+    if (rule.str) {
+      return typeof x === 'string' && /^(?:@code|[A-Za-z0-9 .+-]{1,16})$/.test(x)
+        ? null : 'must be @code (the part code) or up to 16 letters, digits, spaces, . + -';
+    }
+    return null;
+  }
+
+  // Returns a message when the picture is wrong, otherwise null
+  function checkDrawing(v) {
+    if (!Array.isArray(v) || v.length < 1 || v.length > 24) return 'must be a list of 1 to 24 drawing steps';
+    let legs = 0;
+    for (const [i, s] of v.entries()) {
+      const at = `step ${i + 1}`;
+      if (!s || typeof s !== 'object' || Array.isArray(s)) return `${at}: must be an object`;
+      const spec = Object.hasOwn(DRAW, s.op) ? DRAW[s.op] : null;
+      if (!spec) return `${at}: unknown "op" (use ${Object.keys(DRAW).join(', ')})`;
+      for (const k of Object.keys(s)) {
+        if (k !== 'op' && !Object.hasOwn(spec, k)) return `${at}: unknown key "${k}" for ${s.op}`;
+      }
+      for (const [k, rule] of Object.entries(spec)) {
+        if (s[k] === undefined) {
+          if (rule.req) return `${at}: ${s.op} needs "${k}"`;
+          continue;
+        }
+        const bad = checkDrawValue(rule, s[k]);
+        if (bad) return `${at}: ${k} ${bad}`;
+      }
+      if (s.op === 'legs') legs++;
+    }
+    return legs === 1 ? null : 'must contain exactly one "legs" step';
+  }
+
   // Returns a message when the value is wrong, otherwise null
   function checkField(spec, v, comp, cat) {
     if (spec.boolean) return typeof v === 'boolean' ? null : 'must be true or false';
+    if (spec.drawing) return checkDrawing(v);
     if (spec.enum) {
       const list = spec.enum === '@packages' ? Object.keys(cat.packages) : spec.enum === '@models' ? modelsOfKind(cat, comp.kind) : spec.enum;
       return list.includes(v) ? null : `must be one of ${list.join(', ')}`;
@@ -116,6 +171,19 @@ const PartCheck = (() => {
     return p;
   }
 
+  // Returns a list of problems of a package file (empty when it is valid)
+  function validatePackage(id, pk) {
+    if (!pk || typeof pk !== 'object' || Array.isArray(pk)) return ['not a JSON object'];
+    const p = [];
+    if (pk.package !== id) p.push(`"package" must be "${id}"`);
+    if (!Array.isArray(pk.pmax) || pk.pmax.length !== 2) p.push('"pmax" must be [min, max]');
+    if (pk.drawing !== undefined) {
+      const bad = checkDrawing(pk.drawing);
+      if (bad) p.push(`drawing: ${bad}`);
+    }
+    return p;
+  }
+
   // ---------- PARTDB entry ----------
   // The PARTDB entry of a valid component, the same one that renderPartsJs (catalog.js) writes to parts.js:
   //   table  the PARTDB table (transistors, diodes, leds, capacitors)
@@ -139,7 +207,7 @@ const PartCheck = (() => {
     };
   }
 
-  return { BAD_TEXT, parseJsonc, modelsOfKind, modelOf, fieldsOf, rangeIn, pinsIn, validateComponent, partEntry };
+  return { BAD_TEXT, parseJsonc, modelsOfKind, modelOf, fieldsOf, rangeIn, pinsIn, checkDrawing, validateComponent, validatePackage, partEntry };
 })();
 
 // Node.js (build scripts) can require this file; in the browser it is a plain global.

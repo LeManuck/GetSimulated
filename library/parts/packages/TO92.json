@@ -3,5 +3,12 @@
   "title": "TO-92 plastic package",
   "pins": 3,
   "pmax": [0.2, 1.5],
-  "note": "pmax is the allowed range in watts for a part without a heatsink. The drawing of the package lives in assets/js/app.js."
+  "note": "pmax is the allowed range in watts for a part without a heatsink. The picture is the drawing below; a part can replace it with its own drawing.",
+  // Picture view. Pixels in the part's frame: x along the legs from the pin ends towards the body, y across them (legs at -24, 0 and 24).
+  "drawing": [
+    { "op": "legs", "to": 36, "color": "#b6bcc8", "width": 2.6 },
+    { "op": "box", "x": 34, "y": -23, "w": 48, "h": 46, "r": [3, 23, 23, 3], "fill": "#23262d" },
+    { "op": "box", "x": 34, "y": -23, "w": 5, "h": 46, "r": [3, 0, 0, 3], "fill": "rgba(255,255,255,.12)" },
+    { "op": "text", "x": 58, "y": 0, "size": 8, "fill": "#cbd5e1", "text": "@code" }
+  ]
 }
