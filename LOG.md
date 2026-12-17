@@ -8,6 +8,25 @@
 
 ---
 
+## 2026-12-17: v1.16.0, part pictures from data
+**Changes** (branch `feature/part-pictures`; new: `assets/js/pictures.js`; changed: `assets/js/partcheck.js`, `library/src/catalog/catalog.js`, `library/parts/kinds/bjt.json`, `library/parts/kinds/mosfet.json`, `library/parts/packages/TO92.json`, `library/parts/packages/TO220.json`, `assets/js/parts.js` (generated), `assets/js/version.js`, `index.html`, `library/parts/IMPORT.md`, `library/parts/README.md`, `LOG.md`)
+- **Pictures are data.** In the Picture view a transistor is now drawn from a list of drawing steps (`legs`, `box`, `circle`, `text`) instead of fixed code. The default picture is the `drawing` in the package file; the TO-92 and TO-220 pictures moved from `app.js` into `packages/TO92.json` and `TO220.json` with the same shapes and colours. A part can replace it with its own optional `drawing` field (new in the `bjt` and `mosfet` kinds), for example another body colour or text. Coordinates are pixels in the part's own frame (x along the legs, y across them, legs at -24, 0 and 24); text stays upright when the part is rotated.
+- **`assets/js/pictures.js`** (new, loaded after `app.js`) wraps `real()` and draws the steps of the part or its package. `app.js` is unchanged and its built-in drawing is the fallback when a drawing or `PARTSCHEMA` is missing or anything goes wrong.
+- **Validation.** `checkDrawing()` in `partcheck.js` allows only the four steps with bounded numbers, colours (`#rgb`, `#rrggbb`, `rgba()`) and text (`@code` or up to 16 plain characters), at most 24 steps and exactly one `legs` step. The same code runs in the build, the CI check, the browser import and the issue submissions, so a picture can only carry shapes. New `validatePackage()` checks package files, including their drawing.
+- **Component files keep colours intact.** `jsonVal()` in `catalog.js` no longer adds spaces inside strings, so a colour like `rgba(255,255,255,.12)` survives when proposals, the review marker or a submission rewrite a component file.
+- **`parts.js`** carries the package pictures in `PARTSCHEMA`; the part pictures travel in `PARTDB` like any other field.
+- **Docs:** *A picture of your own* in `library/parts/IMPORT.md` (steps, limits, example) and updated `library/parts/README.md`.
+- **Cache:** `?v` raised for `version.js`, `parts.js` and `partcheck.js`; `pictures.js` is new.
+
+**Verification**
+- The catalog-build workflow validated the new package drawings and regenerated `parts.js`, which also runs the `partEntry` check. The picture in the browser still has to be looked at by the maintainer after the deploy: BC547 (TO-92) and IRF540N (TO-220) should look exactly as before.
+
+**Notes**
+- Only transistors have data pictures. LEDs, diodes and capacitors are still drawn by code from the colour or type, and the schematic symbols follow the pin order.
+- A new package is still not data only: the simulator needs to know where its label sits and how far wires keep away (`core.js`, `app.js`), so only `TO92` and `TO220` are accepted.
+
+---
+
 ## 2026-12-17: One log file again; version and cache rules at the end
 **Changes** (`LOG.md`; removed: `LOG-ARCHIVE.md`)
 - **One log.** The entries of the archive (2026-11-21 to 2026-11-29, v0.1.0 to v1.12.0) are back in this file, below the 2026-12-01 entries, and `LOG-ARCHIVE.md` is deleted. The line about the archive in the rule at the top is gone.
@@ -484,7 +503,7 @@
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
-- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, but a part still uses the drawing of its package.
+- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, and transistors can carry their own picture; LEDs, diodes and capacitors are still drawn by code and a new package needs simulator code.
 - Imported parts live in one browser only and need a page reload; submitted parts are published automatically without a person looking at them (see the v1.15.0 entry for the limits).
 
 ---
