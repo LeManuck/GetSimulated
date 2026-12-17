@@ -4373,6 +4373,504 @@
       ],
       "first_seen": "2026-12-16",
       "last_seen": "2026-12-16"
+    },
+    {
+      "id": "e467444d6ba8",
+      "component": "filter",
+      "kind": "behavior",
+      "claim": "passes signals below cutoff frequency and attenuates signals above it",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "9386b1e3c228",
+      "component": "rc filter",
+      "kind": "behavior",
+      "claim": "high frequencies are attenuated while low frequencies experience little attenuation determined by the RC time constant",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "6cd79b7d86a2",
+      "component": "rc filter",
+      "kind": "formula",
+      "claim": "time constant equals the product of resistance and capacitance",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "21ec70a62990",
+      "component": "rc filter",
+      "kind": "formula",
+      "claim": "output for a step input is Vi(1−e^(−ω0 t))",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "9a6fc1fdc0f0",
+      "component": "rc filter",
+      "kind": "formula",
+      "claim": "cutoff frequency ω0 equals the reciprocal of RC",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "2116a253ad0f",
+      "component": "rc filter",
+      "kind": "formula",
+      "claim": "transfer function H(s)=ω0s+ω0",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "74e06c8d0130",
+      "component": "rc filter",
+      "kind": "formula",
+      "claim": "discrete-time difference equation Vn=βVn−1+(1−β)vn",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "b008d8f740e2",
+      "component": "rc filter",
+      "kind": "formula",
+      "claim": "β equals e^(−ω0T)",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "bad2f733df45",
+      "component": "filter",
+      "kind": "behavior",
+      "claim": "truncating an ideal low-pass filter causes ringing artifacts via the Gibbs phenomenon",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "1a8140806127",
+      "component": "filter",
+      "kind": "behavior",
+      "claim": "window functions can reduce ringing artifacts",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "75e7ffd35873",
+      "component": "filter",
+      "kind": "behavior",
+      "claim": "an ideal low-pass filter has a rectangular frequency response and eliminates all frequencies above the cutoff",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "f7dc553cfa05",
+      "component": "filter",
+      "kind": "behavior",
+      "claim": "real filters approximate the ideal by truncating and windowing the infinite impulse response, introducing delay and phase shift",
+      "sources": [
+        {
+          "title": "Low-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Low-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "515c7824fe2f",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "A first-order capacitive high-pass filter is made by placing an input across a series capacitor and resistor, taking output across the resistor.",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "b6b9fe6a6a59",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The continuous-time transfer function of a passive RC high-pass filter is Vout(s)/Vin(s) = sRC / (1 + sRC).",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "7db08f4e7d86",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The cutoff frequency fc of a first-order RC high-pass filter is equal to 1 / (2 * pi * R * C).",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "0bf16f1c113c",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "At the cutoff frequency, the high-pass filter response drops to -3 dB compared to the gain at infinite frequency.",
+      "quantity": {
+        "value": -3,
+        "unit": "dB"
+      },
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "0c4bfcc826bb",
+      "component": "operational amplifier",
+      "kind": "formula",
+      "claim": "The transfer function of an active first-order op amp high-pass filter is Vout(s)/Vin(s) = -s*R2*C / (1 + s*R1*C).",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "508fd0e00b38",
+      "component": "operational amplifier",
+      "kind": "formula",
+      "claim": "The cutoff frequency of the first-order active high-pass filter with an op amp is fc = 1 / (2 * pi * R1 * C).",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "856fbb294345",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "An active op amp first-order high-pass filter inverts high-frequency signals and provides a passband gain of -R2/R1.",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "d951638d27ce",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "First-order high-pass filters behave as differentiators for signals with frequencies significantly lower than the cutoff frequency.",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "7fff68f1b8cd",
+      "component": "inductor",
+      "kind": "type",
+      "claim": "A resistor combined with either a capacitor or an inductor can form a first-order passive high-pass filter.",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "40fd7820a962",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Stopband attenuation slope in an nth-order filter reaches 20n dB per decade.",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "c97a7ccd046a",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "In a discretized RC high-pass filter, the smoothing parameter alpha is defined as RC / (RC + Delta_T).",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "4c7a4c088791",
+      "component": "operational amplifier",
+      "kind": "wiring",
+      "claim": "Active high-pass filters can be cascaded easily to create higher-order filters because the op amp output restores the signal.",
+      "sources": [
+        {
+          "title": "High-pass filter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "c521ed368033",
+      "component": "logic gate",
+      "kind": "behavior",
+      "claim": "A logic gate processes one or more binary inputs to generate a single binary output based on a Boolean function.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "7cd2cbc86fa0",
+      "component": "logic gate",
+      "kind": "property",
+      "claim": "Theoretical ideal logic gates exhibit zero rise time and an infinite fan-out capability.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "46304c98483f",
+      "component": "logic gate",
+      "kind": "wiring",
+      "claim": "Logic gates can be built using diodes or transistors operated as electronic switches.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "51a42b3db73a",
+      "component": "logic gate",
+      "kind": "wiring",
+      "claim": "Most modern logic gates are fabricated using MOSFET components.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "08a64bd12acd",
+      "component": "logic gate",
+      "kind": "wiring",
+      "claim": "Logic gates can be wired in cascade to physically implement complex Boolean logic functions.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "a6674ba30dd6",
+      "component": "logic gate",
+      "kind": "type",
+      "claim": "Compound gates like AND-OR-invert and OR-AND-invert are implemented with MOSFETs more efficiently than using individual basic gates.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "b7322df3a464",
+      "component": "logic gate",
+      "kind": "type",
+      "claim": "There are 7 primary logic gates: NOT, OR, NOR, AND, NAND, XOR, and XNOR.",
+      "quantity": {
+        "value": 7,
+        "unit": "gates"
+      },
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "fbc247389b65",
+      "component": "logic gate",
+      "kind": "behavior",
+      "claim": "Under De Morgan's laws, an AND gate is logically equivalent to an OR gate having inverted inputs and outputs.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "c855ef1fe747",
+      "component": "logic gate",
+      "kind": "behavior",
+      "claim": "A NAND gate performs the identical logic operation as an OR gate configured with inverted inputs.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "7a7a75ec6826",
+      "component": "logic gate",
+      "kind": "behavior",
+      "claim": "A NOR gate performs the same logical operation as an AND gate with inverted inputs.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
+    },
+    {
+      "id": "16a62b5904a0",
+      "component": "logic gate",
+      "kind": "wiring",
+      "claim": "When two inverted connection ends meet in a schematic path, the inversions cancel each other out.",
+      "sources": [
+        {
+          "title": "Logic gate (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Logic_gate"
+        }
+      ],
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17"
     }
   ]
 }

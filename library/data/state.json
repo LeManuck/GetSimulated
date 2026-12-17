@@ -119,6 +119,18 @@
     "en:H-bridge": {
       "last": "2026-12-16T14:34:30.755Z",
       "facts": 9
+    },
+    "en:Low-pass filter": {
+      "last": "2026-12-17T10:02:25.241Z",
+      "facts": 12
+    },
+    "en:High-pass filter": {
+      "last": "2026-12-17T10:02:25.241Z",
+      "facts": 12
+    },
+    "en:Logic gate": {
+      "last": "2026-12-17T10:02:25.241Z",
+      "facts": 11
     }
   }
 }
