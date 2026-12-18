@@ -131,6 +131,18 @@
     "en:Logic gate": {
       "last": "2026-12-17T10:02:25.241Z",
       "facts": 11
+    },
+    "en:Flip-flop (electronics)": {
+      "last": "2026-12-18T09:49:50.934Z",
+      "facts": 11
+    },
+    "en:Analog-to-digital converter": {
+      "last": "2026-12-18T09:49:50.934Z",
+      "facts": 10
+    },
+    "en:Pulse-width modulation": {
+      "last": "2026-12-18T09:49:50.934Z",
+      "facts": 6
     }
   }
 }

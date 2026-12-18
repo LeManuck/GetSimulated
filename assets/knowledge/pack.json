@@ -1,16 +1,146 @@
 {
   "version": 1,
-  "generated": "2026-12-17T10:02:25.241Z",
+  "generated": "2026-12-18T09:49:50.934Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 338,
+    "facts": 365,
     "byStatus": {
-      "unverified": 338
+      "unverified": 365
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
   },
   "facts": [
+    {
+      "id": "836d5cf0f6f3",
+      "component": "adc",
+      "kind": "limit",
+      "claim": "According to the Nyquist-Shannon sampling theorem, near-perfect signal reconstruction is achievable if the sampling rate exceeds twice the signal bandwidth.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "46efe761500b",
+      "component": "adc",
+      "kind": "behavior",
+      "claim": "An analog-to-digital converter transforms a continuous-time and continuous-amplitude analog signal into a discrete-time and discrete-amplitude digital signal.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "5f4675cae799",
+      "component": "adc",
+      "kind": "wiring",
+      "claim": "Dither can be added as a small amount of random noise to the input of an ADC before conversion to improve low-level signal performance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "431468a2075d",
+      "component": "adc",
+      "kind": "formula",
+      "claim": "For an ideal ADC, the signal-to-quantization-noise ratio in decibels is approximately equal to six point zero two multiplied by the number of bits.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "33706c09cfca",
+      "component": "adc",
+      "kind": "type",
+      "claim": "Most analog-to-digital converters are built as integrated circuits that integrate both analog and digital circuitry.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "acbf11af1fd8",
+      "component": "adc",
+      "kind": "behavior",
+      "claim": "Nonlinearity errors in analog-to-digital converters are caused by physical imperfections that make their output deviate from a linear function.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "2be9e49e5e8d",
+      "component": "adc",
+      "kind": "behavior",
+      "claim": "The conversion process in an analog-to-digital converter involves input quantization which introduces a quantization error.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "57fe44ef83e2",
+      "component": "adc",
+      "kind": "formula",
+      "claim": "The full-scale voltage range of an ADC is calculated as the difference between the upper and lower reference voltages.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "6d83721db925",
+      "component": "adc",
+      "kind": "formula",
+      "claim": "The number of voltage intervals for an ADC is determined by two raised to the power of the resolution in bits.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "d09607550d90",
+      "component": "adc",
+      "kind": "property",
+      "claim": "The voltage resolution of an ADC is defined as the overall voltage measurement range divided by the total number of intervals.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Analog-to-digital converter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
     {
       "id": "7848a6502efb",
       "component": "automatic voltage regulator",
@@ -609,6 +739,19 @@
         {
           "title": "Ceramic capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "503a9efb901e",
+      "component": "comparator",
+      "kind": "wiring",
+      "claim": "Intersective method PWM uses a comparator to switch the output state when an input waveform intersects a sawtooth or triangle waveform.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pulse-width modulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation"
         }
       ]
     },
@@ -1331,6 +1474,110 @@
       ]
     },
     {
+      "id": "69668a861117",
+      "component": "flip-flop",
+      "kind": "behavior",
+      "claim": "Clocked flip-flops ignore data inputs and only evaluate states during the transition of a dedicated clock signal.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "cf7c6e3232f4",
+      "component": "flip-flop",
+      "kind": "type",
+      "claim": "Common flip-flop and latch classifications include SR, D, T, and JK types.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "d2ab702ec52d",
+      "component": "flip-flop",
+      "kind": "type",
+      "claim": "Flip-flops and latches are bistable multivibrator circuits that contain two stable states to store state information.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "6db11320c183",
+      "component": "flip-flop",
+      "kind": "behavior",
+      "claim": "Level-triggered latches become transparent when enabled, whereas edge-triggered flip-flops update outputs exclusively on a clock edge.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "f42cf4ed5dbd",
+      "component": "flip-flop",
+      "kind": "wiring",
+      "claim": "Transparent latches can be constructed using a single pair of cross-coupled inverting elements such as transistors or logic gates.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "1b445bde8751",
+      "component": "flip-flop",
+      "kind": "wiring",
+      "claim": "Two inverting amplification stages can be cascaded in a non-inverting loop to build a latch or amplifier structure.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "6535289a731b",
+      "component": "generator",
+      "kind": "formula",
+      "claim": "The average value of a pulse wave with period T, high value ymax, low value ymin, and constant duty cycle D is given by the formula ybar = D * ymax + (1 - D) * ymin.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pulse-width modulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation"
+        }
+      ]
+    },
+    {
+      "id": "cde97f9b2ae6",
+      "component": "generator",
+      "kind": "formula",
+      "claim": "When the minimum value of a pulse wave is zero, the average signal value simplifies to ybar = D * ymax.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pulse-width modulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation"
+        }
+      ]
+    },
+    {
       "id": "5be2f457d237",
       "component": "h-bridge",
       "kind": "behavior",
@@ -1901,6 +2148,75 @@
         {
           "title": "555 timer IC (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "d1de4cd0d782",
+      "component": "latch",
+      "kind": "behavior",
+      "claim": "An asynchronous SR latch resets its internal state to 0 when input S is 0 and R is 1.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "155efe8163e3",
+      "component": "latch",
+      "kind": "behavior",
+      "claim": "An asynchronous SR latch sets its internal state to 1 when input S is 1 and R is 0.",
+      "quantity": {
+        "value": 1,
+        "unit": "binary"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "36a3eac8441d",
+      "component": "latch",
+      "kind": "wiring",
+      "claim": "An SR latch can be built using either a pair of cross-coupled NOR or NAND logic gates.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "fb86cba9b9bd",
+      "component": "latch",
+      "kind": "property",
+      "claim": "The 74HC75 integrated circuit contains a quadruple transparent latch configuration.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "624a0b14ca0b",
+      "component": "latch",
+      "kind": "behavior",
+      "claim": "When both set and reset inputs are high at 1 in an SR NOR latch, both outputs are forced to 0, which is invalid.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flip-flop (electronics) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
         }
       ]
     },
@@ -3359,6 +3675,19 @@
       ]
     },
     {
+      "id": "c66c822f09be",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Rheostats connected in series with motors waste power as heat in the resistor element while adjusting current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pulse-width modulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation"
+        }
+      ]
+    },
+    {
       "id": "01d9d765e51f",
       "component": "resistor",
       "kind": "behavior",
@@ -3799,6 +4128,32 @@
         {
           "title": "Schottky diode (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "2d628bb822d1",
+      "component": "switch",
+      "kind": "behavior",
+      "claim": "Power dissipation in switching devices is minimal because current is near zero when off and voltage drop is near zero when on.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pulse-width modulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation"
+        }
+      ]
+    },
+    {
+      "id": "f0066c368bb1",
+      "component": "switch",
+      "kind": "behavior",
+      "claim": "The average voltage and current to a load are controlled by switching the power supply between zero and one hundred percent.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pulse-width modulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pulse-width_modulation"
         }
       ]
     },
