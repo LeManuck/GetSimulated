@@ -92,7 +92,7 @@ const PARTSCHEMA = {
     },
     "drawing": {
      "drawing": true,
-     "doc": "Optional picture for the Picture view: a list of drawing steps (legs, box, circle, text) that replaces the picture of the package. See library/parts/IMPORT.md."
+     "doc": "Optional picture for the Picture view: a list of drawing steps (legs, box, circle, ellipse, polygon, polyline, line, text; fills may be gradients) that replaces the picture of the package. See library/parts/IMPORT.md."
     },
     "model": {
      "meta": true,
@@ -284,7 +284,7 @@ const PARTSCHEMA = {
     },
     "drawing": {
      "drawing": true,
-     "doc": "Optional picture for the Picture view: a list of drawing steps (legs, box, circle, text) that replaces the picture of the package. See library/parts/IMPORT.md."
+     "doc": "Optional picture for the Picture view: a list of drawing steps (legs, box, circle, ellipse, polygon, polyline, line, text; fills may be gradients) that replaces the picture of the package. See library/parts/IMPORT.md."
     },
     "model": {
      "meta": true,
