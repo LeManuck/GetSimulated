@@ -5,10 +5,16 @@
   "pmax": [0.2, 1.5],
   "note": "pmax is the allowed range in watts for a part without a heatsink. The picture is the drawing below; a part can replace it with its own drawing.",
   // Picture view. Pixels in the part's frame: x along the legs from the pin ends towards the body, y across them (legs at -24, 0 and 24).
+  // Legs converge from 2.54 mm spacing towards the body like a real part, the black body has a rounded end, a rim light and a gloss on top, the print has the code and the type.
   "drawing": [
-    { "op": "legs", "to": 36, "color": "#b6bcc8", "width": 2.6 },
-    { "op": "box", "x": 34, "y": -23, "w": 48, "h": 46, "r": [3, 23, 23, 3], "fill": "#23262d" },
-    { "op": "box", "x": 34, "y": -23, "w": 5, "h": 46, "r": [3, 0, 0, 3], "fill": "rgba(255,255,255,.12)" },
-    { "op": "text", "x": 58, "y": 0, "size": 8, "fill": "#cbd5e1", "text": "@code" }
+    { "op": "legs", "to": 36, "bend": 13, "spread": 15, "color": "#c9d0dc", "width": 2.8 },
+    { "op": "box", "x": 34, "y": -23, "w": 48, "h": 46, "r": [3, 23, 23, 3],
+      "fill": { "grad": [0, -23, 0, 23], "stops": [[0, "#4a505c"], [0.18, "#2e323a"], [0.6, "#1a1c21"], [1, "#0c0d10"]] } },
+    { "op": "box", "x": 36, "y": -21, "w": 44, "h": 42, "r": [2, 21, 21, 2], "stroke": { "color": "rgba(255,255,255,.16)", "width": 1 } },
+    { "op": "box", "x": 38, "y": -21, "w": 36, "h": 15, "r": [1, 15, 2, 2],
+      "fill": { "grad": [0, -21, 0, -6], "stops": [[0, "rgba(255,255,255,.22)"], [1, "rgba(255,255,255,0)"]] } },
+    { "op": "box", "x": 34, "y": -23, "w": 4, "h": 46, "r": [3, 0, 0, 3], "fill": "rgba(255,255,255,.1)" },
+    { "op": "text", "x": 57, "y": -4, "size": 8.5, "fill": "#e2e8f0", "text": "@code" },
+    { "op": "text", "x": 57, "y": 8, "size": 6, "fill": "#94a3b8", "text": "@type" }
   ]
 }
