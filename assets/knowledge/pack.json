@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-18T09:49:50.934Z",
+  "generated": "2026-12-19T09:24:28.332Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 365,
+    "facts": 389,
     "byStatus": {
-      "unverified": 365
+      "unverified": 389
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -155,6 +155,23 @@
       ]
     },
     {
+      "id": "ca7e6b5288f8",
+      "component": "battery",
+      "kind": "limit",
+      "claim": "A battery whose capacity drops below about 80 % after roughly 5–8 years of service is often repurposed for backup or storage.",
+      "quantity": {
+        "value": 80,
+        "unit": "%"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
       "id": "c2620d686cfc",
       "component": "battery",
       "kind": "property",
@@ -164,6 +181,161 @@
         {
           "title": "Ohm's law (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ]
+    },
+    {
+      "id": "9ce27ec77519",
+      "component": "battery",
+      "kind": "limit",
+      "claim": "Battery demand grew 30 % per year from 2010 to 2018, reaching 180 GWh in 2018.",
+      "quantity": {
+        "value": 180,
+        "unit": "GWh"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "a5c0989d6fb7",
+      "component": "battery",
+      "kind": "type",
+      "claim": "Common secondary chemistries include lead‑acid for vehicles and lithium‑ion for portable electronics and electric cars.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "55159252ef3d",
+      "component": "battery",
+      "kind": "behavior",
+      "claim": "Electrons leave the battery at the negative terminal, travel through the external load, and return to the positive terminal.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "e80f5b3583d6",
+      "component": "battery",
+      "kind": "behavior",
+      "claim": "In a battery, cations migrate toward the positive electrode (cathode) to be reduced, while anions move toward the negative electrode (anode).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "d42fe333842e",
+      "component": "battery",
+      "kind": "type",
+      "claim": "Primary batteries are single‑use; their electrode materials change irreversibly during discharge, so they cannot be recharged.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "f6525b14cd39",
+      "component": "battery",
+      "kind": "limit",
+      "claim": "Projected demand is about 2600 GWh by 2030, assuming a 25 % annual growth rate.",
+      "quantity": {
+        "value": 2600,
+        "unit": "GWh"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "3ced610327d2",
+      "component": "battery",
+      "kind": "type",
+      "claim": "Secondary (rechargeable) batteries can be discharged and restored repeatedly by applying a reverse current that reforms the original electrodes.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "60875cf869b8",
+      "component": "battery",
+      "kind": "limit",
+      "claim": "Some forecasts predict demand could rise to roughly 3562 GWh if cost reductions continue.",
+      "quantity": {
+        "value": 3562,
+        "unit": "GWh"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "cc40b5f908ab",
+      "component": "battery",
+      "kind": "formula",
+      "claim": "The net electromotive force of a cell equals the difference between the half‑cell potentials: emf = E2 − E1.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "4589c1563894",
+      "component": "battery",
+      "kind": "safety",
+      "claim": "Wet‑cell batteries contain liquid electrolytes that can leak or spill if mishandled, posing a safety hazard.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "2aac54fd6aa4",
+      "component": "battery",
+      "kind": "wiring",
+      "claim": "When delivering power, the battery's positive terminal functions as the cathode and the negative terminal as the anode.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electric battery (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electric_battery"
         }
       ]
     },
@@ -1548,6 +1720,174 @@
         {
           "title": "Flip-flop (electronics) (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)"
+        }
+      ]
+    },
+    {
+      "id": "9a1a51ac8311",
+      "component": "fuse",
+      "kind": "behavior",
+      "claim": "A fast‑blow fuse melts at twice its rated current within 0.1 s.",
+      "quantity": {
+        "value": 0.1,
+        "unit": "second"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "f17ec4fc2d5c",
+      "component": "fuse",
+      "kind": "wiring",
+      "claim": "A fuse is connected in series with the protected circuit so all current passes through it.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "59a235bd46eb",
+      "component": "fuse",
+      "kind": "behavior",
+      "claim": "A slow‑blow (time‑delay) fuse can sustain twice its rated current for several seconds before blowing.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "5d49e1ace809",
+      "component": "fuse",
+      "kind": "behavior",
+      "claim": "A standard fuse blows when current reaches twice its rated value.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "b7115e4d8da8",
+      "component": "fuse",
+      "kind": "behavior",
+      "claim": "A standard fuse opens in about one second at twice its rated current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "d31674c6da02",
+      "component": "fuse",
+      "kind": "limit",
+      "claim": "High‑voltage fuses up to 115 kV are specified by fault apparent power (MVA).",
+      "quantity": {
+        "value": 115,
+        "unit": "kV"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "ee86cbd30d72",
+      "component": "fuse",
+      "kind": "limit",
+      "claim": "HRC fuses can break currents as high as 120 kA.",
+      "quantity": {
+        "value": 120,
+        "unit": "kA"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "b4281e8698cf",
+      "component": "fuse",
+      "kind": "limit",
+      "claim": "Industrial high‑interrupting fuses may be rated for up to 300 000 A.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "b7af84bcf9d5",
+      "component": "fuse",
+      "kind": "limit",
+      "claim": "Miniature fuses have an interrupting rating roughly ten times their rated current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "9d1d82a71a79",
+      "component": "fuse",
+      "kind": "property",
+      "claim": "Rated current (In) is the maximum continuous current a fuse can carry without opening.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "899437d50c2a",
+      "component": "fuse",
+      "kind": "limit",
+      "claim": "Residential low‑voltage fuses are commonly rated to interrupt up to 10 000 A.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "ab36d8d1b4a2",
+      "component": "fuse",
+      "kind": "behavior",
+      "claim": "The thin metal element melts when current exceeds its limit, opening the circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Fuse (electrical) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
         }
       ]
     },
