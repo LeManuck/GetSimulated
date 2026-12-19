@@ -5,7 +5,10 @@
 // built-in looks can move into the catalog later without a new renderer. If anything is missing or goes wrong, the
 // built-in drawing in app.js is used.
 // Loaded after app.js: it wraps real(), the function that draws one component in the Picture view. Every component
-// keeps the pin positions and the body area it had, so wires, labels and hit areas are unchanged.
+// keeps the pin positions it had, so wires and hit areas are unchanged.
+// Axial parts (resistor, diode, inductor, battery, switch, AC source) lie on the line between their pins. Radial parts
+// (LED, capacitors) stand above that line with their two legs bent out to the pins, like on a breadboard; app.js puts
+// their label on the other side (RADIAL) and instruments.js makes the body clickable.
 (() => {
   if (typeof real !== 'function' || typeof PARTDB === 'undefined' || typeof PARTSCHEMA === 'undefined' || typeof TR === 'undefined' || typeof cx === 'undefined') return;
 
@@ -26,6 +29,15 @@
   const LN = (x1, y1, x2, y2, color, width) => ({ op: 'line', x1, y1, x2, y2, stroke: { color, width } });
   const TX = (x, y, size, fill, text) => ({ op: 'text', x, y, size, fill, text });
   const LD = (a, b) => ({ op: 'leads', a, b, to: 72, color: '#c9d0dc', width: 2.6 });
+
+  // A bent metal wire through the points: dark edge, body colour, highlight
+  const wire = (pts, w) => [
+    { op: 'polyline', points: pts, stroke: { color: 'rgba(0,0,0,.35)', width: w + 1.2 } },
+    { op: 'polyline', points: pts, stroke: { color: '#c9d0dc', width: w } },
+    { op: 'polyline', points: pts.map(p => [p[0], p[1] - 0.5]), stroke: { color: 'rgba(255,255,255,.6)', width: w * 0.3 } },
+  ];
+  // The two legs of a standing part: from the pins (0,0) and (72,0) along the pin line, then up to the body at x = xl, xr
+  const stand = (xl, xr, yb) => [...wire([[0, 0], [xl - 7, 0], [xl, yb]], 2.4), ...wire([[72, 0], [xr + 7, 0], [xr, yb]], 2.4)];
 
   // ---------- renderer ----------
   // The caller has translated and rotated the canvas to the component's frame. The first filled body shape keeps the
@@ -136,7 +148,6 @@
   }
 
   // ---------- the other components ----------
-  // Every body sits in the same area as before (pins at x = 0 and x = 72, centre x = 36).
   function resistor(c) {
     if (!(c.val > 0)) return null;
     let e = Math.floor(Math.log10(c.val)), d = Math.round(c.val / 10 ** (e - 1));
@@ -155,16 +166,18 @@
     return ops;
   }
 
+  // LED: a standing 5 mm LED, legs bent out to the pins. The cathode (pin 2, right) side of the flange is flat.
   function led(c) {
     const a = lit(c.i / 0.015), r = typeof LED === 'function' ? LED(c) : '255,59,59';
-    const ops = [LD(23, 49)];
-    if (a > 0.02) ops.push(C(36, 0, 32, rad(36, 0, 32, [[0, `rgba(${r},${a * 0.6})`], [1, `rgba(${r},0)`]]), { glow: true }));
+    const ops = stand(30, 42, -10);
+    if (a > 0.02) ops.push(C(36, -26, 34, rad(36, -26, 34, [[0, `rgba(${r},${a * 0.6})`], [1, `rgba(${r},0)`]]), { glow: true }));
     ops.push(
-      C(36, 0, 13, rad(33, -3, 17, [[0, `rgba(255,255,255,${0.3 + 0.5 * a})`], [0.45, `rgba(${r},${0.6 + 0.4 * a})`], [1, `rgba(${r},1)`]]), { stroke: { color: `rgba(${r},1)`, width: 1.4 } }),
-      { op: 'circle', x: 36, y: 0, r: 11, stroke: { color: 'rgba(0,0,0,.22)', width: 1 } },
-      B(47, -8, 2.4, 16, 1, 'rgba(0,0,0,.3)'),
-      E(32, -5.5, 4.5, 2.6, 'rgba(255,255,255,.75)'),
-      E(40, 5, 2, 1.2, 'rgba(255,255,255,.25)')
+      B(28, -38, 16, 26, [8, 8, 1, 1], lin(28, 0, 44, 0, [[0, `rgba(${r},.82)`], [0.4, `rgba(${r},1)`], [1, `rgba(${r},.68)`]]), { stroke: { color: `rgba(${r},1)`, width: 1 } }),
+      E(36, -27, 5.5, 9.5, `rgba(255,255,255,${0.12 + 0.5 * a})`),
+      B(30, -35, 3.2, 19, [3, 3, 1, 1], 'rgba(255,255,255,.4)'),
+      E(34, -34, 2.6, 3.4, 'rgba(255,255,255,.75)'),
+      B(24, -13, 20, 3.4, 1.2, vert(-13, -9.6, [[0, `rgba(${r},.95)`], [1, `rgba(${r},.55)`]]), { stroke: { color: 'rgba(0,0,0,.25)', width: 0.8 } }),
+      B(42, -13, 2, 3.4, 0, 'rgba(0,0,0,.28)')
     );
     return ops;
   }
@@ -207,42 +220,45 @@
     ];
   }
 
+  // Capacitors stand on their two legs (radial), pin 1 (+) on the left, pin 2 (-) on the right
   function capacitor(c) {
     const k = typeof capKey === 'function' ? capKey(c) : (c.ct || 'elco');
     if (k === 'cer') {
       return [
-        LD(30, 42),
-        E(36, 0, 7, 11, rad(34, -4, 14, [[0, '#ffd691'], [0.6, '#e3a64a'], [1, '#b9792a']]), { stroke: { color: 'rgba(0,0,0,.28)', width: 1 } }),
-        E(33.5, -5, 1.8, 4.5, 'rgba(255,255,255,.4)'),
+        ...stand(31, 41, -14),
+        C(36, -26, 11, rad(33, -30, 15, [[0, '#ffd691'], [0.6, '#e3a64a'], [1, '#b9792a']]), { stroke: { color: 'rgba(0,0,0,.28)', width: 1 } }),
+        E(32, -31, 2.4, 5, 'rgba(255,255,255,.4)'),
+        TX(37, -24, 5, '#5a3a10', fmtv(c.val, 'F')),
       ];
     }
     if (k === 'tan') {
       return [
-        LD(27, 45),
-        B(27, -9.5, 18, 19, 8, rad(34, -4, 16, [[0, '#ffe58a'], [0.6, '#f0b429'], [1, '#b57a0d']])),
-        B(27, -9.5, 5, 19, [8, 0, 0, 8], '#3b2a05'),
-        TX(29.5, 0, 7, '#fde68a', '+'),
-        E(38, -5, 2.4, 4, 'rgba(255,255,255,.35)'),
+        ...stand(31, 41, -12),
+        B(27, -36, 18, 24, [9, 9, 4, 4], rad(34, -31, 18, [[0, '#ffe58a'], [0.6, '#f0b429'], [1, '#b57a0d']])),
+        B(27, -36, 5, 24, [9, 0, 0, 4], '#3b2a05'),
+        TX(29.5, -30, 7, '#fde68a', '+'),
+        E(39, -31, 2.4, 4.5, 'rgba(255,255,255,.35)'),
       ];
     }
     if (k === 'film') {
       return [
-        LD(27, 45),
-        B(27, -11, 18, 22, 3, vert(-11, 11, [[0, '#f0705a'], [0.3, '#d9452f'], [1, '#8f2517']])),
-        B(27, -11, 4, 22, [3, 0, 0, 3], 'rgba(255,255,255,.28)'),
-        B(27, -11, 18, 7, [3, 3, 0, 0], GLOSS(-11, -4, 0.25)),
-        TX(37, 1, 5.5, 'rgba(255,255,255,.75)', 'MKT'),
+        ...stand(31, 41, -12),
+        B(27, -38, 18, 26, 3, vert(-38, -12, [[0, '#f0705a'], [0.3, '#d9452f'], [1, '#8f2517']])),
+        B(27, -38, 4, 26, [3, 0, 0, 3], 'rgba(255,255,255,.28)'),
+        B(27, -38, 18, 8, [3, 3, 0, 0], GLOSS(-38, -30, 0.25)),
+        TX(37, -26, 5.5, 'rgba(255,255,255,.75)', 'MKT'),
       ];
     }
-    // Electrolytic: blue can, silver (-) stripe on the pin 2 side, (+) mark on the pin 1 side, the value printed on it
+    // Electrolytic: blue can with a silver (-) stripe on the pin 2 side, the value printed on it
     return [
-      LD(24, 48),
-      B(24, -11.5, 24, 23, 4, vert(-11.5, 11.5, [[0, '#0e1c4d'], [0.25, '#2447a8'], [0.45, '#4167d0'], [0.75, '#1d3a8c'], [1, '#0a1538']])),
-      B(40, -11.5, 8, 23, [0, 4, 4, 0], vert(-11.5, 11.5, [[0, '#9aa3b5'], [0.4, '#eef1f6'], [1, '#8b94a6']])),
-      TX(44, -6, 7, '#1e3a8a', '\u2212'), TX(44, 0, 7, '#1e3a8a', '\u2212'), TX(44, 6, 7, '#1e3a8a', '\u2212'),
-      B(24, -11.5, 3, 23, [4, 0, 0, 4], 'rgba(255,255,255,.18)'),
-      TX(32, 2.5, 6.5, '#e2e8f0', fmtv(c.val, 'F')),
-      TX(29.5, -6.5, 7, '#e2e8f0', '+'),
+      ...stand(30, 42, -12),
+      B(26, -42, 20, 30, [3, 3, 2, 2], lin(26, 0, 46, 0, [[0, '#0e1c4d'], [0.3, '#3a5fc8'], [0.55, '#2447a8'], [1, '#0a1538']])),
+      B(40, -42, 6, 30, [0, 3, 2, 0], lin(40, 0, 46, 0, [[0, '#8b94a6'], [0.4, '#eef1f6'], [1, '#9aa3b5']])),
+      E(36, -41.5, 10, 2.4, lin(26, 0, 46, 0, METAL)),
+      TX(43, -35, 6, '#1e3a8a', '\u2212'), TX(43, -27, 6, '#1e3a8a', '\u2212'), TX(43, -19, 6, '#1e3a8a', '\u2212'),
+      TX(32.5, -27, 5.5, '#e2e8f0', fmtv(c.val, 'F')),
+      TX(30, -36, 6, '#e2e8f0', '+'),
+      B(26, -14, 20, 2, 0, '#0b1020'),
     ];
   }
 
@@ -268,7 +284,10 @@
     ];
   }
 
-  const looks = { R: resistor, D: led, J: diode, V: battery, A: acSource, C: capacitor, L: inductor, S: toggle };
+  // The function generator is drawn by instruments.js (it is a big instrument with a display and knobs)
+  const instrument = c => (typeof FG !== 'undefined' && FG ? FG.ops(c) : null);
+
+  const looks = { R: resistor, D: led, J: diode, V: battery, A: acSource, C: capacitor, L: inductor, S: toggle, F: instrument };
 
   const builtIn = real;
   let warned = false;
