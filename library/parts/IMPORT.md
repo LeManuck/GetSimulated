@@ -39,24 +39,30 @@ Limits: 5 parts per issue and 10 submitted parts per day for the whole repositor
 
 ## A picture of your own (optional)
 
-In the Picture view a transistor is drawn from a list of **drawing steps**. By default it is the picture of its package (`drawing` in `library/parts/packages/TO92.json` or `TO220.json`). A part can replace it with its own `"drawing"`, for example a different body colour or text. Steps are drawn in order. Coordinates are pixels in the part's own frame: `x` runs along the legs from the pin ends towards the body, `y` across them, and the three legs sit at `y = -24, 0, 24`. Exactly one `legs` step is required.
+In the Picture view a transistor is drawn from a list of **drawing steps**. By default it is the picture of its package (`drawing` in `library/parts/packages/TO92.json` or `TO220.json`). A part can replace it with its own `"drawing"`, for example a different body colour or other text. Steps are drawn in order, later steps on top. Coordinates are pixels in the part's own frame: `x` runs along the legs from the pin ends towards the body, `y` across them, and the three legs sit at `y = -24, 0, 24`. Exactly one `legs` step is required. The other components (resistor, LED, capacitor and so on) are built from the same steps inside `assets/js/pictures.js`.
 
 | Step (`op`) | Keys |
 |---|---|
-| `legs` | `to` (end of the legs, 10 to 60), optional `color`, `width` (1 to 5) |
-| `box` | `x`, `y`, `w`, `h`, `fill`, optional `r` (corner radius: one number, or four numbers for top-left, top-right, bottom-right, bottom-left) |
-| `circle` | `x`, `y`, `r`, `fill` |
-| `text` | `x`, `y`, optional `size` (4 to 16), `fill`, `text` (`@code` is the part code, or up to 16 letters, digits, spaces and `. + -`) |
+| `legs` | `to` (end of the legs, 10 to 60); optional `bend` (x where the outer legs start to converge) and `spread` (their y at `to`, 4 to 24), `color`, `width` (1 to 5) |
+| `box` | `x`, `y`, `w`, `h`; optional `r` (corner radius: one number, or four for top-left, top-right, bottom-right, bottom-left), `fill`, `stroke`, `glow` |
+| `circle` | `x`, `y`, `r`; `fill` and/or `stroke`, optional `glow` |
+| `ellipse` | `x`, `y`, `rx`, `ry`; `fill` and/or `stroke`, optional `glow` |
+| `polygon` | `points` (3 to 32 pairs `[x, y]`); `fill` and/or `stroke` |
+| `polyline` | `points` (2 to 32 pairs), `stroke` |
+| `line` | `x1`, `y1`, `x2`, `y2`, `stroke` |
+| `text` | `x`, `y`, optional `size` (4 to 16), `fill`, `bold`; `text` is `@code` (the part code), `@type` (NPN, PNP, N-MOS, P-MOS) or up to 16 letters, digits, spaces and `. + -` |
 
-Colours are `#rgb`, `#rrggbb` or `rgba(r,g,b,a)`. `x` is between -20 and 160, `y` between -60 and 60, at most 24 steps. Anything else is refused with the step number and key, in the browser and in the build. Text stays upright when the part is rotated.
+A **fill** is a colour or a gradient: linear `{ "grad": [x1, y1, x2, y2], "stops": [[0, "#fff"], [1, "#000"]] }` or radial `{ "radial": [x, y, r], "stops": [...] }`, with 2 to 5 stops whose offsets rise from 0 to 1. A **stroke** is `{ "color": ..., "width": 0.2 to 6 }`. Colours are `#rgb`, `#rrggbb` or `rgba(r,g,b,a)`. `x` is between -20 and 160, `y` between -60 and 60, at most 40 steps. Anything else is refused with the step number and key, in the browser and in the build. The first filled shape gets the soft shadow (or the selection glow); `glow: true` marks a shape that is a halo and gets neither. Text stays upright when the part is rotated.
 
-Example: a TO-92 transistor with a blue body.
+Example: a TO-92 transistor with a blue body and a rim light.
 
 ```
 "drawing": [
-  { "op": "legs", "to": 36, "color": "#b6bcc8", "width": 2.6 },
-  { "op": "box", "x": 34, "y": -23, "w": 48, "h": 46, "r": [3, 23, 23, 3], "fill": "#1e3a8a" },
-  { "op": "text", "x": 58, "y": 0, "size": 8, "fill": "#e2e8f0", "text": "@code" }
+  { "op": "legs", "to": 36, "bend": 13, "spread": 15, "color": "#c9d0dc", "width": 2.8 },
+  { "op": "box", "x": 34, "y": -23, "w": 48, "h": 46, "r": [3, 23, 23, 3],
+    "fill": { "grad": [0, -23, 0, 23], "stops": [[0, "#3b5bb5"], [0.2, "#1e3a8a"], [1, "#0b1740"]] } },
+  { "op": "box", "x": 36, "y": -21, "w": 44, "h": 42, "r": [2, 21, 21, 2], "stroke": { "color": "rgba(255,255,255,.2)", "width": 1 } },
+  { "op": "text", "x": 57, "y": 0, "size": 8.5, "fill": "#e2e8f0", "text": "@code" }
 ]
 ```
 
@@ -69,7 +75,8 @@ Keep the body inside the area of its package (TO-92: `x` up to 82, TO-220: up to
 | `assets/js/partcheck.js` | The validation rules (also for pictures), used by the build scripts **and** the browser, so both accept exactly the same files |
 | `assets/js/parts.js` | Generated. `PARTDB` (what the solver uses) and `PARTSCHEMA` (kinds, models, packages and the catalog components as data) |
 | `assets/js/userparts.js` | The dialog; merges the stored parts into `PARTDB` before `core.js` builds its tables |
-| `assets/js/pictures.js` | Draws the Picture view of transistors from the drawing steps of the part or its package |
+| `assets/js/pictures.js` | Draws the Picture view of every component from drawing steps: the data of the part or its package for transistors, built-in lists for the rest |
+| `library/src/pictures-test.js` | CI check: every component is drawn in four rotations without errors |
 | `.github/ISSUE_TEMPLATE/part-request.yml` | The *Submit a part* form |
 | `.github/workflows/part-submissions.yml` | Validates, tests, publishes and answers on the issue |
 
@@ -77,7 +84,7 @@ Keep the body inside the area of its package (TO-92: `x` up to 82, TO-220: up to
 
 ## Not yet
 
-- Pictures for LEDs, diodes and capacitors (they are still drawn by code from the colour or type), and the schematic view.
-- A new package: it needs its place in the simulator (label and wire clearance), so only `TO92` and `TO220` are accepted; their pictures are data now.
+- Pictures of resistors, LEDs, diodes, capacitors, inductors, batteries, AC sources and switches live in `pictures.js` as lists of the same steps; moving them into the catalog (so they can be customised per part) is the next step. The schematic view is not data either.
+- A new package: it needs its place in the simulator (label and wire clearance), so only `TO92` and `TO220` are accepted; their pictures are data.
 - Filling in a part from only its code with AI (the proposal pipeline `propose.js` could be used for that).
 - New kinds of component and SPICE models: they need solver code.

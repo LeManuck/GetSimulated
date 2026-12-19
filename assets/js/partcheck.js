@@ -51,37 +51,78 @@ const PartCheck = (() => {
 
   // ---------- pictures ----------
   // A picture is a list of drawing steps for the Picture view (pictures.js draws them). Coordinates are pixels in the
-  // part's own frame: x runs along the legs from the pin ends towards the body, y across them; the three legs sit at
-  // y = -24, 0 and 24. Only the steps and keys below are allowed, so a picture can never carry anything but shapes.
+  // part's own frame: x runs along the legs from the pin ends towards the body, y across them; a part with three legs has
+  // them at y = -24, 0 and 24, a part with two leads has them on y = 0 from x = 0 to x = 72. Only the steps and keys
+  // below are allowed, so a picture can never carry anything but shapes with bounded numbers and colours.
+  //   legs      three legs (transistors); optional bend/spread make the outer legs converge towards the body
+  //   leads     two leads on y = 0 (a, b = where the body starts and ends, to = the other pin)
+  //   box, circle, ellipse, polygon   filled and/or outlined shapes
+  //   polyline, line                  outlines only
+  //   text      @code = the part code, @type = NPN / PNP / N-MOS / P-MOS, or up to 16 plain characters
+  // A fill is a colour or a linear / radial gradient; a stroke is { color, width }.
   const HEXCOL = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
   const RGBACOL = /^rgba\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(?:0|1|0?\.\d{1,3})\s*\)$/;
   const isColor = v => typeof v === 'string' && (HEXCOL.test(v) || (RGBACOL.test(v) && RGBACOL.exec(v).slice(1, 4).every(n => +n <= 255)));
-  const DX = { req: true, num: [-20, 160] }, DY = { req: true, num: [-60, 60] }, FILL = { req: true, col: true };
+  const PTX = [-20, 160], PTY = [-60, 60], GEO = [-160, 160];
+
+  const validPts = (p, [min, max]) => Array.isArray(p) && p.length >= min && p.length <= max &&
+    p.every(q => Array.isArray(q) && q.length === 2 && within(q[0], PTX) && within(q[1], PTY));
+  const validStroke = s => !!s && typeof s === 'object' && !Array.isArray(s) &&
+    Object.keys(s).every(k => k === 'color' || k === 'width') && isColor(s.color) && (s.width === undefined || within(s.width, [0.2, 6]));
+  function validGrad(g) {
+    if (!g || typeof g !== 'object' || Array.isArray(g)) return false;
+    if (!Object.keys(g).every(k => k === 'grad' || k === 'radial' || k === 'stops')) return false;
+    if (!!g.grad === !!g.radial) return false;
+    const geo = g.grad
+      ? Array.isArray(g.grad) && g.grad.length === 4 && g.grad.every(n => within(n, GEO))
+      : Array.isArray(g.radial) && g.radial.length === 3 && within(g.radial[0], GEO) && within(g.radial[1], GEO) && within(g.radial[2], [0.5, 160]);
+    if (!geo || !Array.isArray(g.stops) || g.stops.length < 2 || g.stops.length > 5) return false;
+    let last = 0;
+    return g.stops.every(s => {
+      const ok = Array.isArray(s) && s.length === 2 && within(s[0], [0, 1]) && s[0] >= last && isColor(s[1]);
+      if (ok) last = s[0];
+      return ok;
+    });
+  }
+
+  const DX = { req: true, num: PTX }, DY = { req: true, num: PTY };
+  const FILL = { fill: true }, STROKE = { stroke: true }, GLOW = { bool: true };
   const DRAW = {
-    legs: { to: { req: true, num: [10, 60] }, color: { col: true }, width: { num: [1, 5] } },
-    box: { x: DX, y: DY, w: { req: true, num: [1, 120] }, h: { req: true, num: [1, 120] }, r: { rad: true }, fill: FILL },
-    circle: { x: DX, y: DY, r: { req: true, num: [0.5, 60] }, fill: FILL },
-    text: { x: DX, y: DY, size: { num: [4, 16] }, fill: { col: true }, text: { str: true } }
+    legs: { to: { req: true, num: [10, 60] }, color: { col: true }, width: { num: [1, 5] }, bend: { num: [0, 60] }, spread: { num: [4, 24] } },
+    leads: { a: { req: true, num: [0, 160] }, b: { req: true, num: [0, 160] }, to: { req: true, num: [10, 160] }, color: { col: true }, width: { num: [1, 5] } },
+    box: { x: DX, y: DY, w: { req: true, num: [1, 120] }, h: { req: true, num: [1, 120] }, r: { rad: true }, fill: FILL, stroke: STROKE, glow: GLOW },
+    circle: { x: DX, y: DY, r: { req: true, num: [0.5, 60] }, fill: FILL, stroke: STROKE, glow: GLOW },
+    ellipse: { x: DX, y: DY, rx: { req: true, num: [0.5, 60] }, ry: { req: true, num: [0.5, 60] }, fill: FILL, stroke: STROKE, glow: GLOW },
+    polygon: { points: { req: true, pts: [3, 32] }, fill: FILL, stroke: STROKE },
+    polyline: { points: { req: true, pts: [2, 32] }, stroke: { req: true, stroke: true } },
+    line: { x1: DX, y1: DY, x2: DX, y2: DY, stroke: { req: true, stroke: true } },
+    text: { x: DX, y: DY, size: { num: [4, 16] }, fill: { col: true }, text: { str: true }, bold: { bool: true } }
   };
+  const SHAPES = ['box', 'circle', 'ellipse', 'polygon'];
 
   function checkDrawValue(rule, x) {
     if (rule.num) return within(x, rule.num) ? null : `must be a number between ${rule.num[0]} and ${rule.num[1]}`;
     if (rule.col) return isColor(x) ? null : 'must be a colour like #1a2b3c or rgba(255,255,255,.12)';
+    if (rule.fill) return isColor(x) || validGrad(x) ? null : 'must be a colour or a gradient { "grad": [x1, y1, x2, y2] or "radial": [x, y, r], "stops": [[0, colour], [1, colour]] }';
+    if (rule.stroke) return validStroke(x) ? null : 'must be { "color": colour, "width": 0.2 to 6 }';
+    if (rule.pts) return validPts(x, rule.pts) ? null : `must be ${rule.pts[0]} to ${rule.pts[1]} points [x, y]`;
+    if (rule.bool) return typeof x === 'boolean' ? null : 'must be true or false';
     if (rule.rad) {
       return within(x, [0, 60]) || (Array.isArray(x) && x.length === 4 && x.every(n => within(n, [0, 60])))
         ? null : 'must be a number or four numbers (top-left, top-right, bottom-right, bottom-left) between 0 and 60';
     }
     if (rule.str) {
-      return typeof x === 'string' && /^(?:@code|[A-Za-z0-9 .+-]{1,16})$/.test(x)
-        ? null : 'must be @code (the part code) or up to 16 letters, digits, spaces, . + -';
+      return typeof x === 'string' && /^(?:@code|@type|[A-Za-z0-9 .+-]{1,16})$/.test(x)
+        ? null : 'must be @code, @type or up to 16 letters, digits, spaces, . + -';
     }
     return null;
   }
 
-  // Returns a message when the picture is wrong, otherwise null
-  function checkDrawing(v) {
-    if (!Array.isArray(v) || v.length < 1 || v.length > 24) return 'must be a list of 1 to 24 drawing steps';
-    let legs = 0;
+  // Returns a message when the picture is wrong, otherwise null. mode 'three' = a part with three legs (exactly one
+  // "legs" step, no "leads"), mode 'two' = a part with two leads (exactly one "leads" step, no "legs").
+  function checkDrawing(v, mode = 'three') {
+    if (!Array.isArray(v) || v.length < 1 || v.length > 40) return 'must be a list of 1 to 40 drawing steps';
+    let legs = 0, leads = 0;
     for (const [i, s] of v.entries()) {
       const at = `step ${i + 1}`;
       if (!s || typeof s !== 'object' || Array.isArray(s)) return `${at}: must be an object`;
@@ -98,15 +139,18 @@ const PartCheck = (() => {
         const bad = checkDrawValue(rule, s[k]);
         if (bad) return `${at}: ${k} ${bad}`;
       }
+      if (SHAPES.includes(s.op) && s.fill === undefined && s.stroke === undefined) return `${at}: ${s.op} needs "fill" or "stroke"`;
       if (s.op === 'legs') legs++;
+      if (s.op === 'leads') leads++;
     }
-    return legs === 1 ? null : 'must contain exactly one "legs" step';
+    if (mode === 'two') return leads === 1 && legs === 0 ? null : 'must contain exactly one "leads" step and no "legs" step';
+    return legs === 1 && leads === 0 ? null : 'must contain exactly one "legs" step and no "leads" step';
   }
 
   // Returns a message when the value is wrong, otherwise null
   function checkField(spec, v, comp, cat) {
     if (spec.boolean) return typeof v === 'boolean' ? null : 'must be true or false';
-    if (spec.drawing) return checkDrawing(v);
+    if (spec.drawing) return checkDrawing(v, spec.drawing === 'two' ? 'two' : 'three');
     if (spec.enum) {
       const list = spec.enum === '@packages' ? Object.keys(cat.packages) : spec.enum === '@models' ? modelsOfKind(cat, comp.kind) : spec.enum;
       return list.includes(v) ? null : `must be one of ${list.join(', ')}`;
@@ -178,7 +222,7 @@ const PartCheck = (() => {
     if (pk.package !== id) p.push(`"package" must be "${id}"`);
     if (!Array.isArray(pk.pmax) || pk.pmax.length !== 2) p.push('"pmax" must be [min, max]');
     if (pk.drawing !== undefined) {
-      const bad = checkDrawing(pk.drawing);
+      const bad = checkDrawing(pk.drawing, 'three');
       if (bad) p.push(`drawing: ${bad}`);
     }
     return p;

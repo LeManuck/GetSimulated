@@ -39,3 +39,6 @@ jobs:
       - name: Check part library
         working-directory: library
         run: node src/parts/check.js
+      - name: Check pictures (every component is drawn without errors)
+        working-directory: library
+        run: node src/pictures-test.js

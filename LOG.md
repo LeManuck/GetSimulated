@@ -8,8 +8,26 @@
 
 ---
 
-## 2026-12-17: v1.16.0, part pictures from data
-**Changes** (branch `feature/part-pictures`; new: `assets/js/pictures.js`; changed: `assets/js/partcheck.js`, `library/src/catalog/catalog.js`, `library/parts/kinds/bjt.json`, `library/parts/kinds/mosfet.json`, `library/parts/packages/TO92.json`, `library/parts/packages/TO220.json`, `assets/js/parts.js` (generated), `assets/js/version.js`, `index.html`, `library/parts/IMPORT.md`, `library/parts/README.md`, `LOG.md`)
+## 2026-12-18: v1.17.0, realistic pictures for every component
+**Changes** (branch `feature/part-looks`; new: `library/src/pictures-test.js`; changed: `assets/js/pictures.js`, `assets/js/partcheck.js`, `library/parts/packages/TO92.json`, `library/parts/packages/TO220.json`, `library/parts/kinds/bjt.json`, `library/parts/kinds/mosfet.json`, `assets/js/parts.js` (generated), `assets/js/version.js`, `index.html`, `.github/workflows/ci.yml`, `library/parts/IMPORT.md`, `LOG.md`)
+- **Picture view looks like the real parts.** Gradients, rim lights, gloss, outlines and soft drop shadows replace the flat shapes. Resistor: tan body with colour bands wrapped in cylinder shading. LED: glass dome with a radial gradient, flat cathode edge, highlights and a halo that grows with the current. Diodes: black epoxy with a silver cathode band; the 1N4148 is an amber glass body. Battery: dark casing with a red band, a metal terminal, a gloss and the voltage printed on it. AC source: bezel with a glowing sine. Capacitors: blue electrolytic can with a silver minus stripe and the value printed, orange ceramic disc, yellow tantalum bead with a dark plus stripe, red film box. Inductor: copper winding. Switch: housing with a metal lever and ball that moves with the state. Transistors: legs that converge towards the body like a real TO-92, black body with a rounded end, rim light and gloss, brushed metal tab with a hole on the TO-220, and a print with the code and the type (NPN, PNP, N-MOS, P-MOS).
+- **Richer picture language** (same validated steps, more of them): gradient fills (linear and radial), outlines (`stroke`), `ellipse`, `polygon`, `polyline`, `line`, `leads` (two leads for two-pin parts), `bend` and `spread` on `legs`, `bold` and `@type` on `text`, `glow` for halos; up to 40 steps. The package pictures of TO-92 and TO-220 use them. Parts and packages can use all of it; the limits are checked by `checkDrawing()` in `partcheck.js` in the build, the browser import and the issue submissions.
+- **One renderer for everything.** `pictures.js` now draws the transistors from data and builds the other components from lists of the same steps, so moving those lists into catalog files later needs no new renderer. Pin positions, body areas, labels and hit areas are unchanged. The built-in drawing in `app.js` is still the fallback, and the first error is logged to the console once.
+- **CI** gets a pictures check (`library/src/pictures-test.js`): it loads `pictures.js` with a recording canvas and draws every component, transistor code, capacitor type, LED on and off and switch state in four rotations, and fails when a drawing throws or draws nothing.
+- **Docs:** the steps, keys, limits and an example in `library/parts/IMPORT.md`.
+- **Cache:** `?v` raised for `version.js`, `parts.js`, `partcheck.js` and `pictures.js`.
+
+**Verification**
+- Not yet looked at in a browser: the check can only tell that every drawing runs, not how it looks. The maintainer should check both themes and a zoomed view after the deploy; adjustments are expected.
+
+**Notes**
+- The pictures of the non-transistor components are not catalog data yet; they are lists in `pictures.js`.
+- The schematic view is unchanged, and a new package still needs simulator code.
+
+---
+
+## 2026-12-17: v1.16.0, part pictures from data (PR #12)
+**Changes** (new: `assets/js/pictures.js`; changed: `assets/js/partcheck.js`, `library/src/catalog/catalog.js`, `library/parts/kinds/bjt.json`, `library/parts/kinds/mosfet.json`, `library/parts/packages/TO92.json`, `library/parts/packages/TO220.json`, `assets/js/parts.js` (generated), `assets/js/version.js`, `index.html`, `library/parts/IMPORT.md`, `library/parts/README.md`, `LOG.md`)
 - **Pictures are data.** In the Picture view a transistor is now drawn from a list of drawing steps (`legs`, `box`, `circle`, `text`) instead of fixed code. The default picture is the `drawing` in the package file; the TO-92 and TO-220 pictures moved from `app.js` into `packages/TO92.json` and `TO220.json` with the same shapes and colours. A part can replace it with its own optional `drawing` field (new in the `bjt` and `mosfet` kinds), for example another body colour or text. Coordinates are pixels in the part's own frame (x along the legs, y across them, legs at -24, 0 and 24); text stays upright when the part is rotated.
 - **`assets/js/pictures.js`** (new, loaded after `app.js`) wraps `real()` and draws the steps of the part or its package. `app.js` is unchanged and its built-in drawing is the fallback when a drawing or `PARTSCHEMA` is missing or anything goes wrong.
 - **Validation.** `checkDrawing()` in `partcheck.js` allows only the four steps with bounded numbers, colours (`#rgb`, `#rrggbb`, `rgba()`) and text (`@code` or up to 16 plain characters), at most 24 steps and exactly one `legs` step. The same code runs in the build, the CI check, the browser import and the issue submissions, so a picture can only carry shapes. New `validatePackage()` checks package files, including their drawing.
@@ -503,8 +521,9 @@
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
 - Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
-- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, and transistors can carry their own picture; LEDs, diodes and capacitors are still drawn by code and a new package needs simulator code.
+- The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, and transistors can carry their own picture; the pictures of the other components are lists of the same steps inside `pictures.js` (not catalog data yet), and a new package needs simulator code.
 - Imported parts live in one browser only and need a page reload; submitted parts are published automatically without a person looking at them (see the v1.15.0 entry for the limits).
+- The look of the Picture view can only be judged in a browser; the CI check proves that every drawing runs, not that it looks right.
 
 ---
 
