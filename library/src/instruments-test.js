@@ -61,7 +61,7 @@ run(js('instruments.js'));
 
 const problems = [];
 const check = (ok, msg) => { if (!ok) problems.push(msg); };
-const near = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
+const close = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
 
 check(run('FG !== null && typeof FG === "object"'), 'FG was not created (a global it needs is missing)');
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
@@ -79,10 +79,10 @@ const w = JSON.parse(run(`(() => {
   c.wf = 'tri';   o.tri = [FG.wave(c, 1 / 200), FG.wave(c, 3 / 200), FG.wave(c, 0)];
   return JSON.stringify(o);
 })()`));
-check(near(w.dc, 5), `DC output ${w.dc}, expected 5 (the offset must not apply)`);
-check(near(w.sine[0], 1) && near(w.sine[1], 6) && near(w.sine[2], -4), `sine ${w.sine}, expected 1, 6, -4`);
-check(near(w.sq[0], 6) && near(w.sq[1], -4), `square ${w.sq}, expected 6, -4`);
-check(near(w.tri[0], 6) && near(w.tri[1], -4) && near(w.tri[2], 1), `triangle ${w.tri}, expected 6, -4, 1`);
+check(close(w.dc, 5), `DC output ${w.dc}, expected 5 (the offset must not apply)`);
+check(close(w.sine[0], 1) && close(w.sine[1], 6) && close(w.sine[2], -4), `sine ${w.sine}, expected 1, 6, -4`);
+check(close(w.sq[0], 6) && close(w.sq[1], -4), `square ${w.sq}, expected 6, -4`);
+check(close(w.tri[0], 6) && close(w.tri[1], -4) && close(w.tri[2], 1), `triangle ${w.tri}, expected 6, -4, 1`);
 
 // ---------- knobs ----------
 for (const [val, f, ofs] of [[12.34, 50, 2.5], [0, 0.1, -10], [30, 10000, 10], [7.07, 1234, -3.3], [29.99, 1, 0]]) {
@@ -91,9 +91,9 @@ for (const [val, f, ofs] of [[12.34, 50, 2.5], [0, 0.1, -10], [30, 10000, 10], [
     for (const id of ['lvl', 'fine', 'frq', 'ofs']) { const t = FG.knobT[id](c); o[id] = t; FG.knobPut[id](c, t); }
     return JSON.stringify({ before: JSON.parse(before), after: c, o });
   })()`));
-  check(near(r.after.val, r.before.val, 0.0051), `level ${val} changed to ${r.after.val} by turning the knobs to where they already are`);
+  check(close(r.after.val, r.before.val, 0.0051), `level ${val} changed to ${r.after.val} by turning the knobs to where they already are`);
   check(Math.abs(Math.log10(r.after.f / r.before.f)) < 0.003, `frequency ${f} changed to ${r.after.f}`);
-  check(near(r.after.ofs, r.before.ofs, 0.051), `offset ${ofs} changed to ${r.after.ofs}`);
+  check(close(r.after.ofs, r.before.ofs, 0.051), `offset ${ofs} changed to ${r.after.ofs}`);
   for (const [id, t] of Object.entries(r.o)) check(t >= 0 && t <= 1, `knob ${id} position ${t} is outside 0..1`);
 }
 check(run('(() => { const c = { val: 5.5, f: 50, ofs: 0 }; FG.knobPut.lvl(c, 1); return c.val; })()') <= 30, 'the level knob went above 30 V');
@@ -114,7 +114,7 @@ run(`
   step();
 `);
 check(run('net.els.find(e => e.c.t === "F").k === 2 && net.N === 3'), 'build() did not give the generator its own unknown (e.k, net.N)');
-check(near(run('seen[0]'), 5), `step() should see the output at S.t + dt (sine peak 5 V), saw ${run('seen[0]')}`);
+check(close(run('seen[0]'), 5), `step() should see the output at S.t + dt (sine peak 5 V), saw ${run('seen[0]')}`);
 check(run('S.comps[0].val') === 5, 'step() did not restore the set level');
 
 // ---------- hit areas ----------
@@ -122,7 +122,8 @@ check(run('FG.controlAt({}, 8, -80)').id === 'lvl', 'the LEVEL knob is not found
 check(run('FG.controlAt({}, 64, -48)').id === 'ofs', 'the OFFSET knob is not found at its centre');
 check(run('FG.controlAt({}, 36, -74)').m === 'sine', 'the SIN button is not found');
 check(run('FG.controlAt({}, 36, -120)') === null, 'the display must not be a control');
-check(run('(() => { const l = FG.toLocal({ x: 2, y: 3, r: 1 }, 2 * 24 + 5, 3 * 24 - 40); return l[0] + "," + l[1]; })()') === '-40,5', 'toLocal does not invert the rotation of lw()');
+// lw() of core.js maps the local point (-40, -5) of a part with rotation 1 at grid (2, 3) to world (53, 32)
+check(run('(() => { const l = FG.toLocal({ x: 2, y: 3, r: 1 }, 53, 32); return l[0] + "," + l[1]; })()') === '-40,-5', 'toLocal does not invert the rotation of lw()');
 
 // ---------- drawing ----------
 for (const wf of ['dc', 'sine', 'square', 'tri']) {
