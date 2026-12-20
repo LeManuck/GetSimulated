@@ -151,6 +151,18 @@
     "en:Electric battery": {
       "last": "2026-12-19T09:24:28.332Z",
       "facts": 12
+    },
+    "en:Crystal oscillator": {
+      "last": "2026-12-20T09:31:44.300Z",
+      "facts": 8
+    },
+    "en:Oscilloscope": {
+      "last": "2026-12-20T09:31:44.300Z",
+      "facts": 7
+    },
+    "en:Multimeter": {
+      "last": "2026-12-20T09:31:44.300Z",
+      "facts": 8
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-19T09:24:28.332Z",
+  "generated": "2026-12-20T09:31:44.300Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 389,
+    "facts": 412,
     "byStatus": {
-      "unverified": 389
+      "unverified": 412
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -963,6 +963,114 @@
         {
           "title": "Kirchhoff's circuit laws (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "2b22ab7716f6",
+      "component": "crystal oscillator",
+      "kind": "behavior",
+      "claim": "A crystal oscillator utilizes a piezoelectric crystal to function as a frequency-selective element in the circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "9c15dfd11b66",
+      "component": "crystal oscillator",
+      "kind": "behavior",
+      "claim": "Applying a voltage to the electrodes on the crystal causes it to change shape due to inverse piezoelectricity.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "3f3e0e8f3aa4",
+      "component": "crystal oscillator",
+      "kind": "limit",
+      "claim": "Quartz crystals are manufactured to operate across frequencies spanning from a few tens of kilohertz up to hundreds of megahertz.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "0eaea44b2d15",
+      "component": "crystal oscillator",
+      "kind": "property",
+      "claim": "Quartz resonators exhibit a significantly higher Q factor and lower energy loss per cycle compared to discrete inductors and capacitors.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "8f9264c2e1d7",
+      "component": "crystal oscillator",
+      "kind": "type",
+      "claim": "The most common material utilized for the piezoelectric resonator is a quartz crystal.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "a3c32f33227b",
+      "component": "crystal oscillator",
+      "kind": "behavior",
+      "claim": "The quartz crystal electrically behaves similar to an RLC circuit network.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "637476568ccb",
+      "component": "crystal oscillator",
+      "kind": "limit",
+      "claim": "Thin-film bulk acoustic resonators are utilized when resonance is needed above roughly 1.5 GHz.",
+      "quantity": {
+        "value": 1.5,
+        "unit": "GHz"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "edad5a6aae3d",
+      "component": "crystal oscillator",
+      "kind": "type",
+      "claim": "Thin-film bulk acoustic resonators can substitute quartz crystals in ultra-high frequency applications exceeding approximately 1.5 GHz.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Crystal oscillator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
         }
       ]
     },
@@ -2942,6 +3050,114 @@
       ]
     },
     {
+      "id": "edf68bbd8a07",
+      "component": "multimeter",
+      "kind": "property",
+      "claim": "A meter set to a 300 volt full scale with a sensitivity of 20000 ohms per volt will present an impedance of 6 megaohms.",
+      "quantity": {
+        "value": 20000,
+        "unit": "ohm per volt"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "e1f4c4868b67",
+      "component": "multimeter",
+      "kind": "property",
+      "claim": "A multimeter with a 50 microamp movement has a sensitivity of 20000 ohms per volt.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "7178ff3d334f",
+      "component": "multimeter",
+      "kind": "type",
+      "claim": "A typical multimeter can measure voltage, resistance, and current as a voltmeter, ohmmeter, and ammeter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "d914b090e827",
+      "component": "multimeter",
+      "kind": "property",
+      "claim": "A vacuum tube voltmeter has a fixed input impedance of typically 1 megaohm or more.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "3311ba4c0543",
+      "component": "multimeter",
+      "kind": "property",
+      "claim": "Multipliers used as series resistances allow multimeters to read voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "16bcb60ee857",
+      "component": "multimeter",
+      "kind": "wiring",
+      "claim": "Rectifiers are needed in multimeters to measure alternating currents or voltages.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "f1f7c4cdf108",
+      "component": "multimeter",
+      "kind": "behavior",
+      "claim": "Shunts used in parallel with the basic movement allow multimeters to read heavier currents.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "22695d097380",
+      "component": "multimeter",
+      "kind": "property",
+      "claim": "The basic moving coil meter is generally suitable for direct current measurements in the range of 10 microamps to 100 milliamps.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Multimeter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
       "id": "4c7a4c088791",
       "component": "operational amplifier",
       "kind": "wiring",
@@ -3159,6 +3375,45 @@
         {
           "title": "Operational amplifier (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ]
+    },
+    {
+      "id": "883a149505db",
+      "component": "oscilloscope",
+      "kind": "behavior",
+      "claim": "An oscilloscope graphically displays varying voltages of one or more signals as a function of time.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
+        }
+      ]
+    },
+    {
+      "id": "bee065275642",
+      "component": "oscilloscope",
+      "kind": "property",
+      "claim": "General-purpose oscilloscopes usually present an input impedance of 1 megohm in parallel with a small capacitance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
+        }
+      ]
+    },
+    {
+      "id": "6dc02fc09640",
+      "component": "oscilloscope",
+      "kind": "property",
+      "claim": "Scopes for use with very high frequencies may have 50 ohm inputs.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
         }
       ]
     },
@@ -3431,6 +3686,58 @@
         {
           "title": "Potentiometer (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "6d3717a06cea",
+      "component": "probe",
+      "kind": "property",
+      "claim": "A probe connects to an input and typically has a resistor of ten times the oscilloscope input impedance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
+        }
+      ]
+    },
+    {
+      "id": "c12b33eb7bd9",
+      "component": "probe",
+      "kind": "property",
+      "claim": "A ten times probe provides an attenuation factor of 0.1.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
+        }
+      ]
+    },
+    {
+      "id": "c86c76833bff",
+      "component": "probe",
+      "kind": "property",
+      "claim": "A typical 10x probe uses a 9 megohm series resistor shunted by a low-value capacitor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
+        }
+      ]
+    },
+    {
+      "id": "4b88e3d906e9",
+      "component": "probe",
+      "kind": "behavior",
+      "claim": "Attenuation probes minimize the capacitive load presented by the probe cable from the signal being measured.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Oscilloscope (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Oscilloscope"
         }
       ]
     },
