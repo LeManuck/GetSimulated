@@ -143,6 +143,7 @@ const FG = (() => {
     return s;
   }
   const fmtV = x => clamp(+x || 0, 0, 99.99).toFixed(2).padStart(5, '0');
+  const plain = v => String(+(+v).toFixed(2)); // 12.5, 0.5, 30: for the input fields of the inspector
 
   const DISP = new WeakMap(); // smoothed current and power for the display (not saved with the circuit)
   const disp = c => {
@@ -273,10 +274,10 @@ const FG = (() => {
     for (const id of ['#sv', '#iv']) { const e = $(id); if (e && e.closest('.prop-row')) e.closest('.prop-row').remove(); }
     const ac = c.wf !== 'dc';
     const opt = (v, n) => `<option value="${v}"${c.wf === v ? ' selected' : ''}>${loc(n)}</option>`;
-    const row = (label, id, val, unit) => `<div class="prop-row"><label>${label}</label><input id="${id}" value="${val}" autocomplete="off"><span class="unit">${unit}</span></div>`;
+    const row = (label, id, val, unit) => `<div class="prop-row"><label>${label}</label><input id="${id}" value="${val}" autocomplete="off"><span style="font-weight:600; min-width:20px;">${unit}</span></div>`;
     group.insertAdjacentHTML('afterbegin',
       `<div class="prop-row"><label>${loc('Mode')}</label><select id="fgm">${opt('dc', 'DC')}${opt('sine', 'Sine')}${opt('square', 'Square')}${opt('tri', 'Triangle')}</select></div>` +
-      row(loc(ac ? 'Amplitude' : 'Voltage'), 'fgl', fmt(c.val, '').replace(/[^0-9.eE+-]/g, ''), 'V') +
+      row(loc(ac ? 'Amplitude' : 'Voltage'), 'fgl', plain(c.val), 'V') +
       (ac ? row(loc('Frequency'), 'fgf', +c.f.toPrecision(4), 'Hz') + row(loc('Offset'), 'fgo', c.ofs, 'V') : '') +
       `<div class="temp-note" style="margin:6px 0">${loc('Drag a knob on the instrument or use the mouse wheel over it. Press a mode button to change the waveform.')}</div>`);
     const set = (id, fn) => { const e = $(id); if (e) e.onchange = () => { snap(); fn(e.value); ui(); }; };
@@ -291,7 +292,7 @@ const FG = (() => {
   // Knob turned: keep the inspector fields in step without rebuilding the panel
   function sync(c) {
     const put = (id, v) => { const e = $(id); if (e && document.activeElement !== e) e.value = v; };
-    put('#fgl', fmt(c.val, '').replace(/[^0-9.eE+-]/g, ''));
+    put('#fgl', plain(c.val));
     put('#fgf', +c.f.toPrecision(4));
     put('#fgo', c.ofs);
   }
@@ -364,6 +365,9 @@ const FG = (() => {
       return;
     }
   }, { capture: true, passive: false });
+
+  // app.js translated the page before these texts existed
+  if (typeof applyI18n === 'function') applyI18n();
 
   return { wave, ops, norm, fmt4, fmtV, knobT, knobPut, knobStep, KNOB, MODES, controlAt, toLocal, BODY, LIMITS: { LVL_MAX, F_MIN, F_MAX, OFS_MAX } };
 })();
