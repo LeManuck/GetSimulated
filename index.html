@@ -204,6 +204,7 @@
           <li data-i18n-html="<b>Transistor:</b> one component for every kind. Select it, then change the <b>Code</b> (2N3904, BC547, TIP31C, 2N7000, IRF540N and more) in the right panel. The kind (NPN/PNP/MOSFET), package (TO-92/TO-220), leg order and parameters follow the real part."></li>
           <li data-i18n-html="<b>Heat and explosions:</b> select a component to see its temperature. A short circuit, an LED without a resistor, or a reversed capacitor makes it hot and then it explodes. Fix the circuit, then press Reset Simulation."></li>
           <li data-i18n-html="<b>Generate Circuit:</b> the header button calculates component values from design formulas (for example the resistor for an LED) and places the circuit on the canvas. Available patterns: LED + resistor, voltage divider, RC charging, BC547 switch, BS170 switch and rectifier."></li>
+          <li data-i18n-html="<b>Function generator:</b> gives DC or a sine, square or triangle wave. Drag the knobs (LEVEL, FINE, FREQ, OFFSET) or use the mouse wheel over them, and press DC, SIN, SQR or TRI to choose the output."></li>
         </ul>
       </div>
     </div>
@@ -211,20 +212,21 @@
 </div>
 
 <!-- Required load order: i18n -> language dictionary -> version -> parts -> part check -> user parts -> core (tables + solver)
-     -> scope -> editor -> app (UI + boot) -> pictures (part pictures from data; wraps real() of app.js) -> generator.
-     User parts must come before core.js, because core.js builds its tables from PARTDB when it loads. Raise the ?v= of a
-     file whenever that file changes. -->
+     -> scope -> editor -> app (UI + boot) -> pictures (pictures of the parts; wraps real() of app.js) -> instruments (function
+     generator; wraps build, step, ui) -> generator. User parts must come before core.js, because core.js builds its tables
+     from PARTDB when it loads. Raise the ?v= of a file whenever that file changes. -->
 <script src="assets/js/i18n.js?v=20261206"></script>
 <script src="assets/js/lang-id.js?v=20261206"></script>
-<script src="assets/js/version.js?v=20261218"></script>
+<script src="assets/js/version.js?v=20261220"></script>
 <script src="assets/js/parts.js?v=20261218"></script>
 <script src="assets/js/partcheck.js?v=20261218"></script>
 <script src="assets/js/userparts.js?v=20261216"></script>
 <script src="assets/js/core.js?v=20261206"></script>
 <script src="assets/js/scope.js?v=20261206"></script>
 <script src="assets/js/editor.js?v=20261206"></script>
-<script src="assets/js/app.js?v=20261206"></script>
-<script src="assets/js/pictures.js?v=20261218"></script>
+<script src="assets/js/app.js?v=20261220"></script>
+<script src="assets/js/pictures.js?v=20261220"></script>
+<script src="assets/js/instruments.js?v=20261220"></script>
 <script src="assets/js/generator.js?v=20261206"></script>
 <script src="assets/js/gen-ui.js?v=20261206"></script>
 </body>
