@@ -341,6 +341,8 @@ new ResizeObserver(fit).observe(sc);
 
 const LED = c => c.val >= 2.8 ? '77,163,255' : c.val >= 2.05 ? '67,224,107' : c.val >= 1.95 ? '255,200,30' : '255,59,59';
 const BC = ['#111', '#7a4a21', '#d32f2f', '#f57c00', '#fbc02d', '#2e7d32', '#1976d2', '#7b1fa2', '#808080', '#fff'];
+// Radial parts stand on one side of their pin line in the Picture view (pictures.js); their label goes to the other side
+const RADIAL = { D: 1, C: 1 };
 
 // Open arrow head with its tip at (x, y) pointing in direction (ux, uy); appends to the path being built
 function arw(x, y, ux, uy) {
@@ -647,6 +649,12 @@ function draw() {
       cx.moveTo(m - 8, 0);
       for (let i = -8; i <= 8; i++) cx.lineTo(m + i, -6 * Math.sin(i / 8 * Math.PI));
       cx.moveTo(m + 13, 0); cx.lineTo(L, 0);
+    } else if (c.t == 'F') {
+      // Function generator: a circle with the waveform of its mode inside (fgSymbol in instruments.js)
+      cx.moveTo(0, 0); cx.lineTo(m - 13, 0);
+      cx.moveTo(m + 13, 0); cx.arc(m, 0, 13, 0, 7);
+      if (typeof fgSymbol == 'function') fgSymbol(c, m);
+      cx.moveTo(m + 13, 0); cx.lineTo(L, 0);
     } else if (c.t == 'D' || c.t == 'J') {
       const a = c.t == 'D' ? Math.min(1, Math.max(0, c.i) / .015) : 0;
       if (a > .02) {
@@ -668,7 +676,7 @@ function draw() {
     }
     cx.stroke();
     cx.shadowBlur = 0;
-    if (c.t == 'V' || c.t == 'A') {
+    if (c.t == 'V' || c.t == 'A' || c.t == 'F') {
       cx.font = 'bold 11px system-ui';
       cx.fillText('+', L - 10, -8);
       cx.fillText('−', 4, -8);
@@ -694,6 +702,8 @@ function draw() {
     cx.restore();
 
     if (c.t == 'G') continue;
+    // The function generator shows its own values on its display in the Picture view
+    if (c.t == 'F' && S.real) continue;
 
     // Component text labels on semi-transparent pill badges
     const d = D[c.r];
@@ -722,8 +732,15 @@ function draw() {
     const w2 = cx.measureText(l2).width;
     const boxW = Math.max(w1, w2) + 12;
     const boxH = 28;
-    const boxX = hz ? tx - boxW / 2 : tx - 4;
-    const boxY = ty - 12;
+    let boxX = hz ? tx - boxW / 2 : tx - 4;
+    let boxY = ty - 12;
+    // Radial parts (LED, capacitors) stand on one side of the pin line in the Picture view; the label goes to the other
+    // side: below the line when it is horizontal and the part stands up, left of the line when it is vertical
+    if (S.real && RADIAL[c.t] && (c.r == 0 || c.r == 1)) {
+      const q = ctr(c);
+      if (hz) { boxY = q[1] + 6; ty = boxY + 12; }
+      else { boxX = q[0] - 12 - boxW; tx = boxX + 4; }
+    }
 
     // Draw a clean background pill so labels never clash with wires
     cx.save();

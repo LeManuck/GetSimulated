@@ -42,3 +42,6 @@ jobs:
       - name: Check pictures (every component is drawn without errors)
         working-directory: library
         run: node src/pictures-test.js
+      - name: Check instruments (function generator)
+        working-directory: library
+        run: node src/instruments-test.js

@@ -8,6 +8,26 @@
 
 ---
 
+## 2026-12-20: v1.18.0, function generator, standing LED and capacitors
+**Changes** (branch `feature/function-generator`; new: `assets/js/instruments.js`, `library/src/instruments-test.js`; changed: `assets/js/pictures.js`, `assets/js/app.js`, `assets/js/version.js`, `index.html`, `.github/workflows/ci.yml`, `LOG.md`)
+- **Function generator** (new part: Pick Parts > Power, kind `F`). A bench instrument in the style of a bench power supply: black front panel, a seven-segment display with three rows (V = set level or amplitude, A = output current, W = power; in an AC mode the third row shows the frequency in Hz), four rotary knobs (LEVEL in whole volts, FINE in hundredths up to 0.99 V, FREQ logarithmic from 0.1 Hz to 10 kHz, OFFSET from -10 to +10 V), four mode buttons (DC, SIN, SQR, TRI), and a black (-), a decorative green GND and a red (+) terminal. Knobs turn by dragging around them (mouse or finger) or with the mouse wheel; the buttons are pressed. Level 0 to 30 V. DC mode gives the level; the AC modes give `offset + amplitude * wave`. The inspector has the same controls as fields (mode, level or amplitude, frequency, offset). The part is a voltage source with the same ideal 10 mohm internal resistance as the battery; the heating model treats it as a 5 A supply (explodes at about 5.6 A, for example a short circuit). Schematic view: a circle with the symbol of the chosen waveform.
+- **LED and capacitors stand up.** In the Picture view the LED and the four capacitor types are drawn as standing parts with their two legs bent out to the pins, like on a breadboard: a 5 mm LED with a dome, a flange with a flat cathode side and a halo that grows with the current; an electrolytic can with a silver minus stripe and the value printed on it; a ceramic disc, a tantalum bead and a film box. Their labels go to the other side of the pin line (`RADIAL` in `app.js`) and a press on the body selects the part (the old hit area was only the pin line). Resistors, diodes, inductors, batteries, switches and the AC source stay on the line between their pins like their real axial form.
+- **How the generator is added without touching `core.js` and `editor.js`.** `instruments.js` registers kind `F` in the tables `T`, `PIN`, `TC`, `IC`, `TH` and in `PICKER`, and wraps `build()` (gives the source its own unknown), `step()` (sets the output of the waveform for the step and restores the set level after it, so labels, saves and undo show the set value), `pwr()`, `whyOf()` and `ui()` (the inspector). The picture is a list of the drawing steps of `pictures.js` (`FG.ops`). Presses are caught in the capture phase before the editor, with the editor's own checks first (a pin or a handle of the selected wire still go to the editor). The component fields `wf`, `ofs`, `f` and `val` are saved with the circuit like any other field.
+- **`app.js`** (small changes): label side of the radial parts, no label for the generator in the Picture view (the display shows the values), the schematic symbol, the plus and minus marks on the generator, and `RADIAL`.
+- **CI** gets an instruments check (`library/src/instruments-test.js`): waveforms (DC, sine, square, triangle with offset), the knob mapping and its limits, the display format, the hooks into `build()` and `step()`, the hit areas and the inverse of `lw()`, and drawing in every mode, dead and alive, in four rotations. The pictures check now also draws the standing LED and capacitors.
+- **Cache:** `?v` raised for `version.js`, `app.js` and `pictures.js`; `instruments.js` is new. The help tips have an entry for the generator, translated from `instruments.js`.
+
+**Verification**
+- Not yet looked at in a browser. The checks prove that the logic runs, not how it looks or feels: the maintainer should try the knobs with a mouse and with a finger, the wheel, the four modes, rotating and moving the instrument, a short circuit, and the oscilloscope on a square wave, in both themes.
+
+**Notes**
+- The instrument is about 6.5 grid squares tall and stands above its pins, so wires can run behind it; the router does not know its body. Rotating it turns the whole instrument.
+- No current limit (C.C) knob yet, and the output is ideal (no 50 ohm output resistance). Frequencies above about 1 kHz need the time step set to Slow (10 us) to have enough samples per period.
+- Moving the radial parts' labels only changes the Picture view; in the schematic view labels are where they were.
+- The generator and the new looks are not catalog data; the radial looks are lists in `pictures.js` and the generator is code in `instruments.js`.
+
+---
+
 ## 2026-12-18: v1.17.0, realistic pictures for every component
 **Changes** (branch `feature/part-looks`; new: `library/src/pictures-test.js`; changed: `assets/js/pictures.js`, `assets/js/partcheck.js`, `library/parts/packages/TO92.json`, `library/parts/packages/TO220.json`, `library/parts/kinds/bjt.json`, `library/parts/kinds/mosfet.json`, `assets/js/parts.js` (generated), `assets/js/version.js`, `index.html`, `.github/workflows/ci.yml`, `library/parts/IMPORT.md`, `LOG.md`)
 - **Picture view looks like the real parts.** Gradients, rim lights, gloss, outlines and soft drop shadows replace the flat shapes. Resistor: tan body with colour bands wrapped in cylinder shading. LED: glass dome with a radial gradient, flat cathode edge, highlights and a halo that grows with the current. Diodes: black epoxy with a silver cathode band; the 1N4148 is an amber glass body. Battery: dark casing with a red band, a metal terminal, a gloss and the voltage printed on it. AC source: bezel with a glowing sine. Capacitors: blue electrolytic can with a silver minus stripe and the value printed, orange ceramic disc, yellow tantalum bead with a dark plus stripe, red film box. Inductor: copper winding. Switch: housing with a metal lever and ball that moves with the state. Transistors: legs that converge towards the body like a real TO-92, black body with a rounded end, rim light and gloss, brushed metal tab with a hole on the TO-220, and a print with the code and the type (NPN, PNP, N-MOS, P-MOS).
@@ -18,7 +38,7 @@
 - **Cache:** `?v` raised for `version.js`, `parts.js`, `partcheck.js` and `pictures.js`.
 
 **Verification**
-- Not yet looked at in a browser: the check can only tell that every drawing runs, not how it looks. The maintainer should check both themes and a zoomed view after the deploy; adjustments are expected.
+- Looked at in the browser by the maintainer after the deploy (both themes): the looks were found good. The LED was still drawn on the pin line like a schematic symbol; that is changed in v1.18.0.
 
 **Notes**
 - The pictures of the non-transistor components are not catalog data yet; they are lists in `pictures.js`.
@@ -519,11 +539,12 @@
 ## Known limitations (current)
 - Transistor leg orders and parameters in the catalog were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job or submitted through the Parts library stay `proposed` until a maintainer checks them against a datasheet and marks them `reviewed`.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
-- Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it.
+- Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it. The router does not know the body of the standing LED and capacitors or of the function generator, which stand above their pins.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
 - The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, and transistors can carry their own picture; the pictures of the other components are lists of the same steps inside `pictures.js` (not catalog data yet), and a new package needs simulator code.
+- The function generator is an ideal source (no output resistance, no current limit knob); above about 1 kHz the time step has to be set to Slow.
 - Imported parts live in one browser only and need a page reload; submitted parts are published automatically without a person looking at them (see the v1.15.0 entry for the limits).
-- The look of the Picture view can only be judged in a browser; the CI check proves that every drawing runs, not that it looks right.
+- The look and the feel of the Picture view and of the generator's knobs can only be judged in a browser; the CI checks prove that every drawing runs and that the logic is right, not that it looks right.
 
 ---
 
