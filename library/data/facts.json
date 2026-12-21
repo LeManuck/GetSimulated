@@ -5947,6 +5947,504 @@
       ],
       "first_seen": "2026-12-20",
       "last_seen": "2026-12-20"
+    },
+    {
+      "id": "9a24fb7f522e",
+      "component": "heat sink",
+      "kind": "type",
+      "claim": "A heat sink acts as a passive heat exchanger transferring thermal energy from a semiconductor or mechanical device to a fluid medium like air or liquid.",
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "1d31922e1dac",
+      "component": "heat sink",
+      "kind": "property",
+      "claim": "Heat sinks are typically fabricated from materials possessing high thermal conductivity such as aluminum or copper.",
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "994e0b8497e2",
+      "component": "heat sink",
+      "kind": "behavior",
+      "claim": "Fourier's law of heat conduction dictates that heat transfers proportionally to the temperature gradient and cross-sectional area from a hotter region to a cooler one.",
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "8372f79d9b53",
+      "component": "heat sink",
+      "kind": "property",
+      "claim": "Thermal resistance for semiconductor heat sinks is measured in degrees Celsius per watt.",
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "13a66a84bba1",
+      "component": "heat sink",
+      "kind": "limit",
+      "claim": "Commercial extruded aluminum heat sinks feature thermal resistances ranging from 0.4 °C/W for large TO-3 sinks up to 85 °C/W for clip-on TO-92 sinks.",
+      "quantity": {
+        "value": 85,
+        "unit": "°C/W"
+      },
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "709054245e3f",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "The 2N3055 power transistor in a TO-3 package exhibits an internal thermal resistance from junction to case of 1.52 °C/W.",
+      "quantity": {
+        "value": 1.52,
+        "unit": "°C/W"
+      },
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "85d15b5978f7",
+      "component": "heat sink",
+      "kind": "property",
+      "claim": "Contact resistance between a device case and heat sink spans between 0.5 and 1.7 °C/W based on case dimensions and the application of thermal grease or mica washers.",
+      "quantity": {
+        "value": 1.7,
+        "unit": "°C/W"
+      },
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "4169c81d5958",
+      "component": "heat sink",
+      "kind": "property",
+      "claim": "Aluminum alloy 1050 possesses a high thermal conductivity value of 229 W/(m·K) alongside a heat capacity of 922 J/(kg·K).",
+      "quantity": {
+        "value": 922,
+        "unit": "J/(kg·K)"
+      },
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "aab32c40a910",
+      "component": "heat sink",
+      "kind": "property",
+      "claim": "Aluminum alloys 6060 and 6063 are frequently utilized for heat sinks, providing thermal conductivities of 166 and 201 W/(m·K) respectively.",
+      "quantity": {
+        "value": 201,
+        "unit": "W/(m·K)"
+      },
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "da89b2181107",
+      "component": "heat sink",
+      "kind": "property",
+      "claim": "Pure copper exhibits a superior thermal conductivity of approximately 400 W/(m·K), which is roughly twice that of aluminum.",
+      "quantity": {
+        "value": 400,
+        "unit": "W/(m·K)"
+      },
+      "sources": [
+        {
+          "title": "Heat sink (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Heat_sink"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "b41e7d2a6d19",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "Joule heating is the process where electric current passing through a conductor produces heat.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "7a160bde5948",
+      "component": "fuse",
+      "kind": "safety",
+      "claim": "Electric fuses act as safety devices that break a circuit by melting when enough current heats them to their melting point.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "deb51bb1be18",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The heating power generated by an electrical conductor equals the product of its resistance and the square of the current.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "6b5909e3d8b3",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Superconducting materials do not experience Joule heating because they have zero electrical resistance in the superconducting state.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "93da3bddfb38",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The generalized power equation for Joule heating is P equals the product of current and voltage drop.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "04ea274b9bca",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "For a resistor, power can be calculated as the square of current multiplied by resistance.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "6ce861fe8128",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Power dissipated as heat in a resistor can be expressed as the square of the voltage divided by the resistance.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "1152a6ea1ba6",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The average Joule-heating power in an ideal AC resistor equals the product of root mean square voltage and root mean square current.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "f83b1e2a80e2",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The average Joule-heating power for an AC circuit with nonzero reactance equals the product of root mean square voltage, root mean square current, and the cosine of the phase difference.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "2ad04c5e102a",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The differential form of Joule heating for power per unit volume is the dot product of current density and electric field.",
+      "sources": [
+        {
+          "title": "Joule heating (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "4047ec555cfe",
+      "component": "breadboard",
+      "kind": "limit",
+      "claim": "Modern solderless breadboards have a signaling frequency limit of about 10 megahertz.",
+      "quantity": {
+        "value": 10,
+        "unit": "MHz"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "837e3701b031",
+      "component": "breadboard",
+      "kind": "property",
+      "claim": "The standard spacing between spring clips or lead pitch on a solderless breadboard is 0.1 inches or 2.54 millimeters.",
+      "quantity": {
+        "value": 2.54,
+        "unit": "mm"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "40c448f99e95",
+      "component": "breadboard",
+      "kind": "limit",
+      "claim": "Breadboard spring clips are typically rated for a maximum limit of 1 ampere at 5 volts.",
+      "quantity": {
+        "value": 1,
+        "unit": "A"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "e20f48c4264e",
+      "component": "breadboard",
+      "kind": "limit",
+      "claim": "Breadboard spring clips can handle 0.333 amperes at 15 volts up to a maximum power of 5 watts.",
+      "quantity": {
+        "value": 5,
+        "unit": "W"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "badc8d3be347",
+      "component": "breadboard",
+      "kind": "wiring",
+      "claim": "A standard terminal strip row on a breadboard electrically connects five clips in a row on each side of the central notch.",
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "d3081f9e8d7f",
+      "component": "breadboard",
+      "kind": "type",
+      "claim": "A full-size terminal breadboard strip typically consists of around 56 to 65 rows of connectors.",
+      "quantity": {
+        "value": 65,
+        "unit": "rows"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "5cbfc688a8e7",
+      "component": "breadboard",
+      "kind": "property",
+      "claim": "A typical solderless breadboard contains 784 to 910 tie points formed by terminal and bus strips.",
+      "quantity": {
+        "value": 910,
+        "unit": "tie points"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "a6fcff5de091",
+      "component": "breadboard",
+      "kind": "property",
+      "claim": "Breadboards are designed in different configurations to accommodate 17, 30, or 64 rows in mini, half, and full sizes.",
+      "quantity": {
+        "value": 64,
+        "unit": "rows"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "903f077f6788",
+      "component": "wire",
+      "kind": "property",
+      "claim": "Jump wire material for ready-made or homemade wires should usually be 22 AWG solid copper wire.",
+      "quantity": {
+        "value": 22,
+        "unit": "AWG"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "0c83747cd6d5",
+      "component": "wire",
+      "kind": "property",
+      "claim": "The cross-sectional area for standard 22 AWG breadboard wire is 0.33 square millimeters.",
+      "quantity": {
+        "value": 0.33,
+        "unit": "mm2"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
+    },
+    {
+      "id": "c8c07cedd3da",
+      "component": "wire",
+      "kind": "wiring",
+      "claim": "Wire ends for breadboard jumpers should be stripped between 3/16 and 5/16 of an inch.",
+      "quantity": {
+        "value": 5,
+        "unit": "16 in"
+      },
+      "sources": [
+        {
+          "title": "Breadboard (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ],
+      "first_seen": "2026-12-21",
+      "last_seen": "2026-12-21"
     }
   ]
 }
