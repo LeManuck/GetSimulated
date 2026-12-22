@@ -188,6 +188,12 @@ function parse(s) {
   return +m[1] * ({ p: 1e-12, n: 1e-9, u: 1e-6, 'µ': 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6, G: 1e9 }[m[2]] || 1);
 }
 
+// Standing parts: in the Picture view the LED and the capacitors stand on two legs that go straight down. Their pins are
+// one square apart, at local grid points (1,0) and (2,0), and the body is above them (v < 0). The Schematic view keeps the
+// symbol between pins three squares apart. S.rv is set by views.js (the browser); without it (headless CI) the geometry
+// is the same in both views.
+const radial = c => !!(S.rv && S.real && (c.t == 'D' || c.t == 'C'));
+
 // Pin positions in grid coordinates. Two-leg components: pin 2 is 3 squares away in the rotation direction.
 // Transistors (parallel legs in a row, like the real part): the middle leg is at (x, y); the upper and lower legs are one
 // square to the side; the body is in front of the legs. The letter of each leg comes from the part code (tp(c).o) and the
@@ -202,6 +208,7 @@ const term = c => {
     }
     return P;
   }
+  if (radial(c)) return [[c.x + d[0], c.y + d[1]], [c.x + d[0] * 2, c.y + d[1] * 2]];
   return [a, c.t == 'G' ? a : [c.x + d[0] * 3, c.y + d[1] * 3]];
 };
 const K = p => p[0] + ',' + p[1];
@@ -213,7 +220,7 @@ const lw = (c, x, y) => {
 };
 
 // Body centre of a component in world pixels (used for the explosion effect)
-const ctr = c => is3(c) ? lw(c, bmx(c), 0) : [(c.x + D[c.r][0] * 1.5) * G, (c.y + D[c.r][1] * 1.5) * G];
+const ctr = c => is3(c) ? lw(c, bmx(c), 0) : radial(c) ? lw(c, 36, -45) : [(c.x + D[c.r][0] * 1.5) * G, (c.y + D[c.r][1] * 1.5) * G];
 
 function onSeg(p, a, b) {
   return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) == 0 &&
@@ -242,6 +249,7 @@ function route(a, b, ex) {
     const d = D[c.r];
     if (c.t == 'G') bk(c.x - d[1], c.y + d[0]);
     else if (is3(c)) for (const [u, v] of B3) bk(c.x + u * d[0] - v * d[1], c.y + u * d[1] + v * d[0]);
+    else if (radial(c)) { for (const u of [1, 2]) for (const v of [-1, -2, -3]) bk(c.x + u * d[0] - v * d[1], c.y + u * d[1] + v * d[0]); }
     else { bk(c.x + d[0], c.y + d[1]); bk(c.x + 2 * d[0], c.y + 2 * d[1]); }
     for (const p of term(c)) {
       xs.push(p[0]); ys.push(p[1]);
