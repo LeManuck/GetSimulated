@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-21T10:50:48.595Z",
+  "generated": "2026-12-22T10:27:43.547Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 443,
+    "facts": 472,
     "byStatus": {
-      "unverified": 443
+      "unverified": 472
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -740,6 +740,19 @@
       ]
     },
     {
+      "id": "117abfb402db",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Input capacitor blocks DC, allowing only AC to pass.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
       "id": "3548ed8139fb",
       "component": "capacitor",
       "kind": "behavior",
@@ -1203,6 +1216,71 @@
         {
           "title": "Crystal oscillator (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Crystal_oscillator"
+        }
+      ]
+    },
+    {
+      "id": "fe075f8c4398",
+      "component": "current mirror",
+      "kind": "property",
+      "claim": "Compliance voltage is the boundary voltage where mirror behavior changes; compliance range is the voltage range where it works.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Current mirror (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Current_mirror"
+        }
+      ]
+    },
+    {
+      "id": "6de7742e0376",
+      "component": "current mirror",
+      "kind": "behavior",
+      "claim": "Copies current from one active device to another, keeping output current constant regardless of loading.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Current mirror (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Current_mirror"
+        }
+      ]
+    },
+    {
+      "id": "7702d3ef28bc",
+      "component": "current mirror",
+      "kind": "behavior",
+      "claim": "Ideal current mirror acts as an inverting current amplifier that reverses current direction, equivalent to a current-controlled current source.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Current mirror (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Current_mirror"
+        }
+      ]
+    },
+    {
+      "id": "417ac31bd5f5",
+      "component": "current mirror",
+      "kind": "property",
+      "claim": "Minimum voltage drop across output part must be sufficient to keep output transistor in active mode.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Current mirror (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Current_mirror"
+        }
+      ]
+    },
+    {
+      "id": "1cd984505134",
+      "component": "current mirror",
+      "kind": "behavior",
+      "claim": "Used to provide bias currents and active loads in circuits.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Current mirror (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Current_mirror"
         }
       ]
     },
@@ -5622,6 +5700,45 @@
       ]
     },
     {
+      "id": "3ac18d026c41",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "A Darlington pair combines two bipolar transistors to function externally as a single transistor with high current gain.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "41308a0bb7db",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "A Darlington pair provides very high input impedance and an equal decrease in output impedance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "c7aebb69898e",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "A Darlington triplet incorporates a third transistor with its base connected to the emitter of the second transistor and all collectors tied together.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
       "id": "8bb68eb3bda7",
       "component": "transistor",
       "kind": "wiring",
@@ -5648,6 +5765,49 @@
       ]
     },
     {
+      "id": "ea500a268c09",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "A typical integrated Darlington power device can feature a current gain of 2400 at a collector current of 10 amperes.",
+      "quantity": {
+        "value": 2400,
+        "unit": ""
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "f32edafa39b0",
+      "component": "transistor",
+      "kind": "formula",
+      "claim": "Bandwidth limited by time constant rs(1-Av)CCB.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "7b7eb94967af",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "base is input, collector output, emitter common to both.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
       "id": "ffaf989c4767",
       "component": "transistor",
       "kind": "type",
@@ -5657,6 +5817,110 @@
         {
           "title": "Bipolar junction transistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "76ca7db65e64",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "common-emitter amplifier has a typical current gain of about 200.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "c5f6441ecd1e",
+      "component": "transistor",
+      "kind": "type",
+      "claim": "common-emitter amplifier is a voltage amplifier topology.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "5c4284abc14b",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "Common-emitter has higher input impedance and lower output impedance than common-base.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "a70414f7d820",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "Connecting a resistor of a few hundred ohms between the base and emitter terminals of the second transistor provides a discharge path for faster switching.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "196bf17b6d67",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "Current gain β is greater than 1, typically about 50.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "80e3e3d4f773",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "Darlington transistors exhibit slower turn-off speeds because the first transistor cannot actively shut off the second transistor's base current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "12571563b3cb",
+      "component": "transistor",
+      "kind": "formula",
+      "claim": "Effective base-collector capacitance is CCB(1-Av).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "8935e12de1d6",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "Emitter degeneration increases input impedance and reduces voltage gain.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
         }
       ]
     },
@@ -5700,6 +5964,32 @@
       ]
     },
     {
+      "id": "0f3834eb1ea6",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "output of common-emitter amplifier is 180° out of phase with input.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "2e83e3c73ce0",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "Reducing |Av| or source impedance, or using cascode, mitigates Miller effect.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
       "id": "709054245e3f",
       "component": "transistor",
       "kind": "property",
@@ -5717,6 +6007,19 @@
       ]
     },
     {
+      "id": "134934a83a5f",
+      "component": "transistor",
+      "kind": "limit",
+      "claim": "The base-emitter voltage requirement for a silicon Darlington transistor pair is approximately 1.3 volts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
       "id": "8aba682e7abd",
       "component": "transistor",
       "kind": "behavior",
@@ -5726,6 +6029,84 @@
         {
           "title": "Bipolar junction transistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "fbd3fdca461f",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "The collectors of both transistors in a Darlington pair are tied together.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "5d8f2706768e",
+      "component": "transistor",
+      "kind": "formula",
+      "claim": "The compound current gain of a Darlington pair equals the product of the individual transistor gains.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "bf4dad4135c9",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "The emitter of the first bipolar transistor connects directly to the base of the second in a Darlington pair.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "67ea16a37e86",
+      "component": "transistor",
+      "kind": "limit",
+      "claim": "The maximum collector current limit of a Darlington pair is determined by the maximum collector current rating of the second transistor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "84bbe1fb5a42",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "The saturation voltage of a Darlington transistor exceeds that of a single transistor by about 0.65 volts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Darlington transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "8ede92fdb186",
+      "component": "transistor",
+      "kind": "formula",
+      "claim": "Voltage gain with emitter degeneration is approximately -RC/RE when gmRE is large.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Common emitter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Common_emitter"
         }
       ]
     },
