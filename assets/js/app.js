@@ -723,15 +723,22 @@ function draw() {
     const nI = T[c.t].nm ? T[c.t].p.indexOf(c.val) : -1;
     const pre = c.t == 'C' ? ctype(c).s + ' ' : nI >= 0 ? T[c.t].nm[nI] + ' ' : '';
     const l1 = c.dead ? loc('FAILED') : t3 ? (TR[c.ct] ? c.ct : TR_DEF) : c.t == 'S' ? (c.on ? 'ON' : 'OFF') : pre + fmt(c.val, T[c.t].u) + (c.t == 'A' ? ' ' + fmt(c.f, 'Hz') : '');
-    const l2 = c.dead ? loc('exploded') : fmt(c.v, 'V') + '  ' + fmt(c.i, 'A');
 
-    cx.font = '600 11.5px ui-monospace, "SF Mono", Consolas, monospace';
+    // What the label shows follows the simulation settings (settings.js): name and value, voltage, current
+    const O = S.opt || { name: 1, v: 1, i: 1 };
+    const l2 = c.dead ? loc('exploded') : [O.v ? fmt(c.v, 'V') : '', O.i ? fmt(c.i, 'A') : ''].filter(Boolean).join('  ');
+    const rows = [];
+    if (O.name || c.dead) rows.push([l1, 600, 11.5, c.dead ? '#f97316' : fg]);
+    if (l2) rows.push([l2, 500, 10, mu]);
+    if (!rows.length) continue;
 
-    const w1 = cx.measureText(l1).width;
-    cx.font = '500 10.5px ui-monospace, "SF Mono", Consolas, monospace';
-    const w2 = cx.measureText(l2).width;
-    const boxW = Math.max(w1, w2) + 12;
-    const boxH = 28;
+    let bw = 0;
+    for (const [s, wt, px] of rows) {
+      cx.font = `${wt} ${px}px ui-monospace, "SF Mono", Consolas, monospace`;
+      bw = Math.max(bw, cx.measureText(s).width);
+    }
+    const boxW = bw + 12;
+    const boxH = rows.length == 2 ? 28 : 17;
     let boxX = hz ? tx - boxW / 2 : tx - 4;
     let boxY = ty - 12;
     // Radial parts (LED, capacitors) stand on one side of the pin line in the Picture view; the label goes to the other
@@ -753,13 +760,11 @@ function draw() {
     cx.stroke();
 
     cx.textAlign = hz ? 'center' : 'left';
-    cx.fillStyle = c.dead ? '#f97316' : fg;
-    cx.font = '600 11.5px ui-monospace, "SF Mono", Consolas, monospace';
-    cx.fillText(l1, tx, ty);
-
-    cx.fillStyle = mu;
-    cx.font = '500 10px ui-monospace, "SF Mono", Consolas, monospace';
-    cx.fillText(l2, tx, ty + 12);
+    rows.forEach(([s, wt, px, col], k) => {
+      cx.fillStyle = col;
+      cx.font = `${wt} ${px}px ui-monospace, "SF Mono", Consolas, monospace`;
+      cx.fillText(s, tx, ty + 12 * k);
+    });
     cx.restore();
   }
 
@@ -909,7 +914,8 @@ function loop() {
   S.lt = now;
 
   if (S.run && net) {
-    for (let i = 0; i < 50; i++) {
+    // Steps per frame: 50 at normal speed; the Speed setting (settings.js) changes S.spf
+    for (let i = 0, n = S.spf || 50; i < n; i++) {
       step();
       heatAcc();
       if (S.sel) scopeFeed();
