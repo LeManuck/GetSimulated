@@ -9,6 +9,7 @@
 // Registered from outside core.js like the other bench instruments: the tables of core.js get an entry for 'P' and
 // build(), step(), pwr() and whyOf() are wrapped. The picture is a list of the drawing steps of pictures.js (PICT.looks.P).
 // Pins are at x = 0 and x = 72 like every two-pin part; the instrument stands above them (local y from -180 to -8).
+// Loaded after instruments.js (and so after pictures.js and app.js).
 const PSU = (() => {
   if (typeof T === 'undefined' || typeof PIN === 'undefined' || typeof TC === 'undefined' || typeof IC === 'undefined' || typeof TH === 'undefined' ||
       typeof PICKER === 'undefined' || typeof S === 'undefined' || typeof step !== 'function' || typeof build !== 'function' ||
@@ -302,6 +303,7 @@ const PSU = (() => {
   }
   const setKnob = (c, id, t) => { knobPut[id](c, clamp(t, 0, 1)); sync(c); };
 
+  // The knob being turned is kept in S.pknob: instruments.js keeps its own knob in S.knob
   addEventListener('pointerdown', e => {
     if (e.target !== cv || S.tool !== 'sel' || !S.real || e.button > 0) return;
     const [px, py] = wp(e);
@@ -322,7 +324,7 @@ const PSU = (() => {
       if (h && h.type === 'knob') {
         snap();
         norm(c);
-        S.knob = { c, id: h.id, last: angleAt(KN[h.id], lx, ly), acc: 0, t0: knobT[h.id](c) };
+        S.pknob = { c, id: h.id, last: angleAt(KN[h.id], lx, ly), acc: 0, t0: knobT[h.id](c) };
       } else if (h && h.type === 'btn') {
         snap();
         norm(c);
@@ -336,8 +338,8 @@ const PSU = (() => {
   }, true);
 
   addEventListener('pointermove', e => {
-    const k = S.knob;
-    if (!k || k.c.t !== 'P') return;
+    const k = S.pknob;
+    if (!k) return;
     const [px, py] = wp(e), [lx, ly] = toLocal(k.c, px, py), a = angleAt(KN[k.id], lx, ly);
     let da = a - k.last;
     if (da > 180) da -= 360;
@@ -346,6 +348,9 @@ const PSU = (() => {
     k.acc += da;
     setKnob(k.c, k.id, k.t0 + k.acc / SWEEP);
   });
+  const endKnob = () => { S.pknob = null; };
+  addEventListener('pointerup', endKnob);
+  addEventListener('pointercancel', endKnob);
 
   let lastWheel = 0;
   addEventListener('wheel', e => {
