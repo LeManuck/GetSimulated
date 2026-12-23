@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-22T10:27:43.547Z",
+  "generated": "2026-12-23T10:23:36.035Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 472,
+    "facts": 491,
     "byStatus": {
-      "unverified": 472
+      "unverified": 491
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -138,6 +138,32 @@
         {
           "title": "Analog-to-digital converter (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Analog-to-digital_converter"
+        }
+      ]
+    },
+    {
+      "id": "35fda31d9401",
+      "component": "air",
+      "kind": "limit",
+      "claim": "Electric sparks require an air field strength exceeding roughly four million volts per meter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrostatic discharge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrostatic_discharge"
+        }
+      ]
+    },
+    {
+      "id": "75f80a6068cb",
+      "component": "air",
+      "kind": "limit",
+      "claim": "Sparks initiate when the dielectric field strength of air surpasses approximately four to thirty kilovolts per centimeter.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrostatic discharge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrostatic_discharge"
         }
       ]
     },
@@ -498,6 +524,45 @@
       ]
     },
     {
+      "id": "45daebb3e2cd",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "A common arrangement for logic circuits combines a ceramic capacitor per logic integrated circuit with electrolytic or tantalum capacitors.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "1f336adcc54e",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "A decoupling capacitor functions as a local energy storage device for a circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "afae1971d6de",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "A decoupling capacitor operates by shunting noise to reduce its impact on other circuit parts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
       "id": "bda18cba54b7",
       "component": "capacitor",
       "kind": "formula",
@@ -714,6 +779,45 @@
       ]
     },
     {
+      "id": "358990e52efb",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Decoupling capacitors are placed between the power line and the circuit ground.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "50631975e711",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Direct current is blocked by the capacitor while high frequencies and transients flow to ground.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "c2b29876fa86",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "During a subcircuit switching event, a decoupling capacitor supplies the required transient current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
       "id": "4e7ec1bb934d",
       "component": "capacitor",
       "kind": "wiring",
@@ -723,6 +827,19 @@
         {
           "title": "Rectifier (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "235bd136ad9a",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "High frequencies and transient currents flow through a capacitor to circuit ground while direct current continues to the decoupled circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
         }
       ]
     },
@@ -753,6 +870,32 @@
       ]
     },
     {
+      "id": "79ecf3b0e8af",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Logic circuit boards frequently feature a decoupling capacitor positioned close to each logic integrated circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "f026c0094bb8",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Logic circuit boards usually feature a decoupling capacitor placed close to each logic integrated circuit between power and ground.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
       "id": "3548ed8139fb",
       "component": "capacitor",
       "kind": "behavior",
@@ -762,6 +905,45 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "2d14b5068b51",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Placing capacitors in parallel with a subcircuit across supply voltage lines decouples it from current demands.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "dc1b0e868c81",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Small and large capacitors are frequently positioned in parallel near individual integrated circuits to lower parasitic inductance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "d4190256656a",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Small and large capacitors are often placed in parallel and adjacent to individual integrated circuits to reduce parasitic inductance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
         }
       ]
     },
@@ -792,6 +974,19 @@
       ]
     },
     {
+      "id": "93c09bf1f048",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The capacitor current-voltage relationship is expressed as i(t) equals C times the derivative of v(t) with respect to time.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
       "id": "27999f7965ca",
       "component": "capacitor",
       "kind": "property",
@@ -814,6 +1009,19 @@
         {
           "title": "High-pass filter (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ]
+    },
+    {
+      "id": "053814b8599a",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "The current-voltage relationship of a capacitor is defined by the formula i(t)=Cdv(t)dt.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
         }
       ]
     },
@@ -870,6 +1078,32 @@
         {
           "title": "Voltage divider (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "ad5c0eeffede",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Transient load decoupling capacitors are placed as close as possible to the device causing the transient to minimize line inductance and series resistance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "9accf9ea71bc",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Transient load decoupling capacitors are positioned as close as possible to the device generating the transient to minimize series resistance and line inductance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Decoupling capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Decoupling_capacitor"
         }
       ]
     },
@@ -2823,6 +3057,19 @@
         {
           "title": "555 timer IC (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "5663c9ceb3ee",
+      "component": "integrated circuit",
+      "kind": "limit",
+      "claim": "Sensitive electronics can suffer permanent damage from electrostatic discharges as low as thirty volts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrostatic discharge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrostatic_discharge"
         }
       ]
     },
