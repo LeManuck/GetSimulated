@@ -9,6 +9,8 @@
 // Axial parts (resistor, diode, inductor, battery, switch, AC source) lie on the line between their pins. Radial parts
 // (LED, capacitors) stand above that line with their two legs bent out to the pins, like on a breadboard; app.js puts
 // their label on the other side (RADIAL) and instruments.js makes the body clickable.
+// The table of looks and the renderer are published as PICT.looks and PICT.paint, so a bench instrument (psu.js) can
+// add the look of its own component kind.
 (() => {
   if (typeof real !== 'function' || typeof PARTDB === 'undefined' || typeof PARTSCHEMA === 'undefined' || typeof TR === 'undefined' || typeof cx === 'undefined') return;
 
@@ -288,6 +290,7 @@
   const instrument = c => (typeof FG !== 'undefined' && FG ? FG.ops(c) : null);
 
   const looks = { R: resistor, D: led, J: diode, V: battery, A: acSource, C: capacitor, L: inductor, S: toggle, F: instrument };
+  globalThis.PICT = { looks, paint };
 
   const builtIn = real;
   let warned = false;
