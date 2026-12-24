@@ -5,10 +5,12 @@
 <title data-i18n="GetSimulated - Electronic Circuit Simulator">GetSimulated - Electronic Circuit Simulator</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Interactive web-based electronic circuit simulator with an MNA solver and transient simulation.">
-<link rel="stylesheet" href="assets/css/style.css?v=20261201">
+<link rel="stylesheet" href="assets/css/style.css?v=20261228">
 <script>
 // Shows problems with loading or starting the scripts on the page itself (useful on a phone, where there is no console),
-// for example when the hosting serves an old, incomplete or broken file. Tap the red box to close it.
+// and repairs the most common one by itself: when the app did not start (a browser that kept an old, empty or half-loaded
+// copy of a script), every script is fetched again from the server, ignoring the cache, and the page is reloaded once.
+// If it still does not start, a red box names the files. Tap the red box to close it.
 (function () {
   var lines = [], box = null;
   function show(t) {
@@ -33,7 +35,22 @@
       for (var f in need) {
         try { if (typeof eval(need[f]) === 'undefined') bad.push(f); } catch (x) { bad.push(f); }
       }
-      if (bad.length) show('The app did not start. Missing or broken: ' + bad.join(', ') + '  (page version ' + (typeof APP_VERSION === 'string' ? APP_VERSION : '?') + ')');
+      if (!bad.length) {
+        try { sessionStorage.removeItem('getsim-heal'); } catch (x) { /* storage blocked */ }
+        return;
+      }
+      // One automatic repair per visit: fetch every script again without the cache, then reload
+      try {
+        if (!sessionStorage.getItem('getsim-heal') && window.fetch) {
+          sessionStorage.setItem('getsim-heal', '1');
+          var urls = [].map.call(document.scripts, function (s) { return s.src; }).filter(Boolean);
+          urls.push(document.querySelector('link[rel=stylesheet]').href);
+          Promise.all(urls.map(function (u) { return fetch(u, { cache: 'reload' }); }))
+            .then(function () { location.reload(); }, function () { show('Could not reload the files. Check the connection and reload the page.'); });
+          return;
+        }
+      } catch (x) { /* storage blocked: only show the message */ }
+      show('The app did not start. Missing or broken: ' + bad.join(', ') + '  (page version ' + (typeof APP_VERSION === 'string' ? APP_VERSION : '?') + ')');
     }, 800);
   });
 })();
@@ -250,24 +267,27 @@
      the capacitors stand with their own pins in the Picture view; wraps real() and build()) -> instruments (function
      generator; wraps build, step, ui) -> psu (bench power supply, kind P; needs pictures.js and instruments.js loaded
      before it) -> settings (simulation settings; wraps gauss() and draw()) -> generator. User parts must come before
-     core.js, because core.js builds its tables from PARTDB when it loads. Raise the ?v= of a file whenever that file
-     changes. The small script in the head shows loading and start-up errors on the page itself. -->
-<script src="assets/js/i18n.js?v=20261206"></script>
-<script src="assets/js/lang-id.js?v=20261206"></script>
-<script src="assets/js/version.js?v=20261227"></script>
-<script src="assets/js/parts.js?v=20261218"></script>
-<script src="assets/js/partcheck.js?v=20261218"></script>
-<script src="assets/js/userparts.js?v=20261216"></script>
-<script src="assets/js/core.js?v=20261223"></script>
-<script src="assets/js/scope.js?v=20261206"></script>
-<script src="assets/js/editor.js?v=20261206"></script>
-<script src="assets/js/app.js?v=20261225"></script>
-<script src="assets/js/pictures.js?v=20261225"></script>
-<script src="assets/js/views.js?v=20261223"></script>
-<script src="assets/js/instruments.js?v=20261220"></script>
-<script src="assets/js/psu.js?v=20261226"></script>
-<script src="assets/js/settings.js?v=20261224"></script>
-<script src="assets/js/generator.js?v=20261206"></script>
-<script src="assets/js/gen-ui.js?v=20261206"></script>
+     core.js, because core.js builds its tables from PARTDB when it loads.
+     The ?v= values below are replaced by the deploy workflow with a fingerprint of each file (the first 10 characters of
+     its SHA-1), so there is no need to raise them by hand; keep the form  assets/.../name.js?v=something  so the workflow
+     can find them. The small script in the head shows loading and start-up errors on the page itself and repairs a
+     stale cache once. -->
+<script src="assets/js/i18n.js?v=20261228"></script>
+<script src="assets/js/lang-id.js?v=20261228"></script>
+<script src="assets/js/version.js?v=20261228"></script>
+<script src="assets/js/parts.js?v=20261228"></script>
+<script src="assets/js/partcheck.js?v=20261228"></script>
+<script src="assets/js/userparts.js?v=20261228"></script>
+<script src="assets/js/core.js?v=20261228"></script>
+<script src="assets/js/scope.js?v=20261228"></script>
+<script src="assets/js/editor.js?v=20261228"></script>
+<script src="assets/js/app.js?v=20261228"></script>
+<script src="assets/js/pictures.js?v=20261228"></script>
+<script src="assets/js/views.js?v=20261228"></script>
+<script src="assets/js/instruments.js?v=20261228"></script>
+<script src="assets/js/psu.js?v=20261228"></script>
+<script src="assets/js/settings.js?v=20261228"></script>
+<script src="assets/js/generator.js?v=20261228"></script>
+<script src="assets/js/gen-ui.js?v=20261228"></script>
 </body>
 </html>

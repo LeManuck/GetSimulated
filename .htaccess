@@ -1,0 +1,9 @@
+# Cache rules for the server (InfinityFree, Apache). Uploaded to /htdocs/ by the deploy workflow.
+# "no-cache" does not mean "never cache": the browser keeps a copy but asks the server every time whether it is still the
+# current one (a short answer, "not modified", when it is). So a visitor can never be stuck with an old or half-uploaded copy.
+# The addresses in index.html also carry a fingerprint of each file (?v=...), put there by the deploy workflow.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

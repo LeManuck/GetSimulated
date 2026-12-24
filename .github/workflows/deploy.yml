@@ -4,14 +4,19 @@
 #
 # Why lftp and not an upload action: the free FTP server of InfinityFree sometimes stalls on the data connection ("Timeout
 # (data socket)"). The earlier action then left half-written or empty files on the server, which broke the site. lftp
-# reconnects and retries, writes each file under a temporary name and renames it only when it is complete (so a visitor
-# never gets a half file), and the last step compares the size of every file on the server with the repository and uploads
-# again when something differs. The run fails (red) if the server still differs after three rounds.
+# reconnects and retries, and writes each file under a temporary name and renames it only when it is complete.
 #
-# Every run uploads index.html and everything in assets/ again (about 20 small files); nothing else of the repository
-# (library/, README, LOG.md, .github/) goes to the server.
-# Run by hand (Actions > Deploy to InfinityFree > Run workflow) with "clean_slate" ticked to also delete files on the server
-# that are not in the repository.
+# What a run does:
+#  1. Builds the folder to upload (index.html, .htaccess, assets/). In index.html the ?v=... of every script and style
+#     address is replaced by a fingerprint of that file, so a changed file always gets a new address and no manual
+#     version number is needed.
+#  2. Uploads assets/ first and compares the size of every file on the server with the repository.
+#  3. Only when all of assets/ is correct, uploads index.html and .htaccess (the file that points visitors to the new
+#     addresses), and compares again. A visitor who loads the page during a deploy therefore gets either the complete old
+#     version or the complete new one. Repeats up to three rounds; the run is red if the server still differs.
+# Nothing else of the repository (library/, README, LOG.md, .github/) goes to the server.
+# Run by hand (Actions > Deploy to InfinityFree > Run workflow) with "clean_slate" ticked to also delete files in
+# /htdocs/assets/ that are not in the repository.
 name: Deploy to InfinityFree
 
 on:
@@ -20,7 +25,7 @@ on:
   workflow_dispatch: # "Run workflow" button in the Actions tab
     inputs:
       clean_slate:
-        description: 'clean_slate: also delete files on the server that are not in the repository'
+        description: 'clean_slate: also delete files in /htdocs/assets/ that are not in the repository'
         type: boolean
         default: false
 
@@ -48,18 +53,25 @@ jobs:
           CLEAN: ${{ github.event.inputs.clean_slate == 'true' }}
         run: |
           set -u
-          # What goes to the server: index.html and assets/
+          # What goes to the server
           rm -rf site && mkdir site
-          cp index.html site/
+          cp index.html .htaccess site/
           cp -r assets site/assets
-          find site -type f -printf '%s %P\n' | sort -k2 > local.txt
+          # Fingerprints in the addresses of index.html
+          for f in $(grep -o 'assets/[^"?]*' index.html | sort -u); do
+            h=$(sha1sum "$f" | cut -c1-10)
+            sed -i "s#$f?v=[A-Za-z0-9]*#$f?v=$h#g" site/index.html
+          done
+          grep -o 'assets/[^"]*?v=[a-f0-9]*' site/index.html | head -4
+          (cd site && find . -type f -printf '%s %P\n' | sort -k2) > local.txt
+          grep ' assets/' local.txt > local_assets.txt
+          grep -v ' assets/' local.txt > local_root.txt
           echo "Files to deploy: $(wc -l < local.txt)"
 
           DELETE=''
           if [ "$CLEAN" = 'true' ]; then DELETE='--delete'; fi
 
-          upload() {
-            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" <<EOF
+          cat > lftp.rc <<'RC'
           set ftp:passive-mode on
           set ftp:ssl-allow no
           set net:timeout 30
@@ -70,12 +82,17 @@ jobs:
           set xfer:use-temp-file yes
           set xfer:temp-file-name .part.*
           set cmd:fail-exit yes
-          mirror -R --parallel=1 --no-perms --verbose $DELETE site /htdocs
-          bye
-          EOF
+          RC
+
+          upload_assets() {
+            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "source lftp.rc; mirror -R --parallel=1 --no-perms --verbose $DELETE site/assets /htdocs/assets; bye"
+          }
+          upload_root() {
+            lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "source lftp.rc; put -O /htdocs site/.htaccess; put -O /htdocs site/index.html; bye"
           }
 
-          # Number of files whose size on the server differs from the repository (a warning is printed for each)
+          # Compares the size of every file in the list ("size path" per line) with the server; a warning is printed for
+          # each file that differs and the number of those files is returned
           verify() {
             local bad=0 size path remote
             while read -r size path; do
@@ -84,16 +101,21 @@ jobs:
                 echo "::warning title=Different file on the server::$path has ${remote:-no} bytes on the server, $size in the repository"
                 bad=$((bad+1))
               fi
-            done < local.txt
+            done < "$1"
             return "$bad"
           }
 
           ok=0
           for round in 1 2 3; do
-            echo "::group::Round $round: upload"
-            upload || echo "::warning::lftp stopped with an error in round $round"
+            echo "::group::Round $round: assets/"
+            upload_assets || echo "::warning::lftp stopped with an error (assets, round $round)"
             echo '::endgroup::'
-            if verify; then ok=1; break; fi
+            if verify local_assets.txt; then
+              echo "::group::Round $round: index.html"
+              upload_root || echo "::warning::lftp stopped with an error (index.html, round $round)"
+              echo '::endgroup::'
+              if verify local_root.txt; then ok=1; break; fi
+            fi
             sleep 20
           done
 
