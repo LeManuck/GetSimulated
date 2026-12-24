@@ -6,6 +6,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Interactive web-based electronic circuit simulator with an MNA solver and transient simulation.">
 <link rel="stylesheet" href="assets/css/style.css?v=20261201">
+<script>
+// Shows problems with loading or starting the scripts on the page itself (useful on a phone, where there is no console),
+// for example when the hosting serves an old, incomplete or broken file. Tap the red box to close it.
+(function () {
+  var lines = [], box = null;
+  function show(t) {
+    lines.push(t);
+    if (!box) {
+      box = document.createElement('pre');
+      box.id = 'boot-err';
+      box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;margin:0;background:#7f1d1d;color:#fff;font:12px/1.4 ui-monospace,monospace;padding:8px 10px;border-radius:8px;max-height:40vh;overflow:auto;white-space:pre-wrap';
+      box.onclick = function () { box.remove(); box = null; lines = []; };
+      (document.body || document.documentElement).appendChild(box);
+    }
+    box.textContent = lines.join('\n') + '\n(tap to close)';
+  }
+  addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'SCRIPT') show('Cannot load ' + t.getAttribute('src'));
+    else if (e.message) show(String(e.filename || '').split('/').pop().split('?')[0] + ':' + e.lineno + '  ' + e.message);
+  }, true);
+  addEventListener('load', function () {
+    setTimeout(function () {
+      var need = { 'parts.js': 'PARTDB', 'core.js': 'TR', 'app.js': 'INSTR', 'pictures.js': 'PICT', 'psu.js': 'PSU' }, bad = [];
+      for (var f in need) {
+        try { if (typeof eval(need[f]) === 'undefined') bad.push(f); } catch (x) { bad.push(f); }
+      }
+      if (bad.length) show('The app did not start. Missing or broken: ' + bad.join(', ') + '  (page version ' + (typeof APP_VERSION === 'string' ? APP_VERSION : '?') + ')');
+    }, 800);
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -219,10 +251,10 @@
      generator; wraps build, step, ui) -> psu (bench power supply, kind P; needs pictures.js and instruments.js loaded
      before it) -> settings (simulation settings; wraps gauss() and draw()) -> generator. User parts must come before
      core.js, because core.js builds its tables from PARTDB when it loads. Raise the ?v= of a file whenever that file
-     changes. -->
+     changes. The small script in the head shows loading and start-up errors on the page itself. -->
 <script src="assets/js/i18n.js?v=20261206"></script>
 <script src="assets/js/lang-id.js?v=20261206"></script>
-<script src="assets/js/version.js?v=20261226"></script>
+<script src="assets/js/version.js?v=20261227"></script>
 <script src="assets/js/parts.js?v=20261218"></script>
 <script src="assets/js/partcheck.js?v=20261218"></script>
 <script src="assets/js/userparts.js?v=20261216"></script>

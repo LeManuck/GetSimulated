@@ -1,12 +1,23 @@
 # Automatic deploy to InfinityFree over FTP on every push to main.
 # Needs three repository secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
 # (Settings > Secrets and variables > Actions). FTP details are in the InfinityFree panel > Manage > FTP Details.
+#
+# The deploy action only uploads the files that changed since the last deploy (it keeps a state file on the server). If the
+# site shows old or broken files, run this workflow by hand (Actions > Deploy to InfinityFree > Run workflow) and tick
+# "clean_slate": that deletes everything in /htdocs/ and uploads all files again.
+# After every deploy a last step compares the size of each uploaded file on the server with the repository and shows a
+# warning for every file that differs (see the annotations of the run).
 name: Deploy to InfinityFree
 
 on:
   push:
     branches: [main]
   workflow_dispatch: # "Run workflow" button in the Actions tab
+    inputs:
+      clean_slate:
+        description: 'clean_slate: delete everything in /htdocs/ and upload all files again'
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy
@@ -31,6 +42,7 @@ jobs:
           protocol: ftp
           port: 21
           server-dir: /htdocs/
+          dangerous-clean-slate: ${{ github.event.inputs.clean_slate == 'true' }}
           exclude: |
             **/.git*
             **/.git*/**
@@ -53,6 +65,7 @@ jobs:
           protocol: ftp
           port: 21
           server-dir: /htdocs/
+          dangerous-clean-slate: ${{ github.event.inputs.clean_slate == 'true' }}
           exclude: |
             **/.git*
             **/.git*/**
@@ -60,3 +73,29 @@ jobs:
             library/**
             README*.md
             LOG.md
+
+      # Compares the size in bytes of index.html and every file in assets/ with the copy on the server. It never fails the
+      # run (the upload itself already did what it could); a difference shows up as a warning on the run page.
+      - name: Check the files on the server
+        if: always()
+        continue-on-error: true
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          find index.html assets -type f -printf '%s %p\n' | sort -k2 > local.txt
+          bad=0
+          while read -r size path; do
+            remote=$(curl -sI --max-time 30 --user "$FTP_USERNAME:$FTP_PASSWORD" "ftp://$FTP_SERVER/htdocs/$path" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+            if [ "$remote" != "$size" ]; then
+              echo "::warning title=Different file on the server::$path has ${remote:-no} bytes on the server, $size in the repository"
+              bad=$((bad+1))
+            fi
+          done < local.txt
+          total=$(wc -l < local.txt)
+          if [ "$bad" -eq 0 ]; then
+            echo "All $total files on the server have the same size as the repository." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$bad of $total files differ from the repository. Run this workflow by hand with clean_slate ticked." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
