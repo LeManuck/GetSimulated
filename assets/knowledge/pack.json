@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-23T10:23:36.035Z",
+  "generated": "2026-12-24T10:38:45.244Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 491,
+    "facts": 525,
     "byStatus": {
-      "unverified": 491
+      "unverified": 525
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -511,10 +511,36 @@
       ]
     },
     {
+      "id": "a0a3623521da",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "A capacitor accumulates opposite electric charges on two conductive surfaces separated by an insulator to store energy.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
       "id": "29a9f5acd917",
       "component": "capacitor",
       "kind": "property",
       "claim": "A capacitor is a passive two-terminal electronic component designed to store energy via separated electric charges.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "671a3579b60a",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "A capacitor is a two-terminal passive electronic component.",
       "status": "unverified",
       "sources": [
         {
@@ -632,6 +658,19 @@
       ]
     },
     {
+      "id": "4408200e8777",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "An ideal capacitor does not dissipate electrical energy, whereas real capacitors dissipate a small amount.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
       "id": "7a72348cd303",
       "component": "capacitor",
       "kind": "behavior",
@@ -714,6 +753,19 @@
       ]
     },
     {
+      "id": "fe28c395e43c",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Capacitor varieties include ceramic, mica, paper, plastic film, electrolytic, and tantalum devices.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
       "id": "5843b5ad2f9e",
       "component": "capacitor",
       "kind": "behavior",
@@ -731,6 +783,19 @@
       "component": "capacitor",
       "kind": "behavior",
       "claim": "Capacitors are utilized in resonant circuits to tune systems to specific frequencies.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "34d0c0496990",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Capacitors block direct current from passing while allowing alternating current to flow.",
       "status": "unverified",
       "sources": [
         {
@@ -770,6 +835,32 @@
       "component": "capacitor",
       "kind": "wiring",
       "claim": "Connecting multiple capacitors in parallel increases the total charge storage capacity.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "82ea6f94362b",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Connecting multiple capacitors together in parallel increases their total charge storage capacity.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "174eae3fcec4",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Current does not flow through the ideal dielectric material separating the plates of a capacitor.",
       "status": "unverified",
       "sources": [
         {
@@ -827,6 +918,19 @@
         {
           "title": "Rectifier (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "f6a4e2e9f731",
+      "component": "capacitor",
+      "kind": "limit",
+      "claim": "Exceeding the breakdown voltage of the intervening dielectric material causes electrical discharge.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
         }
       ]
     },
@@ -961,6 +1065,19 @@
       ]
     },
     {
+      "id": "1a1c46a93d58",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Subjecting a capacitor to a time-varying voltage produces continuous current due to repetitive charging and discharging.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
       "id": "cbac016d0148",
       "component": "capacitor",
       "kind": "behavior",
@@ -1039,6 +1156,23 @@
       ]
     },
     {
+      "id": "ecf9881dfd7a",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "The early capacitance unit known as the jar corresponds to approximately 1.11 nanofarads.",
+      "quantity": {
+        "value": 1.11,
+        "unit": "nanofarads"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
       "id": "d24c33ed7259",
       "component": "capacitor",
       "kind": "property",
@@ -1112,6 +1246,19 @@
       "component": "capacitor",
       "kind": "behavior",
       "claim": "When a constant voltage is applied across a capacitor, current flows until charging finishes, after which current ceases.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "2e38e65784c4",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "When connected to a constant direct current voltage source, current ceases after the capacitor reaches full charge.",
       "status": "unverified",
       "sources": [
         {
@@ -2724,6 +2871,19 @@
       ]
     },
     {
+      "id": "41ca0c770954",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "An inductor is a passive two-terminal electronic component that stores energy within a magnetic field produced by electric current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
       "id": "707fa9713fae",
       "component": "inductor",
       "kind": "behavior",
@@ -2737,6 +2897,19 @@
         {
           "title": "RL circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "7c9e6e12571b",
+      "component": "inductor",
+      "kind": "type",
+      "claim": "Chokes are specialized inductors engineered to block alternating current while allowing direct current to pass through.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
         }
       ]
     },
@@ -2780,6 +2953,19 @@
       ]
     },
     {
+      "id": "0600b0b54099",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "In the short-time limit following a voltage step application, the current through an inductor cannot change instantaneously and starts at zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
       "id": "d1c38472032b",
       "component": "inductor",
       "kind": "behavior",
@@ -2797,6 +2983,19 @@
       "component": "inductor",
       "kind": "property",
       "claim": "Inductance is defined by the ratio of voltage to the time derivative of current, measured in henries.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "29b56acefe8d",
+      "component": "inductor",
+      "kind": "wiring",
+      "claim": "Inductors are connected with two terminals in circuits and function alongside resistors and capacitors as linear passive elements.",
       "status": "unverified",
       "sources": [
         {
@@ -2832,10 +3031,40 @@
       ]
     },
     {
+      "id": "5c6a236005e1",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Inductors resist any alterations in the current flowing through them by generating an opposing voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
       "id": "c68cc392a5e1",
       "component": "inductor",
       "kind": "behavior",
       "claim": "Inductors resist any alterations in the electric current passing through them.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "6924e304fd03",
+      "component": "inductor",
+      "kind": "property",
+      "claim": "Inductors typically possess inductance values spanning from 1 microhenry up to 20 henries.",
+      "quantity": {
+        "value": 20,
+        "unit": "H"
+      },
       "status": "unverified",
       "sources": [
         {
@@ -2871,6 +3100,19 @@
       ]
     },
     {
+      "id": "e9559117c052",
+      "component": "inductor",
+      "kind": "type",
+      "claim": "Many inductors incorporate a magnetic core constructed from iron or ferrite to elevate the magnetic field and total inductance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
       "id": "07fc16a917d3",
       "component": "inductor",
       "kind": "behavior",
@@ -2897,6 +3139,19 @@
       ]
     },
     {
+      "id": "860897756212",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "The constitutive voltage-current relationship for an inductor states that voltage equals inductance multiplied by the time derivative of current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
       "id": "a6883c8ccab1",
       "component": "inductor",
       "kind": "formula",
@@ -2906,6 +3161,32 @@
         {
           "title": "RL circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "f9ba26f0d8de",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "The energy stored in a linear inductor is equal to one-half multiplied by the inductance times the squared current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "c588146bd202",
+      "component": "inductor",
+      "kind": "formula",
+      "claim": "The inductance L is defined as the ratio of magnetic flux linkage to the current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
         }
       ]
     },
@@ -3013,6 +3294,32 @@
       "component": "inductor",
       "kind": "behavior",
       "claim": "When current through an inductor decreases, the stored magnetic energy discharges back into the circuit, generating a voltage rise.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "d45603a62071",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "When inductor current decreases, energy stored in the magnetic field is discharged back into the circuit, producing a voltage rise.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Inductor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "2631d4fb25e7",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "When inductor current increases, energy is absorbed from the circuit and stored within the magnetic field, generating a voltage drop.",
       "status": "unverified",
       "sources": [
         {
@@ -4570,6 +4877,19 @@
       ]
     },
     {
+      "id": "825c5d1d478e",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "A resistor is a passive two-terminal circuit component that implements electrical resistance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
       "id": "5d7696c133ad",
       "component": "resistor",
       "kind": "behavior",
@@ -4678,6 +4998,19 @@
       ]
     },
     {
+      "id": "16e67cd47aa2",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Exceeding a resistor's rated power dissipation can cause permanent shifts in resistance value or physical damage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
       "id": "631fd13e4f2b",
       "component": "resistor",
       "kind": "safety",
@@ -4691,10 +5024,36 @@
       ]
     },
     {
+      "id": "bb124e46ce5c",
+      "component": "resistor",
+      "kind": "safety",
+      "claim": "Excessive power dissipation can overheat a resistor, potentially scorching circuit boards or igniting a fire.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
       "id": "b29c9ac4bf53",
       "component": "resistor",
       "kind": "type",
       "claim": "Flameproof resistors are built to avoid generating flames under any duration of overload condition.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "14fe3decd841",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Flameproof resistors are designed not to catch fire or produce flames when subjected to overloads.",
       "status": "unverified",
       "sources": [
         {
@@ -4752,6 +5111,32 @@
         {
           "title": "RL circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "4677402d0506",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "In an ideal resistor, the voltage across it is directly proportional to the current according to Ohm's law (V = I * R).",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "d9623b6270d8",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Instantaneous power dissipated by a resistor can be computed using P = I * V, P = I^2 * R, or P = V^2 / R.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
         }
       ]
     },
@@ -4864,6 +5249,36 @@
       ]
     },
     {
+      "id": "cae65df39419",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Power resistors typically have power ratings of 1 watt or greater and are physically larger than standard discrete units.",
+      "quantity": {
+        "value": 1,
+        "unit": "watt"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "f7199d8cd0ec",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Practical resistors exhibit non-ideal characteristics including parasitic series inductance and parallel capacitance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
       "id": "db4b85e53290",
       "component": "resistor",
       "kind": "behavior",
@@ -4964,6 +5379,19 @@
         {
           "title": "Kirchhoff's circuit laws (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "fb5b8223b437",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Resistors have a maximum voltage rating that can restrict the allowable power dissipation at high resistances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
         }
       ]
     },
@@ -5111,6 +5539,19 @@
       ]
     },
     {
+      "id": "bf695bdb69c8",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "The equivalent resistance of resistors wired in series is the sum of their individual resistance values.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
       "id": "93da3bddfb38",
       "component": "resistor",
       "kind": "formula",
@@ -5150,6 +5591,19 @@
         {
           "title": "555 timer IC (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "12b19a6868fc",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "The total resistance of resistors connected in parallel equals the reciprocal of the sum of the reciprocals of their resistances.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resistor"
         }
       ]
     },
