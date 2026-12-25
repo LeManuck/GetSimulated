@@ -165,7 +165,7 @@ const at = (x, y) => run(`FG.controlAt({}, ${x}, ${y})`);
 check((at(-94, -112) || {}).type === 'sk' && at(-94, -112).i === 0, 'the first soft key is not found');
 check((at(-94, -64) || {}).i === 4, 'the fifth soft key (Reset) is not found');
 check((at(-76.5, -117.5) || {}).m === 'sine' && (at(-18, -117.5) || {}).m === 'dc', 'the SIN and DC waveform keys are not found');
-check((at(-47.5, -90.5) || {}).k === '5' && (at(-8.5, -90.5) || {}).k === '.' && (at(-8.5, -101.5) || {}).k === 'pm', 'the keypad keys 5, point and +/- are not found');
+check((at(-47.5, -90.5) || {}).k === '5' && (at(-21.5, -79.5) || {}).k === '.' && (at(-21.5, -101.5) || {}).k === 'pm', 'the keypad keys 5, point and +/- are not found');
 check((at(-54, -66) || {}).type === 'esc', 'the BACK key is not found');
 check((at(72, -54) || {}).type === 'out', 'the Output key is not found');
 check((at(83, -67.5) || {}).d === -1 && (at(105, -67.5) || {}).d === 1, 'the arrow keys are not found');
