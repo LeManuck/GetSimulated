@@ -1,6 +1,6 @@
 // Test of assets/js/instruments.js (the function generator) in a node:vm context with small stand-ins for the globals of
-// core.js and app.js. It checks the waveforms, the knob mapping, the 7-segment number format, the hooks into build() and
-// step(), the hit areas of the controls, and that the instrument is drawn (with pictures.js) in every mode, dead or
+// core.js and app.js. It checks the waveforms, the keypad and knob logic, the text of the settings, the hooks into build()
+// and step(), the hit areas of the keys, and that the instrument is drawn (with pictures.js) in every waveform, dead or
 // alive, in four rotations. It cannot judge how the instrument looks; that is checked by eye in the browser.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -67,69 +67,126 @@ check(run('FG !== null && typeof FG === "object"'), 'FG was not created (a globa
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
 // ---------- registration ----------
-check(run('T.F && T.F.v === 5 && T.F.f === 50 && PIN.F.length === 2 && TC.F && IC.F && TH.F.Pr > 0'), 'tables T, PIN, TC, IC, TH have no entry for F');
+check(run('T.F && T.F.v === 2.5 && T.F.f === 1000 && PIN.F.length === 2 && TC.F && IC.F && TH.F.Pr > 0'), 'tables T, PIN, TC, IC, TH have no entry for F');
 check(run('PICKER.some(p => p[0] === "F")'), 'the Pick Parts entry is missing');
+
+// ---------- settings of older saves ----------
+const mig = JSON.parse(run(`(() => {
+  const a = { wf: 'dc', val: 7, f: 50 }, b = { wf: 'tri', val: 3, f: 50 }, c = {};
+  FG.norm(a); FG.norm(b); FG.norm(c);
+  return JSON.stringify({ a, b, c });
+})()`));
+check(mig.a.wf === 'dc' && mig.a.ofs === 7 && mig.a.gv === 2, `an old DC generator became ${JSON.stringify(mig.a)}, expected the level as the offset`);
+check(mig.b.wf === 'ramp' && mig.b.val === 3, `an old triangle generator became ${JSON.stringify(mig.b)}, expected a ramp`);
+check(mig.c.wf === 'sine' && mig.c.val === 2.5 && mig.c.f === 1000 && mig.c.out === 1, `a new generator got ${JSON.stringify(mig.c)}`);
 
 // ---------- waveforms ----------
 const w = JSON.parse(run(`(() => {
-  const c = { t: 'F', wf: 'dc', val: 5, f: 50, ofs: 1 }, o = {};
+  const c = { t: 'F', gv: 2, wf: 'dc', val: 5, f: 50, ofs: 1, ph: 0, dty: 50, sym: 50 }, o = {};
   o.dc = FG.wave(c, 0.123);
-  c.wf = 'sine';  o.sine = [FG.wave(c, 0), FG.wave(c, 1 / 200), FG.wave(c, 3 / 200)];
+  c.wf = 'sine';   o.sine = [FG.wave(c, 0), FG.wave(c, 1 / 200), FG.wave(c, 3 / 200)];
   c.wf = 'square'; o.sq = [FG.wave(c, 1 / 400), FG.wave(c, 3 / 200)];
-  c.wf = 'tri';   o.tri = [FG.wave(c, 1 / 200), FG.wave(c, 3 / 200), FG.wave(c, 0)];
+  c.wf = 'ramp';   o.ramp = [FG.wave(c, 1 / 200), FG.wave(c, 3 / 200), FG.wave(c, 0)];
+  c.wf = 'pulse';  c.dty = 25; o.pulse = [FG.wave(c, 1 / 800), FG.wave(c, 6 / 1000)];
+  c.wf = 'sine';   c.ph = 90; o.phase = FG.wave(c, 0);
+  c.wf = 'noise';  o.noise = []; for (let i = 0; i < 300; i++) o.noise.push(FG.wave(c, i * 1e-4));
   return JSON.stringify(o);
 })()`));
-check(close(w.dc, 5), `DC output ${w.dc}, expected 5 (the offset must not apply)`);
+check(close(w.dc, 1), `DC output ${w.dc}, expected the offset 1`);
 check(close(w.sine[0], 1) && close(w.sine[1], 6) && close(w.sine[2], -4), `sine ${w.sine}, expected 1, 6, -4`);
 check(close(w.sq[0], 6) && close(w.sq[1], -4), `square ${w.sq}, expected 6, -4`);
-check(close(w.tri[0], 6) && close(w.tri[1], -4) && close(w.tri[2], 1), `triangle ${w.tri}, expected 6, -4, 1`);
+check(close(w.ramp[0], 6) && close(w.ramp[1], -4) && close(w.ramp[2], 1), `ramp ${w.ramp}, expected 6, -4, 1`);
+check(close(w.pulse[0], 6) && close(w.pulse[1], -4), `pulse ${w.pulse}, expected 6, -4`);
+check(close(w.phase, 6), `sine with 90 degrees of phase starts at ${w.phase}, expected 6`);
+check(w.noise.every(v => v >= -4 - 1e-9 && v <= 6 + 1e-9) && new Set(w.noise.map(v => v.toFixed(3))).size > 100, 'noise stays outside offset +- amplitude or is not random');
 
-// ---------- knobs ----------
-for (const [val, f, ofs] of [[12.34, 50, 2.5], [0, 0.1, -10], [30, 10000, 10], [7.07, 1234, -3.3], [29.99, 1, 0]]) {
-  const r = JSON.parse(run(`(() => {
-    const c = { val: ${val}, f: ${f}, ofs: ${ofs} }, before = JSON.stringify(c), o = {};
-    for (const id of ['lvl', 'fine', 'frq', 'ofs']) { const t = FG.knobT[id](c); o[id] = t; FG.knobPut[id](c, t); }
-    return JSON.stringify({ before: JSON.parse(before), after: c, o });
-  })()`));
-  check(close(r.after.val, r.before.val, 0.0051), `level ${val} changed to ${r.after.val} by turning the knobs to where they already are`);
-  check(Math.abs(Math.log10(r.after.f / r.before.f)) < 0.003, `frequency ${f} changed to ${r.after.f}`);
-  check(close(r.after.ofs, r.before.ofs, 0.051), `offset ${ofs} changed to ${r.after.ofs}`);
-  for (const [id, t] of Object.entries(r.o)) check(t >= 0 && t <= 1, `knob ${id} position ${t} is outside 0..1`);
-}
-check(run('(() => { const c = { val: 5.5, f: 50, ofs: 0 }; FG.knobPut.lvl(c, 1); return c.val; })()') <= 30, 'the level knob went above 30 V');
-check(run('(() => { const c = { val: 30, f: 50, ofs: 0 }; FG.knobPut.fine(c, 1); return c.val; })()') <= 30, 'the fine knob went above 30 V');
+// ---------- keypad and knob ----------
+const keys = JSON.parse(run(`(() => {
+  const c = { t: 'F', gv: 2, wf: 'sine', val: 2.5, f: 1000, ofs: 0, ph: 0, dty: 50, sym: 50, out: 1 }, o = {};
+  const press = (type, x) => FG.act(c, Object.assign({ type }, x));
+  const typeNum = s => { for (const ch of s) press('key', { k: ch }); };
+  press('sk', { i: 1 }); typeNum('12.5'); o.buf = FG.uiOf(c).buf; press('sk', { i: 0 }); o.ampl = c.val;                 // 12.5 Vpp
+  press('sk', { i: 0 }); typeNum('25'); press('sk', { i: 2 }); o.f1 = c.f;                                                // 25 Hz
+  typeNum('3'); press('sk', { i: 1 }); o.f2 = c.f;                                                                       // 3 kHz
+  press('sk', { i: 2 }); press('key', { k: 'pm' }); typeNum('1.5'); press('sk', { i: 0 }); o.ofs = c.ofs;                 // -1.5 V
+  press('sk', { i: 1 }); typeNum('100'); press('knobclick'); o.cap = c.val;                                              // clamped to 30 Vpp
+  press('sk', { i: 0 }); typeNum('1'); press('esc'); o.cleared = FG.uiOf(c).buf; o.fKept = c.f;
+  press('sk', { i: 0 }); o.dec0 = FG.uiOf(c).dec.freq; press('arrow', { d: -1 }); o.dec1 = FG.uiOf(c).dec.freq;
+  c.f = 3000; o.turn = FG.turn(c, 2); o.fTurn = c.f;
+  press('wf', { m: 'dc' }); o.sel = FG.uiOf(c).sel; o.availDc = [0, 1, 2, 3].map(i => FG.avail(c, i));
+  press('wf', { m: 'noise' }); o.availNoise = [0, 1, 2, 3].map(i => FG.avail(c, i));
+  press('wf', { m: 'square' }); o.row3 = FG.rows(c)[3];
+  press('wf', { m: 'ramp' }); o.row3r = FG.rows(c)[3];
+  press('wf', { m: 'sine' }); o.row3s = FG.rows(c)[3];
+  o.outBefore = c.out; o.rebuild = press('out'); o.outAfter = c.out;
+  press('sk', { i: 4 }); o.reset = [c.val, c.f, c.ofs];
+  return JSON.stringify(o);
+})()`));
+check(keys.buf === '12.5', `typed digits gave "${keys.buf}", expected 12.5`);
+check(close(keys.ampl, 6.25), `12.5 Vpp gave a peak amplitude of ${keys.ampl}, expected 6.25`);
+check(close(keys.f1, 25), `25 Hz gave ${keys.f1}`);
+check(close(keys.f2, 3000), `3 kHz gave ${keys.f2}`);
+check(close(keys.ofs, -1.5), `-1.5 Vdc gave ${keys.ofs}`);
+check(close(keys.cap, 15), `100 Vpp gave a peak amplitude of ${keys.cap}, expected the limit of 15 V (30 Vpp)`);
+check(keys.cleared === '' && close(keys.fKept, 3000), 'BACK did not throw away the typed number, or changed the setting');
+check(keys.dec0 === 2 && keys.dec1 === 3, `the left arrow changed the step from 10^${keys.dec0} to 10^${keys.dec1}, expected 2 to 3`);
+check(keys.turn === true && close(keys.fTurn, 5000), `turning the knob two clicks at a step of 1000 Hz gave ${keys.fTurn}, expected 5000`);
+check(keys.sel === 2 && JSON.stringify(keys.availDc) === '[false,false,true,false]', `DC: selected row ${keys.sel}, available ${keys.availDc}; only the offset should be left`);
+check(JSON.stringify(keys.availNoise) === '[false,true,true,false]', `noise: available ${keys.availNoise}, expected only amplitude and offset`);
+check(keys.row3 === 'dty' && keys.row3r === 'sym' && keys.row3s === 'ph', `the fourth row is ${keys.row3}, ${keys.row3r}, ${keys.row3s}; expected dty, sym, ph`);
+check(keys.outBefore === 1 && keys.outAfter === 0 && keys.rebuild === true, 'the Output key does not switch the output off and ask for a rebuild');
+check(close(keys.reset[0], 2.5) && close(keys.reset[1], 1000) && close(keys.reset[2], 0), `Reset gave ${keys.reset}, expected 2.5, 1000, 0`);
 
-// ---------- display format ----------
-for (const [x, s] of [[0, '0.000'], [12.34, '12.34'], [123.4, '123.4'], [1234, '1234'], [9.9996, '10.00'], [99999, '9999'], [-2.5, '2.500']]) {
-  const got = run(`FG.fmt4(${x})`);
-  check(got === s, `fmt4(${x}) = ${got}, expected ${s}`);
-}
-check(run('FG.fmtV(2) === "02.00" && FG.fmtV(30) === "30.00" && FG.fmtV(123) === "99.99"'), 'fmtV formats wrongly');
+// ---------- text of the settings ----------
+const txt = JSON.parse(run(`(() => {
+  const c = { t: 'F', gv: 2, wf: 'sine', val: 2.5, f: 1000, ofs: -1.5, ph: 90, dty: 25, sym: 50, out: 1 };
+  const t = k => FG.PAR[k].text(c);
+  const o = [t('freq'), t('ampl'), t('offs'), t('ph'), t('dty')];
+  c.f = 25; o.push(t('freq'));
+  return JSON.stringify(o);
+})()`));
+check(JSON.stringify(txt) === JSON.stringify(['1.0000 kHz', '5.000 Vpp', '-1.500 Vdc', '90.0 °', '25.0 %', '25.000 Hz']), `the screen texts are ${JSON.stringify(txt)}`);
 
 // ---------- hooks into the solver ----------
 run(`
-  S.comps = [{ id: 1, t: 'F', x: 4, y: 9, r: 0, val: 5, f: 50, wf: 'sine', ofs: 0 }, { id: 2, t: 'G', x: 1, y: 1, r: 0 }];
+  S.comps = [{ id: 1, t: 'F', x: 4, y: 9, r: 0, val: 5, f: 50, wf: 'sine', ofs: 0, gv: 2, out: 1 }, { id: 2, t: 'G', x: 1, y: 1, r: 0 }];
   build();
   S.t = 1 / 200 - 1e-4;
   step();
 `);
 check(run('net.els.find(e => e.c.t === "F").k === 2 && net.N === 3'), 'build() did not give the generator its own unknown (e.k, net.N)');
 check(close(run('seen[0]'), 5), `step() should see the output at S.t + dt (sine peak 5 V), saw ${run('seen[0]')}`);
-check(run('S.comps[0].val') === 5, 'step() did not restore the set level');
+check(run('S.comps[0].val') === 5, 'step() did not restore the set amplitude');
+run('S.comps[0].out = 0; build();');
+check(run('!net.els.some(e => e.c.t === "F")'), 'a generator whose output is off is still in the netlist');
 
 // ---------- hit areas ----------
-check(run('FG.controlAt({}, 8, -80)').id === 'lvl', 'the LEVEL knob is not found at its centre');
-check(run('FG.controlAt({}, 64, -48)').id === 'ofs', 'the OFFSET knob is not found at its centre');
-check(run('FG.controlAt({}, 36, -74)').m === 'sine', 'the SIN button is not found');
-check(run('FG.controlAt({}, 36, -120)') === null, 'the display must not be a control');
+const at = (x, y) => run(`FG.controlAt({}, ${x}, ${y})`);
+check((at(-94, -112) || {}).type === 'sk' && at(-94, -112).i === 0, 'the first soft key is not found');
+check((at(-94, -64) || {}).i === 4, 'the fifth soft key (Reset) is not found');
+check((at(-76.5, -117.5) || {}).m === 'sine' && (at(-18, -117.5) || {}).m === 'dc', 'the SIN and DC waveform keys are not found');
+check((at(-47.5, -90.5) || {}).k === '5' && (at(-21.5, -79.5) || {}).k === '.' && (at(-21.5, -101.5) || {}).k === 'pm', 'the keypad keys 5, point and +/- are not found');
+check((at(-54, -66) || {}).type === 'esc', 'the BACK key is not found');
+check((at(72, -54) || {}).type === 'out', 'the Output key is not found');
+check((at(83, -67.5) || {}).d === -1 && (at(105, -67.5) || {}).d === 1, 'the arrow keys are not found');
+check((at(92, -100) || {}).type === 'knob', 'the knob is not found at its centre');
+check(at(-150, -90) === null, 'the screen must not be a control');
 // lw() of core.js maps the local point (-40, -5) of a part with rotation 1 at grid (2, 3) to world (53, 32)
 check(run('(() => { const l = FG.toLocal({ x: 2, y: 3, r: 1 }, 53, 32); return l[0] + "," + l[1]; })()') === '-40,-5', 'toLocal does not invert the rotation of lw()');
+// no two keys may overlap
+const K = JSON.parse(run('JSON.stringify(FG.KEYS)'));
+for (let i = 0; i < K.length; i++) {
+  for (let j = i + 1; j < K.length; j++) {
+    const a = K[i], b = K[j];
+    if (a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) problems.push(`keys ${JSON.stringify(a)} and ${JSON.stringify(b)} overlap`);
+  }
+}
 
 // ---------- drawing ----------
-for (const wf of ['dc', 'sine', 'square', 'tri']) {
+for (const wf of ['dc', 'sine', 'square', 'ramp', 'pulse', 'noise']) {
   for (const dead of [false, true]) {
     for (const r of [0, 1, 2, 3]) {
-      ctx.c = { t: 'F', x: 4, y: 9, r, val: 12.5, f: 1234, wf, ofs: -2, i: 0.25, v: 12.5, dead };
+      ctx.c = { t: 'F', x: 4, y: 9, r, val: 2.5, f: 1234, wf, ofs: -2, i: 0.05, v: 5, dead, out: r === 2 ? 0 : 1 };
       state.fallback = 0;
       state.ops = 0;
       try { run('real(c, 72, 36)'); } catch (e) { problems.push(`generator ${wf} dead=${dead} r=${r}: threw ${e.message}`); continue; }
@@ -145,4 +202,4 @@ if (problems.length) {
   for (const p of [...new Set(problems)]) console.error('  - ' + p);
   process.exit(1);
 }
-console.log('Instruments OK: waveforms, knobs, display format, solver hooks, hit areas and drawing');
+console.log('Instruments OK: waveforms, keypad and knob, screen texts, solver hooks, hit areas and drawing');
