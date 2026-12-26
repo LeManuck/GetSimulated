@@ -1,5 +1,5 @@
 // GetSimulated version. Bump it for every user-visible release (and name it in the LOG.md entry); the header badge shows it.
-const APP_VERSION = '1.23.0';
+const APP_VERSION = '1.23.1';
 if (typeof document !== 'undefined') {
   const badge = document.querySelector('.badge-ver');
   if (badge) badge.textContent = 'v' + APP_VERSION;
