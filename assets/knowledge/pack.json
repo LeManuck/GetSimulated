@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-25T10:46:03.402Z",
+  "generated": "2026-12-26T10:19:27.248Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 560,
+    "facts": 584,
     "byStatus": {
-      "unverified": 560
+      "unverified": 584
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -323,6 +323,23 @@
         {
           "title": "Electric battery (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Electric_battery"
+        }
+      ]
+    },
+    {
+      "id": "96947b1bd0a7",
+      "component": "battery",
+      "kind": "property",
+      "claim": "The circuit uses a DC power supply of 24V connected to the inductive load.",
+      "quantity": {
+        "value": 24,
+        "unit": "V"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
         }
       ]
     },
@@ -1744,6 +1761,19 @@
       ]
     },
     {
+      "id": "e456964c1a31",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A flyback diode is connected across an inductive load to eliminate voltage spikes when current is interrupted.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
       "id": "42857d61fe23",
       "component": "diode",
       "kind": "wiring",
@@ -1779,6 +1809,32 @@
         {
           "title": "Rectifier (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Rectifier"
+        }
+      ]
+    },
+    {
+      "id": "8b724c530338",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A resistor or reverse-biased Zener diode can be placed in series with the flyback diode to dissipate coil energy faster.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "6cae4dfea1b3",
+      "component": "diode",
+      "kind": "property",
+      "claim": "A Schottky diode has a low forward drop of about 0.2V at low currents compared to other diode types.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
         }
       ]
     },
@@ -1995,6 +2051,19 @@
       ]
     },
     {
+      "id": "4a04e205a66d",
+      "component": "diode",
+      "kind": "type",
+      "claim": "Schottky diodes are preferred as flyback diodes in switching power converters due to their low forward drop and fast response.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
       "id": "ca8ee9ba67cf",
       "component": "diode",
       "kind": "behavior",
@@ -2107,10 +2176,36 @@
       ]
     },
     {
+      "id": "06ddb1f423c0",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "The flyback diode is reverse-biased by the supply voltage while the switch is closed, so it does not conduct.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
       "id": "e1ba7d9ba370",
       "component": "diode",
       "kind": "behavior",
       "claim": "The flyback diode remains reverse-biased and non-conductive while the control switch is closed.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "08f1ece07eea",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "The flyback diode should be wired as physically close to the inductor as practicable to minimize antenna-like radiation.",
       "status": "unverified",
       "sources": [
         {
@@ -2137,6 +2232,19 @@
       "component": "diode",
       "kind": "limit",
       "claim": "The voltage across the inductor is clamped to the forward voltage of the diode, around 0.7 to 1.5 volts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "9d8ddbc978e0",
+      "component": "diode",
+      "kind": "limit",
+      "claim": "The voltage across the inductor when clamped by the diode is limited to the forward voltage of the diode, roughly 0.7 to 1.5V.",
       "status": "unverified",
       "sources": [
         {
@@ -2319,6 +2427,19 @@
       "component": "diode",
       "kind": "behavior",
       "claim": "When the switch opens, the induced reverse voltage forward-biases the flyback diode to conduct current.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
+      "id": "fe2811086d8a",
+      "component": "diode",
+      "kind": "behavior",
+      "claim": "When the switch opens, the induced voltage of opposite polarity forward-biases the diode to conduct current.",
       "status": "unverified",
       "sources": [
         {
@@ -3511,6 +3632,19 @@
       ]
     },
     {
+      "id": "fd2e79e8d47c",
+      "component": "inductor",
+      "kind": "limit",
+      "claim": "The initial rate of increase of inductor current when a 24V supply is applied is limited by the ratio of voltage to inductance.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
+        }
+      ]
+    },
+    {
       "id": "e35393b96a12",
       "component": "inductor",
       "kind": "formula",
@@ -3658,6 +3792,23 @@
         {
           "title": "RL circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RL_circuit"
+        }
+      ]
+    },
+    {
+      "id": "8f75414734da",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Without a flyback diode, the voltage across the switch spikes to around -300V due to the inductive kick.",
+      "quantity": {
+        "value": 300,
+        "unit": "V"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Flyback diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Flyback_diode"
         }
       ]
     },
@@ -6371,10 +6522,61 @@
       ]
     },
     {
+      "id": "ee18ed0aa8cb",
+      "component": "schottky diode",
+      "kind": "behavior",
+      "claim": "RF detectors and mixers utilizing small-area Schottky diodes can operate at frequencies up to 50 GHz.",
+      "quantity": {
+        "value": 50,
+        "unit": "GHz"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
       "id": "66051a7d0ff4",
       "component": "schottky diode",
       "kind": "wiring",
       "claim": "Schottky diodes are often wired as antisaturation clamps in schottky transistors.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "3a445fddf79b",
+      "component": "schottky diode",
+      "kind": "behavior",
+      "claim": "Schottky diodes operate at switch-mode power converter frequencies between 200 kHz and 2 MHz.",
+      "quantity": {
+        "value": 200,
+        "unit": "kHz"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "ef99b4d2972b",
+      "component": "schottky diode",
+      "kind": "limit",
+      "claim": "Silicon-metal Schottky diodes typically have a maximum reverse voltage of 50 V or less.",
+      "quantity": {
+        "value": 50,
+        "unit": "V"
+      },
       "status": "unverified",
       "sources": [
         {
@@ -6405,6 +6607,23 @@
       "component": "schottky diode",
       "kind": "behavior",
       "claim": "Small-signal schottky diodes have a switching time of about 100 ps.",
+      "quantity": {
+        "value": 100,
+        "unit": "ps"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Schottky diode (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Schottky_diode"
+        }
+      ]
+    },
+    {
+      "id": "c3193f71d1f3",
+      "component": "schottky diode",
+      "kind": "property",
+      "claim": "Switching time is approximately 100 ps for small-signal Schottky diodes.",
       "quantity": {
         "value": 100,
         "unit": "ps"
@@ -6940,10 +7159,36 @@
       ]
     },
     {
+      "id": "4aea5a9e2189",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "A discrete bipolar junction transistor features three leads for connecting to the emitter, base, and collector regions.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
       "id": "20d6e9959498",
       "component": "transistor",
       "kind": "behavior",
       "claim": "A small current injected at one terminal of a bipolar junction transistor controls a much larger current between the other two terminals.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "25dc9e3cb828",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "A small current injected into one terminal of a bipolar transistor controls a much larger current between the remaining two terminals.",
       "status": "unverified",
       "sources": [
         {
@@ -6992,6 +7237,19 @@
         {
           "title": "Common emitter (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Common_emitter"
+        }
+      ]
+    },
+    {
+      "id": "964d9afdf356",
+      "component": "transistor",
+      "kind": "type",
+      "claim": "Bipolar junction transistors are classified into PNP and NPN types based on the doping configurations of their three main terminal regions.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
         }
       ]
     },
@@ -7083,6 +7341,32 @@
         {
           "title": "Darlington transistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "ce0635d429d3",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "During typical operation of a bipolar junction transistor, the base-collector junction is reverse biased.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "00cc2d3b14dd",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "During typical operation of a bipolar junction transistor, the base-emitter junction is forward biased.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
         }
       ]
     },
@@ -7208,6 +7492,32 @@
       ]
     },
     {
+      "id": "5d64f930abb0",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "The collector region of a bipolar junction transistor is typically ten times lighter doped than the base region.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
+      "id": "4dc7feb48667",
+      "component": "transistor",
+      "kind": "behavior",
+      "claim": "The collector-emitter current in a bipolar junction transistor can be controlled by either the base-emitter current or the base-emitter voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
       "id": "8aba682e7abd",
       "component": "transistor",
       "kind": "behavior",
@@ -7247,6 +7557,19 @@
       ]
     },
     {
+      "id": "75eaf0792085",
+      "component": "transistor",
+      "kind": "formula",
+      "claim": "The current-voltage relation of the base-emitter junction follows the standard exponential current-voltage curve of a p-n junction diode.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
+        }
+      ]
+    },
+    {
       "id": "bf4dad4135c9",
       "component": "transistor",
       "kind": "wiring",
@@ -7256,6 +7579,19 @@
         {
           "title": "Darlington transistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Darlington_transistor"
+        }
+      ]
+    },
+    {
+      "id": "e9973899fe1c",
+      "component": "transistor",
+      "kind": "property",
+      "claim": "The emitter region of a bipolar junction transistor is heavily doped compared to the base and collector layers.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Bipolar junction transistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor"
         }
       ]
     },
