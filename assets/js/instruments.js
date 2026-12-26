@@ -1,28 +1,28 @@
-// GetSimulated: instruments. The function generator (component kind 'F'), modelled on a bench function/arbitrary waveform
-// generator with a colour screen: a screen with the settings of the signal, five soft keys next to it, waveform keys
-// (Sine, Square, Ramp, Pulse, Noise, DC), a number keypad, a rotary knob with two arrow keys, an Output key and the output
-// connector (BNC) with a ground post.
+// GetSimulated: instruments. The function generator (component kind 'F'), modelled on a small bench generator with a dark
+// body: a big screen with the settings of channel 1 and six tabs under it, a Wave key, a rotary knob with two arrow keys,
+// a number keypad, a CH1 key, and a base with the output connectors (BNC) and a ground lug.
 //
-// How to use it: pick a waveform key; press a soft key to choose Freq, Ampl, Offset or the fourth setting (Phase for a sine,
-// Duty for a square or pulse, Symm for a ramp); then either type a number on the keypad and finish with a unit soft key
-// (the soft keys turn into the units while you type) or with a press on the knob (default unit), or turn the knob to change
-// the value. The arrow keys choose the size of the step of the knob (a decade per press). BACK throws away what was typed.
-// Output switches the signal on and off (off = the generator is an open circuit). The fifth soft key resets the settings.
+// How to use it: press Wave and choose a waveform tab (Sine, Square, Ramp, Pulse, Noise, DC). Choose Freq, Amp., Offset or the
+// fourth setting (Phase for a sine, Duty for a square or pulse, Symm for a ramp) with its tab under the screen, or by tapping
+// its row. Then either type a number on the keypad and finish with a unit tab (the tabs turn into the units while you type)
+// or with a press on the knob (default unit), or turn the knob to change the value. The arrow keys choose the size of the
+// step of the knob (a decade per press). Back throws away what was typed (and closes the Wave menu); Reset restores the
+// settings; CH1 (or the switch on the screen) switches the signal on and off: off = the generator is an open circuit.
 //
 // The generator is registered here from outside core.js: the tables of core.js get an entry for 'F', and build(), step(),
 // pwr() and whyOf() are wrapped so it behaves like a voltage source (the waveform is evaluated at every solver step; c.val
 // is restored after the step, so labels and saves show the set value). Its output current is limited to 0.2 A like the
 // output protection of a real generator, so a short circuit does not destroy it. The output is ideal (no 50 ohm output
-// resistance).
+// resistance). CH2, the sync connector and the power button of the picture are decoration.
 //
 // Component fields (saved with the circuit): wf = 'sine' | 'square' | 'ramp' | 'pulse' | 'noise' | 'dc'; val = PEAK
 // amplitude in V (the screen shows 2 x val as Vpp); f = frequency in Hz, 0.1 to 10000; ofs = DC offset in V, -10 to 10
 // (the output of the DC waveform); ph = phase in degrees; dty = duty cycle in % (square, pulse); sym = symmetry in % (ramp);
 // out = 1 | 0 output on or off; gv = 2 marks the fields of this version (an older save, with the knob generator of v1.18 to
 // v1.22, is converted when it is first used: its 'dc' level becomes the offset and 'tri' becomes 'ramp').
-// The picture is a list of the drawing steps of pictures.js (FG.ops). Pins are at x = 0 (the ground post) and x = 72 (the
-// output connector) like every two-pin part; the instrument stands above them (local y from -136 to -8) and reaches 206 px
-// to the left of the first pin.
+// The picture is a list of the drawing steps of pictures.js (FG.ops). Pins are at x = 0 (the ground lug) and x = 72 (the
+// CH1 connector) like every two-pin part; the instrument stands above them (local y from -190 to -8) and reaches 142 px
+// to the left of the first pin and 70 px to the right of the second.
 const FG = (() => {
   if (typeof T === 'undefined' || typeof PIN === 'undefined' || typeof TC === 'undefined' || typeof IC === 'undefined' || typeof TH === 'undefined' ||
       typeof PICKER === 'undefined' || typeof S === 'undefined' || typeof step !== 'function' || typeof build !== 'function') return null;
@@ -31,7 +31,7 @@ const FG = (() => {
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const rnd = (v, d = 6) => Math.round(v * 10 ** d) / 10 ** d;
   const WFS = ['sine', 'square', 'ramp', 'pulse', 'noise', 'dc'];
-  const WF_KEY = { sine: 'SIN', square: 'SQR', ramp: 'RMP', pulse: 'PLS', noise: 'NSE', dc: 'DC' };
+  const WF_NAME = { sine: 'Sine', square: 'Square', ramp: 'Ramp', pulse: 'Pulse', noise: 'Noise', dc: 'DC' };
   const AMP_MAX = 30, OFS_MAX = 10, F_MIN = 0.1, F_MAX = 10000, I_MAX = 0.2; // AMP_MAX in Vpp
 
   if (typeof I18N !== 'undefined') {
@@ -53,8 +53,8 @@ const FG = (() => {
       'Output': 'Keluaran',
       'On': 'Hidup',
       'Off': 'Mati',
-      'Pick a waveform key, choose Freq, Ampl or Offset with the blue keys next to the screen, then type a number on the keypad and press a unit key, or turn the knob. The arrow keys change the step of the knob.': 'Pilih tombol gelombang, pilih Freq, Ampl, atau Offset dengan tombol biru di samping layar, lalu ketik angka di keypad dan tekan tombol satuan, atau putar knob. Tombol panah mengubah besar langkah knob.',
-      '<b>Function generator:</b> a bench generator with a screen. Choose Sine, Square, Ramp, Pulse, Noise or DC; pick Freq, Ampl or Offset with the blue keys next to the screen; type a number on the keypad and press a unit key (or press the knob), or turn the knob. The arrow keys choose the step. Output switches the signal on and off.': '<b>Generator fungsi:</b> generator meja dengan layar. Pilih Sine, Square, Ramp, Pulse, Noise, atau DC; pilih Freq, Ampl, atau Offset dengan tombol biru di samping layar; ketik angka di keypad lalu tekan tombol satuan (atau tekan knob), atau putar knob. Tombol panah memilih besar langkah. Output menyalakan dan mematikan sinyal.'
+      'Press Wave and choose a waveform tab, choose Freq, Amp. or Offset with the tabs under the screen (or tap a row), then type a number on the keypad and press a unit tab, or turn the knob. The arrow keys change the step of the knob.': 'Tekan Wave dan pilih tab gelombang, pilih Freq, Amp., atau Offset dengan tab di bawah layar (atau ketuk barisnya), lalu ketik angka di keypad dan tekan tab satuan, atau putar knob. Tombol panah mengubah besar langkah knob.',
+      '<b>Function generator:</b> a bench generator with a screen. Press Wave and choose a waveform; pick Freq, Amp. or Offset with the tabs under the screen or by tapping a row; type a number on the keypad and press a unit tab (or press the knob), or turn the knob. The arrow keys choose the step. CH1 switches the signal on and off, Back cancels a typed number, Reset restores the settings.': '<b>Generator fungsi:</b> generator meja dengan layar. Tekan Wave dan pilih gelombang; pilih Freq, Amp., atau Offset dengan tab di bawah layar atau dengan mengetuk barisnya; ketik angka di keypad lalu tekan tab satuan (atau tekan knob), atau putar knob. Tombol panah memilih besar langkah. CH1 menyalakan dan mematikan sinyal, Back membatalkan angka yang diketik, Reset mengembalikan pengaturan.'
     });
   }
 
@@ -131,8 +131,7 @@ const FG = (() => {
       if (c.t !== 'F' || c.dead || norm(c).out === 0) continue;
       const r = run(c);
       saved.push(c, c.val, r);
-      c.val = wave(c, S.t + S.dt) * r.k;
-      // wave() adds the offset and the amplitude; c.val is the whole output now, so it is not scaled twice below
+      c.val = wave(c, S.t + S.dt) * r.k; // c.val is the whole output voltage during the step
     }
     try { baseStep(); } finally { for (let i = 0; i < saved.length; i += 3) saved[i].val = saved[i + 1]; }
     for (let i = 0; i < saved.length; i += 3) {
@@ -148,8 +147,8 @@ const FG = (() => {
   whyOf = (c, P) => (c.t === 'F' ? loc('current {i} is too high (short circuit?)', { i: fmt(Math.abs(c.i), 'A') }) : baseWhy(c, P));
 
   // ---------- the settings shown on the screen ----------
-  // Each setting has a label, its units (the soft keys while a number is typed), a default unit, the range of the decade
-  // of the knob step, and functions to read, write and print it
+  // Each setting has a label, its units (the tabs while a number is typed), a default unit, the range of the decade of the
+  // knob step, and functions to read, write and print it
   const fx = (v, d) => (+v).toFixed(d);
   const PAR = {
     freq: {
@@ -158,7 +157,7 @@ const FG = (() => {
       text: c => (c.f >= 1000 ? fx(c.f / 1000, 4) + ' kHz' : fx(c.f, 3) + ' Hz')
     },
     ampl: {
-      label: 'Ampl', units: [['Vpp', 1], ['mVpp', 1e-3]], def: 0, dec: [-3, 1],
+      label: 'Amp.', units: [['Vpp', 1], ['mVpp', 1e-3]], def: 0, dec: [-3, 1],
       get: c => 2 * c.val, put: (c, x) => { c.val = rnd(clamp(x, 0, AMP_MAX) / 2); },
       text: c => fx(2 * c.val, 3) + ' Vpp'
     },
@@ -195,12 +194,12 @@ const FG = (() => {
   };
   const firstAvail = c => [0, 1, 2, 3].find(i => avail(c, i)) ?? 0;
 
-  // State of the keypad and the screen of one generator (not saved): selected row, typed digits, step of the knob per
-  // setting (power of ten, in the unit of the setting), angle of the knob for the picture
+  // State of the keypad and the screen of one generator (not saved): selected row, typed digits, the Wave menu ('wave' or
+  // ''), step of the knob per setting (power of ten, in the unit of the setting), angle of the knob for the picture
   const UI = new WeakMap();
   const uiOf = c => {
     let u = UI.get(c);
-    if (!u) { u = { sel: 0, buf: '', dec: { freq: 2, ampl: -1, offs: -1, ph: 0, dty: 0, sym: 0 }, ang: 0 }; UI.set(c, u); }
+    if (!u) { u = { sel: 0, buf: '', menu: '', dec: { freq: 2, ampl: -1, offs: -1, ph: 0, dty: 0, sym: 0 }, ang: 0 }; UI.set(c, u); }
     return u;
   };
 
@@ -217,28 +216,43 @@ const FG = (() => {
     c.val = 2.5; c.f = 1000; c.ofs = 0; c.ph = 0; c.dty = 50; c.sym = 50;
   }
 
-  // A key was pressed (h as returned by controlAt). Returns true when the netlist has to be rebuilt (Output).
+  function setWave(c, u, m) {
+    c.wf = m;
+    u.buf = '';
+    u.menu = '';
+    if (!avail(c, u.sel)) u.sel = firstAvail(c);
+  }
+
+  // A key was pressed (h as returned by controlAt). Returns true when the netlist has to be rebuilt (CH1).
   function act(c, h) {
     norm(c);
     const u = uiOf(c), key = rows(c)[u.sel], p = PAR[key];
     let rebuild = false;
     if (h.type === 'key') {
+      u.menu = '';
       if (!avail(c, u.sel)) return false;
       if (h.k === 'pm') u.buf = u.buf[0] === '-' ? u.buf.slice(1) : '-' + u.buf;
       else if (h.k === '.') { if (!u.buf.includes('.') && u.buf.length < 9) u.buf += (u.buf === '' || u.buf === '-') ? '0.' : '.'; }
       else if (u.buf.replace('-', '').length < 8) u.buf += h.k;
     } else if (h.type === 'esc') {
       u.buf = '';
+      u.menu = '';
     } else if (h.type === 'sk') {
       if (u.buf !== '') commit(c, u, h.i);
-      else if (h.i < 4) { if (avail(c, h.i)) u.sel = h.i; }
-      else reset(c);
+      else if (u.menu === 'wave') { if (WFS[h.i]) setWave(c, u, WFS[h.i]); }
+      else if (h.i < 4 && avail(c, h.i)) u.sel = h.i;
+    } else if (h.type === 'row') {
+      if (avail(c, h.i)) { u.sel = h.i; u.buf = ''; u.menu = ''; }
     } else if (h.type === 'knobclick') {
       if (u.buf !== '') commit(c, u, p.def);
-    } else if (h.type === 'wf') {
-      c.wf = h.m;
+    } else if (h.type === 'wavekey') {
       u.buf = '';
-      if (!avail(c, u.sel)) u.sel = firstAvail(c);
+      u.menu = u.menu === 'wave' ? '' : 'wave';
+    } else if (h.type === 'wf') {
+      setWave(c, u, h.m);
+    } else if (h.type === 'reset') {
+      reset(c);
+      u.buf = '';
     } else if (h.type === 'out') {
       c.out = c.out === 0 ? 1 : 0;
       rebuild = true;
@@ -261,18 +275,22 @@ const FG = (() => {
   }
 
   // ---------- layout (local pixels) ----------
-  // Every pressable key: the soft keys next to the screen, the waveform keys, the keypad, BACK, Output and the arrows
-  const SKY = i => -112 + 12 * i; // centre of soft key i; the rows of the screen line up with the first four
+  // Every pressable key: the six tabs under the screen, the rows of the screen, the switch on the screen, Back, Wave, Reset,
+  // the arrows, the keypad and CH1
+  const ROWY = i => -150 + 14 * i; // centre of row i of the screen
   const KEYS = [];
-  for (let i = 0; i < 5; i++) KEYS.push({ type: 'sk', i, x: -101, y: SKY(i) - 4, w: 14, h: 8 });
-  WFS.forEach((m, i) => KEYS.push({ type: 'wf', m, x: -82 + 12.6 * i, y: -122, w: 11, h: 9 }));
-  [['1', '2', '3', 'pm'], ['4', '5', '6', '0'], ['7', '8', '9', '.']].forEach((row, r) => row.forEach((k, q) => KEYS.push({ type: 'key', k, x: -66 + 13 * q, y: -106 + 11 * r, w: 11, h: 9 })));
-  KEYS.push({ type: 'esc', x: -66, y: -70, w: 24, h: 8 });
-  KEYS.push({ type: 'out', x: 58, y: -58, w: 28, h: 8 });
-  KEYS.push({ type: 'arrow', d: -1, x: 76, y: -72, w: 14, h: 9 });
-  KEYS.push({ type: 'arrow', d: 1, x: 98, y: -72, w: 14, h: 9 });
-  const KNOBC = { x: 92, y: -100, r: 17 };
-  const BODY = { F: [-206, -136, 136, -6], D: [14, -72, 58, -2], C: [14, -72, 58, -2] };
+  for (let i = 0; i < 6; i++) KEYS.push({ type: 'sk', i, x: -130 + 26 * i, y: -92, w: 24, h: 11 });
+  for (let i = 0; i < 4; i++) KEYS.push({ type: 'row', i, x: -130, y: ROWY(i) - 6, w: 80, h: 12 });
+  KEYS.push({ type: 'out', sw: true, x: -108, y: -177, w: 24, h: 10 });
+  KEYS.push({ type: 'esc', x: 42, y: -182, w: 24, h: 10 });
+  KEYS.push({ type: 'wavekey', x: 42, y: -168, w: 24, h: 10 });
+  KEYS.push({ type: 'reset', x: 42, y: -154, w: 24, h: 10 });
+  KEYS.push({ type: 'arrow', d: -1, x: 84, y: -140, w: 16, h: 9 });
+  KEYS.push({ type: 'arrow', d: 1, x: 106, y: -140, w: 16, h: 9 });
+  [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3'], ['0', '.', 'pm']].forEach((row, r) => row.forEach((k, q) => KEYS.push({ type: 'key', k, x: 42 + 17 * q, y: -118 + 13 * r, w: 14, h: 11 })));
+  KEYS.push({ type: 'out', x: 98, y: -118, w: 24, h: 12 });
+  const KNOBC = { x: 104, y: -166, r: 16 };
+  const BODY = { F: [-142, -190, 142, -6], D: [14, -72, 58, -2], C: [14, -72, 58, -2] };
 
   function controlAt(c, lx, ly) {
     if (Math.hypot(lx - KNOBC.x, ly - KNOBC.y) <= KNOBC.r + 2) return { type: 'knob' };
@@ -285,76 +303,92 @@ const FG = (() => {
   const rad = (x, y, r, stops) => ({ radial: [x, y, r], stops });
   const vert = (y0, y1, stops) => lin(0, y0, 0, y1, stops);
   const METAL = [[0, '#8c95a6'], [0.35, '#eef1f6'], [0.6, '#c3cad7'], [1, '#7a8394']];
-  const BLUE = [[0, '#cfdcf0'], [1, '#8fa9cc']], WHITE = [[0, '#ffffff'], [1, '#d3d8e0']];
+  const DARK = [[0, '#3b414d'], [1, '#1a1d24']];
   const B = (x, y, w, h, r, fill, more) => Object.assign({ op: 'box', x, y, w, h, r, fill }, more);
   const C = (x, y, r, fill, more) => Object.assign({ op: 'circle', x, y, r, fill }, more);
   const TX = (x, y, size, fill, text) => ({ op: 'text', x, y, size, fill, text });
   const LN = (x1, y1, x2, y2, color, width) => ({ op: 'line', x1, y1, x2, y2, stroke: { color, width } });
   const PG = (points, fill, stroke) => ({ op: 'polygon', points, fill, stroke });
   const PL = (points, color, width) => ({ op: 'polyline', points, stroke: { color, width } });
+  const arc = (x, y, r, a0, a1) => {
+    const pts = [], n = Math.max(2, Math.ceil(Math.abs(a1 - a0) / 8));
+    for (let i = 0; i <= n; i++) { const q = (a0 + (a1 - a0) * i / n) * Math.PI / 180; pts.push([x + Math.sin(q) * r, y - Math.cos(q) * r]); }
+    return pts;
+  };
 
-  function key(o, k, stops, txtColor, label, size) {
+  // A dark key; blue = a function key with a blue edge, lit = switched on
+  function key(o, k, label, size, how) {
+    const blue = how && how.blue, lit = how && how.lit;
     o.push(
-      B(k.x, k.y, k.w, k.h, 2.2, vert(k.y, k.y + k.h, stops), { stroke: { color: 'rgba(0,0,0,.38)', width: 0.7 } }),
-      B(k.x + 1, k.y + 0.8, k.w - 2, 1.6, 0.8, 'rgba(255,255,255,.55)')
+      B(k.x, k.y, k.w, k.h, 2.5, vert(k.y, k.y + k.h, lit ? [[0, '#2f6df0'], [1, '#1d3f9e']] : DARK), { stroke: { color: blue ? '#3b82f6' : 'rgba(255,255,255,.16)', width: blue ? 1 : 0.7 } }),
+      B(k.x + 1.2, k.y + 0.8, k.w - 2.4, 1.4, 0.7, 'rgba(255,255,255,.18)')
     );
-    if (label) o.push(TX(k.x + k.w / 2, k.y + k.h / 2 + 0.4, size || 5, txtColor, label));
+    if (label) o.push(TX(k.x + k.w / 2, k.y + k.h / 2 + 0.4, size || 5, '#e5e7eb', label));
   }
 
   // A picture of the wave on the screen: two periods, at unit amplitude
   function preview(o, c) {
-    const x0 = -190, y0 = -63, w = 56, h = 6.5, n = 56, pts = [];
+    const x0 = -45, y0 = -129, w = 36, h = 20, n = 56, pts = [];
     for (let i = 0; i <= n; i++) {
       let v = 0;
       if (c.wf === 'noise') { const s = Math.sin(i * 12.9898 + 78.233) * 43758.5453; v = (s - Math.floor(s)) * 2 - 1; }
       else if (c.wf !== 'dc') v = shape(c, (i / n * 2) % 1);
       pts.push([x0 + w * i / n, y0 - v * h]);
     }
-    o.push(LN(x0, y0, x0 + w, y0, 'rgba(255,255,255,.18)', 0.5), PL(pts, '#facc15', 1));
+    o.push(LN(x0, y0, x0 + w, y0, 'rgba(255,255,255,.16)', 0.5), PL(pts, '#facc15', 1));
+  }
+
+  // One of the six tabs under the screen: the settings, the units while a number is typed, or the waveforms in the Wave menu
+  function tab(o, c, u, k) {
+    const typing = u.buf !== '';
+    let label = '', on = false, ok = true;
+    if (typing) { const un = PAR[rows(c)[u.sel]].units[k.i]; label = un ? un[0] : ''; }
+    else if (u.menu === 'wave') { label = WF_NAME[WFS[k.i]] || ''; on = c.wf === WFS[k.i]; }
+    else if (k.i < 4) { label = PAR[rows(c)[k.i]].label; ok = avail(c, k.i); on = u.sel === k.i && ok; }
+    o.push(
+      B(k.x, k.y, k.w, k.h, 2, vert(k.y, k.y + k.h, [[0, '#2b3445'], [1, '#141a25']]), { stroke: { color: 'rgba(148,163,184,.35)', width: 0.6 } }),
+      B(k.x + 3, k.y + k.h - 2.4, k.w - 6, 1.4, 0.7, on ? '#facc15' : '#3b4252')
+    );
+    if (label) o.push(TX(k.x + k.w / 2, k.y + 4.6, 4.4, ok ? (on ? '#fde047' : '#e5e7eb') : '#4b5563', loc(label)));
   }
 
   function screen(o, c, u) {
     const typing = u.buf !== '';
     o.push(
-      B(-194, -128, 90, 76, 3, '#0b0d11', { stroke: { color: 'rgba(0,0,0,.6)', width: 1 } }),
-      B(-192, -126, 86, 72, 2, vert(-126, -54, [[0, '#06090e'], [1, '#02040a']])),
-      B(-192, -126, 86, 8, [2, 2, 0, 0], '#0f2a3d'),
-      TX(-184, -122, 5, '#fde047', 'CH1'), TX(-163, -122, 4.2, '#93c5fd', 'GETSIM FG'), TX(-141, -122, 3.8, '#94a3b8', 'HighZ'),
-      B(-130, -125, 22, 6, 2, c.out === 0 ? '#374151' : '#166534'), TX(-119, -122, 4, '#f8fafc', c.out === 0 ? 'OFF' : 'ON')
+      B(-132, -182, 162, 116, 4, vert(-182, -66, [[0, '#0b111c'], [1, '#05080f']])),
+      // top line: the channel tab, the output switch and the load
+      B(-130, -180, 34, 11, [3, 3, 0, 0], '#1a2130', { stroke: { color: '#facc15', width: 0.8 } }), TX(-113, -174.5, 5.5, '#fde047', 'CH1'),
+      B(-108, -177, 24, 10, 5, c.out === 0 ? '#374151' : '#2563eb'), C(c.out === 0 ? -102 : -90, -172, 3.6, '#f8fafc'),
+      B(-76, -178, 42, 11, 2, '#1a2130', { stroke: { color: 'rgba(148,163,184,.4)', width: 0.6 } }), TX(-55, -172.5, 4.4, '#cbd5e1', 'Limit HighZ'),
+      // channel 2 (decoration)
+      B(-2, -180, 32, 78, 2, '#0d1320', { stroke: { color: 'rgba(148,163,184,.25)', width: 0.6 } }), TX(14, -174.5, 5, '#64748b', 'CH2')
     );
+    for (let i = 0; i < 4; i++) o.push(B(2, ROWY(i) - 4, 24, 8, 1.5, '#141b29'));
     rows(c).forEach((key_, i) => {
-      const p = PAR[key_], y = SKY(i), ok = avail(c, i), sel = u.sel === i;
-      if (sel && ok) o.push(B(-163, y - 4.5, 38, 9, 1.5, typing ? '#7c2d12' : '#155e75'));
-      o.push(TX(-178, y, 5, ok ? (sel ? '#fde047' : '#e5e7eb') : '#4b5563', p.label));
-      o.push(TX(-144, y, 5.5, ok ? '#ffffff' : '#4b5563', !ok ? '---' : sel && typing ? u.buf + '_' : p.text(c)));
-    });
-    // The menu at the right of the screen, next to the soft keys: the settings, or the units while a number is typed
-    for (let i = 0; i < 5; i++) {
-      const y = SKY(i);
-      let label = '', on = false;
-      if (typing) { const un = PAR[rows(c)[u.sel]].units[i]; label = un ? un[0] : ''; }
-      else if (i < 4) { label = PAR[rows(c)[i]].label; on = u.sel === i && avail(c, i); }
-      else label = 'Reset';
-      if (!label) continue;
+      const p = PAR[key_], y = ROWY(i), ok = avail(c, i), sel = u.sel === i;
       o.push(
-        B(-124, y - 4, 18, 8, 1.5, on ? '#1e3a5f' : '#0f1a26', { stroke: { color: on ? '#fde047' : 'rgba(148,163,184,.35)', width: 0.6 } }),
-        TX(-115, y, 4.2, on ? '#fde047' : '#cbd5e1', label)
+        B(-130, y - 5.5, 26, 11, 2, ok ? '#cfd4dc' : '#2a303b'),
+        TX(-117, y + 0.2, 4.6, ok ? '#111827' : '#6b7280', loc(p.label)),
+        B(-102, y - 5.5, 52, 11, 2, '#070a11', { stroke: { color: sel && ok ? (typing ? '#fb923c' : '#facc15') : 'rgba(148,163,184,.3)', width: sel && ok ? 1 : 0.6 } }),
+        TX(-76, y + 0.2, 5.2, ok ? '#ffffff' : '#4b5563', !ok ? '---' : sel && typing ? u.buf + '_' : p.text(c))
       );
-    }
+    });
+    o.push(B(-47, -156, 40, 54, 2, '#05070c', { stroke: { color: 'rgba(148,163,184,.25)', width: 0.6 } }));
     preview(o, c);
     const key2 = rows(c)[u.sel], p2 = PAR[key2];
     o.push(
-      TX(-146, -57.5, 3.8, '#94a3b8', typing ? 'ENTER: unit key' : avail(c, u.sel) ? 'STEP ' + (10 ** u.dec[key2]) + ' ' + p2.units[p2.def][0] : '')
+      TX(-90, -74.5, 3.8, '#94a3b8', typing ? 'ENTER: unit tab' : u.menu === 'wave' ? 'WAVE' : avail(c, u.sel) ? 'STEP ' + (10 ** u.dec[key2]) + ' ' + p2.units[p2.def][0] : ''),
+      TX(-14, -74.5, 3.8, '#64748b', 'GETSIM FG-1062')
     );
   }
 
-  function terminal(o, x, name, cap) {
+  // A BNC connector: a ring in the colour of the channel, a metal shell, the dark insulator and the centre pin
+  function bnc(o, x, y, ring, r) {
     o.push(
-      LN(x, -8, x, 0, 'rgba(0,0,0,.4)', 4.4), LN(x, -8, x, 0, '#9aa3b2', 3.2),
-      C(x, -14, 6.8, vert(-21, -7, METAL), { stroke: { color: 'rgba(0,0,0,.4)', width: 0.8 } }),
-      C(x, -14, 4.6, rad(x - 1, -15, 6, [[0, cap[0]], [1, cap[1]]])),
-      C(x, -14, 2, '#0b0c0f'),
-      TX(x, -26, 4.6, '#374151', name)
+      C(x, y, r + 4, undefined, { stroke: { color: ring, width: 2.2 } }),
+      C(x, y, r, vert(y - r, y + r, METAL), { stroke: { color: 'rgba(0,0,0,.5)', width: 0.8 } }),
+      C(x, y, r * 0.62, '#0d0e12'),
+      C(x, y, r * 0.26, vert(y - 3, y + 3, METAL))
     );
   }
 
@@ -363,58 +397,53 @@ const FG = (() => {
     norm(c);
     const u = uiOf(c), o = [];
     o.push(
-      B(-200, -136, 330, 128, 10, vert(-136, -8, [[0, '#f6f7f9'], [0.5, '#e3e6eb'], [1, '#c5cad3']]), { stroke: { color: 'rgba(0,0,0,.3)', width: 1 } }),
-      B(-207, -128, 12, 112, 6, vert(-128, -16, [[0, '#a3a9b4'], [1, '#6b7280']])),
-      B(125, -128, 12, 112, 6, vert(-128, -16, [[0, '#a3a9b4'], [1, '#6b7280']])),
-      TX(-30, -130.5, 5, '#374151', 'GETSIM  FG-1062   Function Generator'),
-      TX(-96, -40, 4.2, '#4b5563', '')
+      B(-140, -190, 280, 132, 12, vert(-190, -58, [[0, '#2c313a'], [0.1, '#1a1d23'], [1, '#0e1014']]), { stroke: { color: 'rgba(255,255,255,.14)', width: 1 } }),
+      B(-142, -56, 284, 48, 10, vert(-56, -8, [[0, '#222630'], [1, '#0c0e12']]), { stroke: { color: 'rgba(255,255,255,.1)', width: 0.8 } }),
+      B(-134, -184, 166, 120, 6, '#04050a', { stroke: { color: 'rgba(255,255,255,.08)', width: 0.8 } })
     );
     screen(o, c, u);
     for (const k of KEYS) {
-      if (k.type === 'sk') key(o, k, BLUE, '#1f2937', '');
-      else if (k.type === 'wf') {
-        key(o, k, BLUE, '#1f2937', WF_KEY[k.m], 4.2);
-        if (c.wf === k.m) o.push(B(k.x, k.y, k.w, k.h, 2.2, 'rgba(250,204,21,.5)'), B(k.x + 2, k.y + k.h - 2, k.w - 4, 1.2, 0.6, '#ca8a04'));
-      } else if (k.type === 'key') key(o, k, WHITE, '#111827', k.k === 'pm' ? '+/-' : k.k, k.k === 'pm' ? 4.2 : 5.5);
-      else if (k.type === 'esc') key(o, k, BLUE, '#1f2937', 'BACK', 4.2);
-      else if (k.type === 'out') {
-        key(o, k, c.out === 0 ? [[0, '#f5ecc9'], [1, '#d6c68a']] : [[0, '#fde68a'], [1, '#f2b705']], '#1f2937', 'Output', 4.6);
-        o.push(C(k.x + k.w - 4, k.y + k.h / 2, 1.3, c.out === 0 ? '#9ca3af' : '#16a34a'));
-      } else if (k.type === 'arrow') {
-        key(o, k, BLUE, '#1f2937', '');
+      if (k.type === 'sk') tab(o, c, u, k);
+      else if (k.type === 'row' || k.sw) continue; // drawn with the screen
+      else if (k.type === 'key') key(o, k, k.k === 'pm' ? '+/-' : k.k, k.k === 'pm' ? 4.4 : 6);
+      else if (k.type === 'esc') key(o, k, 'Back', 4.4, { blue: true });
+      else if (k.type === 'wavekey') key(o, k, 'Wave', 4.4, { blue: true, lit: u.menu === 'wave' });
+      else if (k.type === 'reset') key(o, k, 'Reset', 4.4, { blue: true });
+      else if (k.type === 'out') key(o, k, 'CH1', 5, { blue: true, lit: c.out !== 0 });
+      else if (k.type === 'arrow') {
+        key(o, k, '', 5, { blue: true });
         const cx0 = k.x + k.w / 2, cy0 = k.y + k.h / 2;
-        o.push(PG(k.d < 0 ? [[cx0 + 2.5, cy0 - 3], [cx0 - 2.5, cy0], [cx0 + 2.5, cy0 + 3]] : [[cx0 - 2.5, cy0 - 3], [cx0 + 2.5, cy0], [cx0 - 2.5, cy0 + 3]], '#1f2937'));
+        o.push(PG(k.d < 0 ? [[cx0 + 2.5, cy0 - 3], [cx0 - 2.5, cy0], [cx0 + 2.5, cy0 + 3]] : [[cx0 - 2.5, cy0 - 3], [cx0 + 2.5, cy0], [cx0 - 2.5, cy0 + 3]], '#e5e7eb'));
       }
     }
-    // The rotary knob: grooves turn with the value
+    // CH2 key (decoration), the brand
+    key(o, { x: 98, y: -102, w: 24, h: 12 }, 'CH2', 5, { blue: true });
+    o.push(TX(54, -134, 6.5, '#e5e7eb', 'GETSIM'), TX(54, -125.5, 4.2, '#94a3b8', 'FG-1062'));
+    // The rotary knob: the grooves turn with the value
     const a0 = u.ang * Math.PI / 180;
     o.push(
-      C(KNOBC.x, KNOBC.y, KNOBC.r + 2, vert(KNOBC.y - 20, KNOBC.y + 20, [[0, '#f8fafc'], [1, '#b6bcc8']]), { stroke: { color: 'rgba(0,0,0,.3)', width: 0.8 } }),
-      C(KNOBC.x, KNOBC.y, KNOBC.r, rad(KNOBC.x - 5, KNOBC.y - 6, KNOBC.r * 1.5, [[0, '#ffffff'], [0.7, '#e2e5ea'], [1, '#b8bec9']]))
+      C(KNOBC.x, KNOBC.y, KNOBC.r + 1.6, '#06070a', { stroke: { color: 'rgba(255,255,255,.2)', width: 0.8 } }),
+      C(KNOBC.x, KNOBC.y, KNOBC.r, rad(KNOBC.x - 4, KNOBC.y - 6, KNOBC.r * 1.6, [[0, '#5a606c'], [0.5, '#2a2d34'], [1, '#101216']]))
     );
-    for (let i = 0; i < 24; i++) {
-      const q = a0 + i * Math.PI / 12;
-      o.push(LN(KNOBC.x + Math.sin(q) * (KNOBC.r - 2.5), KNOBC.y - Math.cos(q) * (KNOBC.r - 2.5), KNOBC.x + Math.sin(q) * (KNOBC.r - 0.4), KNOBC.y - Math.cos(q) * (KNOBC.r - 0.4), 'rgba(0,0,0,.28)', 0.9));
+    for (let i = 0; i < 30; i++) {
+      const q = a0 + i * Math.PI / 15;
+      o.push(LN(KNOBC.x + Math.sin(q) * (KNOBC.r - 3), KNOBC.y - Math.cos(q) * (KNOBC.r - 3), KNOBC.x + Math.sin(q) * (KNOBC.r - 0.4), KNOBC.y - Math.cos(q) * (KNOBC.r - 0.4), 'rgba(255,255,255,.2)', 0.8));
     }
-    o.push(C(KNOBC.x, KNOBC.y, KNOBC.r * 0.55, rad(KNOBC.x - 2, KNOBC.y - 3, KNOBC.r, [[0, '#f1f3f6'], [1, '#c9ced8']]), { stroke: { color: 'rgba(0,0,0,.18)', width: 0.6 } }), C(KNOBC.x + Math.sin(a0) * KNOBC.r * 0.38, KNOBC.y - Math.cos(a0) * KNOBC.r * 0.38, 1.3, '#6b7280'));
-    // Left of the bottom row: the power switch and a USB socket (decoration)
+    o.push(C(KNOBC.x, KNOBC.y, KNOBC.r * 0.55, rad(KNOBC.x - 2, KNOBC.y - 3, KNOBC.r, [[0, '#3c414c'], [1, '#14161b']]), { stroke: { color: 'rgba(255,255,255,.14)', width: 0.6 } }), C(KNOBC.x + Math.sin(a0) * KNOBC.r * 0.36, KNOBC.y - Math.cos(a0) * KNOBC.r * 0.36, 1.3, '#e5e7eb'));
+    // The base: the power button (decoration), the sync connector (decoration), the ground lug, and the CH1 and CH2 connectors
     o.push(
-      B(-188, -44, 14, 22, 2, '#f3f4f6', { stroke: { color: 'rgba(0,0,0,.4)', width: 0.8 } }), B(-185, -41, 8, 8, 1.5, vert(-41, -33, [[0, '#9ca3af'], [1, '#6b7280']])),
-      TX(-181, -28, 4.5, '#374151', 'O  –'),
-      B(-160, -37, 18, 8, 1.2, vert(-37, -29, METAL), { stroke: { color: 'rgba(0,0,0,.45)', width: 0.8 } }), B(-157, -34, 12, 3, 0.5, '#0b0c0f'),
-      TX(-151, -24, 4, '#4b5563', 'USB')
+      B(-124, -43, 24, 26, 5, vert(-43, -17, [[0, '#2a2f3a'], [1, '#13151a']]), { stroke: { color: '#3b82f6', width: 1.4 } }),
+      PL(arc(-112, -29.5, 5, 40, 320), '#e5e7eb', 1.2), LN(-112, -35, -112, -29.5, '#e5e7eb', 1.2),
+      LN(0, -21, 0, 0, 'rgba(0,0,0,.4)', 4.4), LN(0, -21, 0, 0, '#9aa3b2', 3.2),
+      LN(72, -16, 72, 0, 'rgba(0,0,0,.4)', 4.4), LN(72, -16, 72, 0, '#9aa3b2', 3.2),
+      C(0, -28, 6.8, vert(-35, -21, METAL), { stroke: { color: 'rgba(0,0,0,.45)', width: 0.8 } }), C(0, -28, 4.4, '#4b5563'), C(0, -28, 2, '#0b0c0f'),
+      TX(0, -47, 4.6, '#cbd5e1', 'GND')
     );
-    // Output connector (BNC) of channel 1 on the right, and the ground post on the left of the output pins
-    o.push(
-      LN(72, -20, 72, 0, 'rgba(0,0,0,.4)', 4.4), LN(72, -20, 72, 0, '#9aa3b2', 3.2),
-      C(72, -31, 14, 'rgba(250,204,21,.92)', { stroke: { color: 'rgba(0,0,0,.25)', width: 0.8 } }),
-      C(72, -31, 9.5, vert(-41, -21, METAL), { stroke: { color: 'rgba(0,0,0,.45)', width: 0.8 } }),
-      C(72, -31, 5.6, '#f1f5f9', { stroke: { color: 'rgba(0,0,0,.3)', width: 0.6 } }), C(72, -31, 2.2, '#b7791f'),
-      LN(62.6, -31, 64.5, -31, '#4b5563', 1.4), LN(79.5, -31, 81.4, -31, '#4b5563', 1.4),
-      TX(48, -31, 5, '#374151', 'CH1')
-    );
-    terminal(o, 0, 'GND', ['#4b5563', '#0b0c0f']);
-    if (c.dead) o.push(B(-200, -136, 330, 128, 10, 'rgba(10,10,10,.7)'), TX(-30, -80, 14, '#f97316', 'FAILED'));
+    bnc(o, 36, -29, 'rgba(148,163,184,.5)', 7.5);
+    bnc(o, 72, -29, '#facc15', 10);
+    bnc(o, 108, -29, '#3b82f6', 10);
+    o.push(TX(36, -47, 4, '#94a3b8', 'SYNC'), TX(72, -47, 4.6, '#cbd5e1', 'CH1'), TX(108, -47, 4.6, '#cbd5e1', 'CH2'));
+    if (c.dead) o.push(B(-140, -190, 280, 132, 12, 'rgba(10,10,10,.7)'), TX(-4, -124, 16, '#f97316', 'FAILED'));
     return o;
   }
 
@@ -447,6 +476,7 @@ const FG = (() => {
     s = String(s).trim();
     return s[0] === '-' ? -parse(s.slice(1)) : parse(s);
   };
+  const plain = v => String(+(+v).toFixed(3)); // 12.5, 0.5, 30: for the input fields of the inspector
 
   // The inspector: the preset rows of the generic source panel are replaced by the settings of the generator
   function panel() {
@@ -468,16 +498,15 @@ const FG = (() => {
       (has('dty') ? row(loc('Duty cycle'), 'fgx', plain(c.dty), '%') : '') +
       (has('sym') ? row(loc('Symmetry'), 'fgx', plain(c.sym), '%') : '') +
       `<div class="prop-row"><label>${loc('Output')}</label><select id="fgout"><option value="1"${c.out === 0 ? '' : ' selected'}>${loc('On')}</option><option value="0"${c.out === 0 ? ' selected' : ''}>${loc('Off')}</option></select></div>` +
-      `<div class="temp-note" style="margin:6px 0">${loc('Pick a waveform key, choose Freq, Ampl or Offset with the blue keys next to the screen, then type a number on the keypad and press a unit key, or turn the knob. The arrow keys change the step of the knob.')}</div>`);
+      `<div class="temp-note" style="margin:6px 0">${loc('Press Wave and choose a waveform tab, choose Freq, Amp. or Offset with the tabs under the screen (or tap a row), then type a number on the keypad and press a unit tab, or turn the knob. The arrow keys change the step of the knob.')}</div>`);
     const set = (id, fn, rebuild) => { const e = $(id); if (e) e.onchange = () => { snap(); fn(e.value); if (rebuild) build(true); ui(); }; };
-    set('#fgm', v => { c.wf = v; const u = uiOf(c); if (!avail(c, u.sel)) u.sel = firstAvail(c); });
+    set('#fgm', v => { c.wf = v; const u = uiOf(c); u.buf = ''; u.menu = ''; if (!avail(c, u.sel)) u.sel = firstAvail(c); });
     set('#fga', v => { const x = parseSigned(v); if (x >= 0) PAR.ampl.put(c, x); });
     set('#fgf', v => { const x = parseSigned(v); if (x > 0) PAR.freq.put(c, x); });
     set('#fgo', v => { const x = parseSigned(v); if (isFinite(x)) PAR.offs.put(c, x); });
     set('#fgx', v => { const x = parseSigned(v); if (isFinite(x)) PAR[fourth].put(c, x); });
     set('#fgout', v => { c.out = +v ? 1 : 0; run(c).k = 1; }, true);
   }
-  const plain = v => String(+(+v).toFixed(3)); // 12.5, 0.5, 30: for the input fields of the inspector
   const baseUi = ui;
   ui = function () { baseUi.apply(this, arguments); try { panel(); } catch (e) { /* keep the generic panel */ } };
 
@@ -492,7 +521,8 @@ const FG = (() => {
   // A key of the instrument was pressed
   function press(c, h) {
     const u = uiOf(norm(c));
-    if (h.type === 'wf' || h.type === 'out' || (h.type === 'sk' && (u.buf !== '' || h.i === 4)) || (h.type === 'knobclick' && u.buf !== '')) snap();
+    const keeps = h.type === 'wf' || h.type === 'out' || h.type === 'reset' || (h.type === 'sk' && (u.buf !== '' || u.menu === 'wave')) || (h.type === 'knobclick' && u.buf !== '');
+    if (keeps) snap();
     if (act(c, h)) build(true);
     sync(c);
   }

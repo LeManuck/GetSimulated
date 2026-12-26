@@ -113,13 +113,16 @@ const keys = JSON.parse(run(`(() => {
   press('sk', { i: 0 }); typeNum('1'); press('esc'); o.cleared = FG.uiOf(c).buf; o.fKept = c.f;
   press('sk', { i: 0 }); o.dec0 = FG.uiOf(c).dec.freq; press('arrow', { d: -1 }); o.dec1 = FG.uiOf(c).dec.freq;
   c.f = 3000; o.turn = FG.turn(c, 2); o.fTurn = c.f;
+  press('row', { i: 2 }); o.rowSel = FG.uiOf(c).sel; press('row', { i: 0 });
+  press('wavekey'); o.menuOpen = FG.uiOf(c).menu; press('sk', { i: 2 }); o.wfMenu = c.wf; o.menuClosed = FG.uiOf(c).menu;     // Wave, third tab = Ramp
+  press('wavekey'); press('esc'); o.menuEsc = FG.uiOf(c).menu;
   press('wf', { m: 'dc' }); o.sel = FG.uiOf(c).sel; o.availDc = [0, 1, 2, 3].map(i => FG.avail(c, i));
   press('wf', { m: 'noise' }); o.availNoise = [0, 1, 2, 3].map(i => FG.avail(c, i));
   press('wf', { m: 'square' }); o.row3 = FG.rows(c)[3];
   press('wf', { m: 'ramp' }); o.row3r = FG.rows(c)[3];
   press('wf', { m: 'sine' }); o.row3s = FG.rows(c)[3];
   o.outBefore = c.out; o.rebuild = press('out'); o.outAfter = c.out;
-  press('sk', { i: 4 }); o.reset = [c.val, c.f, c.ofs];
+  press('reset'); o.reset = [c.val, c.f, c.ofs];
   return JSON.stringify(o);
 })()`));
 check(keys.buf === '12.5', `typed digits gave "${keys.buf}", expected 12.5`);
@@ -128,13 +131,17 @@ check(close(keys.f1, 25), `25 Hz gave ${keys.f1}`);
 check(close(keys.f2, 3000), `3 kHz gave ${keys.f2}`);
 check(close(keys.ofs, -1.5), `-1.5 Vdc gave ${keys.ofs}`);
 check(close(keys.cap, 15), `100 Vpp gave a peak amplitude of ${keys.cap}, expected the limit of 15 V (30 Vpp)`);
-check(keys.cleared === '' && close(keys.fKept, 3000), 'BACK did not throw away the typed number, or changed the setting');
+check(keys.cleared === '' && close(keys.fKept, 3000), 'Back did not throw away the typed number, or changed the setting');
 check(keys.dec0 === 2 && keys.dec1 === 3, `the left arrow changed the step from 10^${keys.dec0} to 10^${keys.dec1}, expected 2 to 3`);
 check(keys.turn === true && close(keys.fTurn, 5000), `turning the knob two clicks at a step of 1000 Hz gave ${keys.fTurn}, expected 5000`);
-check(keys.sel === 2 && JSON.stringify(keys.availDc) === '[false,false,true,false]', `DC: selected row ${keys.sel}, available ${keys.availDc}; only the offset should be left`);
+check(keys.rowSel === 2, `tapping row 2 selected row ${keys.rowSel}`);
+check(keys.menuOpen === 'wave' && keys.wfMenu === 'ramp' && keys.menuClosed === '', `the Wave menu: open=${keys.menuOpen}, third tab gave ${keys.wfMenu}, menu after choosing="${keys.menuClosed}"; expected wave, ramp, empty`);
+check(keys.menuEsc === '', 'Back did not close the Wave menu');
+check(JSON.stringify(keys.availDc) === '[false,false,true,false]', `DC: available ${keys.availDc}; only the offset should be left`);
+check(keys.sel === 2, `after choosing DC the selected row is ${keys.sel}, expected the offset row 2`);
 check(JSON.stringify(keys.availNoise) === '[false,true,true,false]', `noise: available ${keys.availNoise}, expected only amplitude and offset`);
 check(keys.row3 === 'dty' && keys.row3r === 'sym' && keys.row3s === 'ph', `the fourth row is ${keys.row3}, ${keys.row3r}, ${keys.row3s}; expected dty, sym, ph`);
-check(keys.outBefore === 1 && keys.outAfter === 0 && keys.rebuild === true, 'the Output key does not switch the output off and ask for a rebuild');
+check(keys.outBefore === 1 && keys.outAfter === 0 && keys.rebuild === true, 'the CH1 key does not switch the output off and ask for a rebuild');
 check(close(keys.reset[0], 2.5) && close(keys.reset[1], 1000) && close(keys.reset[2], 0), `Reset gave ${keys.reset}, expected 2.5, 1000, 0`);
 
 // ---------- text of the settings ----------
@@ -162,15 +169,16 @@ check(run('!net.els.some(e => e.c.t === "F")'), 'a generator whose output is off
 
 // ---------- hit areas ----------
 const at = (x, y) => run(`FG.controlAt({}, ${x}, ${y})`);
-check((at(-94, -112) || {}).type === 'sk' && at(-94, -112).i === 0, 'the first soft key is not found');
-check((at(-94, -64) || {}).i === 4, 'the fifth soft key (Reset) is not found');
-check((at(-76.5, -117.5) || {}).m === 'sine' && (at(-18, -117.5) || {}).m === 'dc', 'the SIN and DC waveform keys are not found');
-check((at(-47.5, -90.5) || {}).k === '5' && (at(-21.5, -79.5) || {}).k === '.' && (at(-21.5, -101.5) || {}).k === 'pm', 'the keypad keys 5, point and +/- are not found');
-check((at(-54, -66) || {}).type === 'esc', 'the BACK key is not found');
-check((at(72, -54) || {}).type === 'out', 'the Output key is not found');
-check((at(83, -67.5) || {}).d === -1 && (at(105, -67.5) || {}).d === 1, 'the arrow keys are not found');
-check((at(92, -100) || {}).type === 'knob', 'the knob is not found at its centre');
-check(at(-150, -90) === null, 'the screen must not be a control');
+check((at(-118, -86.5) || {}).type === 'sk' && at(-118, -86.5).i === 0, 'the first tab under the screen is not found');
+check((at(12, -86.5) || {}).i === 5, 'the sixth tab under the screen is not found');
+check((at(-80, -150) || {}).type === 'row' && at(-80, -150).i === 0 && (at(-80, -108) || {}).i === 3, 'the rows of the screen are not found');
+check((at(-96, -172) || {}).type === 'out', 'the switch on the screen is not found');
+check((at(66, -99.5) || {}).k === '5' && (at(66, -73.5) || {}).k === '.' && (at(83, -73.5) || {}).k === 'pm' && (at(49, -112.5) || {}).k === '7', 'the keypad keys 7, 5, point and +/- are not found');
+check((at(54, -177) || {}).type === 'esc' && (at(54, -163) || {}).type === 'wavekey' && (at(54, -149) || {}).type === 'reset', 'the Back, Wave and Reset keys are not found');
+check((at(110, -112) || {}).type === 'out', 'the CH1 key is not found');
+check((at(92, -135.5) || {}).d === -1 && (at(114, -135.5) || {}).d === 1, 'the arrow keys are not found');
+check((at(104, -166) || {}).type === 'knob', 'the knob is not found at its centre');
+check(at(-30, -125) === null, 'the picture of the wave on the screen must not be a control');
 // lw() of core.js maps the local point (-40, -5) of a part with rotation 1 at grid (2, 3) to world (53, 32)
 check(run('(() => { const l = FG.toLocal({ x: 2, y: 3, r: 1 }, 53, 32); return l[0] + "," + l[1]; })()') === '-40,-5', 'toLocal does not invert the rotation of lw()');
 // no two keys may overlap
@@ -194,6 +202,14 @@ for (const wf of ['dc', 'sine', 'square', 'ramp', 'pulse', 'noise']) {
       else if (!state.ops) problems.push(`generator ${wf} dead=${dead} r=${r}: drew nothing`);
     }
   }
+}
+// the screen in its other states: a number being typed, the Wave menu open
+for (const [buf, menu] of [['12.5', ''], ['', 'wave']]) {
+  ctx.c = { t: 'F', x: 4, y: 9, r: 0, val: 2.5, f: 1234, wf: 'sine', ofs: 0, i: 0, v: 0, out: 1 };
+  run(`(() => { const u = FG.uiOf(c); u.buf = ${JSON.stringify(buf)}; u.menu = ${JSON.stringify(menu)}; })()`);
+  state.fallback = 0;
+  try { run('real(c, 72, 36)'); } catch (e) { problems.push(`screen with buf="${buf}" menu="${menu}": threw ${e.message}`); continue; }
+  if (state.fallback) problems.push(`screen with buf="${buf}" menu="${menu}": fell back to the built-in drawing`);
 }
 problems.push(...state.warnings);
 
