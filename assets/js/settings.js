@@ -156,6 +156,8 @@
   function out(c, t) {
     if (c.t === 'G') return null;
     if (c.dead) return 0;
+    // The function generator: pin 0 is GND (the sum of both channels returns there), pin 1 is CH1, pin 2 is CH2
+    if (c.t === 'F') return t === 0 ? -((c.i || 0) + (c.i2 || 0)) : t === 1 ? (c.i || 0) : (c.i2 || 0);
     if (c.t === 'Q') {
       const into = isB(c) ? [c.ib, c.i, -(c.i + c.ib)][t] : [0, c.i, -c.i][t];
       return -into;
