@@ -195,6 +195,8 @@ function parse(s) {
 const radial = c => !!(S.rv && S.real && (c.t == 'D' || c.t == 'C'));
 
 // Pin positions in grid coordinates. Two-leg components: pin 2 is 3 squares away in the rotation direction.
+// The function generator (kind F, instruments.js) has three pins on that line: GND at the origin, CH1 3 squares away and
+// CH2 5 squares away.
 // Transistors (parallel legs in a row, like the real part): the middle leg is at (x, y); the upper and lower legs are one
 // square to the side; the body is in front of the legs. The letter of each leg comes from the part code (tp(c).o) and the
 // result is ordered by electrical pin index (0 = control, 1 = C/D, 2 = E/S).
@@ -209,6 +211,7 @@ const term = c => {
     return P;
   }
   if (radial(c)) return [[c.x + d[0], c.y + d[1]], [c.x + d[0] * 2, c.y + d[1] * 2]];
+  if (c.t == 'F') return [a, [c.x + d[0] * 3, c.y + d[1] * 3], [c.x + d[0] * 5, c.y + d[1] * 5]];
   return [a, c.t == 'G' ? a : [c.x + d[0] * 3, c.y + d[1] * 3]];
 };
 const K = p => p[0] + ',' + p[1];
@@ -429,7 +432,7 @@ function build(keep) {
     // failed (exploded) components are treated as open circuits
     els: S.comps.filter(c => c.t != 'G' && !c.dead).map(c => {
       const tp3 = term(c), e = { c, a: nd(tp3[0]), b: nd(tp3[1]) };
-      if (tp3.length > 2) e.e = nd(tp3[2]); // pin 3: emitter / source
+      if (tp3.length > 2) e.e = nd(tp3[2]); // pin 3: emitter / source (the function generator: the CH2 pin)
       if (c.t == 'V' || c.t == 'A') e.k = m++;
       return e;
     })
