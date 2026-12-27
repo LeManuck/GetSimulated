@@ -1414,7 +1414,7 @@
         }
       ],
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "b73e94e523cb",
@@ -1498,7 +1498,7 @@
         }
       ],
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "6fb7538079b8",
@@ -1596,7 +1596,7 @@
         }
       ],
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "0c7ed0c4204d",
@@ -1624,7 +1624,7 @@
         }
       ],
       "first_seen": "2026-12-09",
-      "last_seen": "2026-12-09"
+      "last_seen": "2026-12-27"
     },
     {
       "id": "88b11ddb9947",
@@ -8491,6 +8491,262 @@
       ],
       "first_seen": "2026-12-26",
       "last_seen": "2026-12-26"
+    },
+    {
+      "id": "b97c1590e491",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "The insulated gate voltage determines the conductivity of the mosfet device.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "ace43f8c49b9",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "A mosfet requires almost no input current to control the load current under steady-state or low-frequency conditions.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "9e1e1272800b",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Rapid switching or high-frequency operation of a mosfet may require significant current to charge and discharge its gate capacitance.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "b7f1579968b2",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "In an enhancement mode mosfet, applying voltage to the gate terminal increases the device conductivity.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "814779378853",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "In depletion mode mosfets, voltage applied at the gate reduces the device conductivity.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "beb5bd969055",
+      "component": "mosfet",
+      "kind": "wiring",
+      "claim": "Applying a voltage between the gate and source creates an inversion layer channel at the semiconductor-insulator interface.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "3018b205ae4e",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "Varying the voltage between the gate and body modulates the conductivity of the inversion layer to control current flow between drain and source.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "319a2b814025",
+      "component": "mosfet",
+      "kind": "property",
+      "claim": "The mos structure is equivalent to a planar capacitor where one electrode is replaced by a semiconductor.",
+      "sources": [
+        {
+          "title": "MOSFET (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/MOSFET"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "4b97f0fc880f",
+      "component": "operational amplifier",
+      "kind": "formula",
+      "claim": "The output voltage Vout equals the open-loop gain AOL multiplied by the voltage difference between the non-inverting and inverting inputs.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "be27b6cc67e9",
+      "component": "operational amplifier",
+      "kind": "limit",
+      "claim": "The open-loop gain magnitude AOL is typically 100000 or greater for integrated circuit operational amplifiers.",
+      "quantity": {
+        "value": 100000,
+        "unit": ""
+      },
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "3c02f5e7aeba",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "Without negative feedback, an operational amplifier acts as a comparator where a positive input voltage yields a maximum positive output.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "f8b3ecab8c12",
+      "component": "operational amplifier",
+      "kind": "wiring",
+      "claim": "Negative feedback applies a portion of the output voltage to the inverting input to establish predictable circuit operation and lower overall gain.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "9f3ac5c4ba4e",
+      "component": "operational amplifier",
+      "kind": "property",
+      "claim": "An ideal operational amplifier possesses an infinite input impedance resulting in zero input current.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "0b0eb9a482c5",
+      "component": "operational amplifier",
+      "kind": "property",
+      "claim": "An ideal operational amplifier has zero output impedance allowing it to source or sink unbounded output current.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "ff1f54504d01",
+      "component": "operational amplifier",
+      "kind": "behavior",
+      "claim": "In a negative feedback configuration, the output adjusts to force the voltage difference between the inputs to zero.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "5c3b934863cb",
+      "component": "operational amplifier",
+      "kind": "formula",
+      "claim": "The closed-loop voltage gain for a non-inverting amplifier configuration is equal to 1 plus Rf divided by Rg.",
+      "sources": [
+        {
+          "title": "Operational amplifier (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Operational_amplifier"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "e296f006758b",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Ohm's law defines current as voltage divided by resistance, expressed as I equals V over R.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
+    },
+    {
+      "id": "9bde38f29e9b",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Current can be calculated as conductance multiplied by voltage, given by the formula I equals G times V.",
+      "sources": [
+        {
+          "title": "Ohm's law (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ],
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27"
     }
   ]
 }
