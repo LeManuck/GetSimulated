@@ -8,9 +8,22 @@
 // Wire voltage is the node voltage of the wire (read from the solver result through gauss()); wire current is the
 // current of the component pin the wire is attached to, so it is only known for a wire whose end is the only wire on
 // its pin. A wire on a junction shows the voltage only.
-// Loaded after instruments.js: it wraps gauss() and draw().
+// It also sets a display floor: voltages below 1 uV and currents below 0.1 nA are shown as 0 (see fmt below).
+// Loaded after instruments.js: it wraps gauss(), draw() and fmt().
 (() => {
   if (typeof S === 'undefined' || typeof draw !== 'function' || typeof gauss !== 'function' || typeof cx === 'undefined') return;
+
+  // Display floor. The solver ties every node to ground with a tiny conductance (1e-12 S); a part that is switched off (an
+  // output of a generator, a supply) leaves the nodes behind it floating, so their equations are ill-conditioned and rounding
+  // leaves a few hundred nanovolts or picoamperes there while a signal is running elsewhere. A real instrument would show 0,
+  // so everything below the floor is shown as 0. Only the display changes, not the calculation.
+  if (typeof fmt === 'function') {
+    const fmt0 = fmt;
+    fmt = function (x, u) {
+      if ((u === 'V' && Math.abs(x) < 1e-6) || (u === 'A' && Math.abs(x) < 1e-10)) x = 0;
+      return fmt0(x, u);
+    };
+  }
 
   const KEY = 'getsim-settings';
   const DEF = { spd: 1, dt: '1e-4', name: 1, v: 1, i: 1, flow: 1, wv: 0, wi: 0 };
