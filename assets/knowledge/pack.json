@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-27T10:29:36.814Z",
+  "generated": "2026-12-28T11:49:19.827Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 602,
+    "facts": 636,
     "byStatus": {
-      "unverified": 602
+      "unverified": 636
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -207,6 +207,40 @@
         {
           "title": "Ohm's law (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Ohm's_law"
+        }
+      ]
+    },
+    {
+      "id": "06d0b95b7f3f",
+      "component": "battery",
+      "kind": "property",
+      "claim": "An energy source in the circuit can supply an electromotive force of 3 volts.",
+      "quantity": {
+        "value": 3,
+        "unit": "volt"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "93968125ad00",
+      "component": "battery",
+      "kind": "property",
+      "claim": "Another voltage source in the network can provide a potential of 4 volts.",
+      "quantity": {
+        "value": 4,
+        "unit": "volt"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -619,6 +653,19 @@
       ]
     },
     {
+      "id": "aa5d90ad1e63",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "A first order RC circuit is composed of one resistor and one capacitor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "515c7824fe2f",
       "component": "capacitor",
       "kind": "wiring",
@@ -628,6 +675,19 @@
         {
           "title": "High-pass filter (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/High-pass_filter"
+        }
+      ]
+    },
+    {
+      "id": "894ef053493a",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "A low-pass RC filter divider consists of a resistor and a capacitor, with the voltage ratio decreasing as frequency increases.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
         }
       ]
     },
@@ -744,6 +804,32 @@
       ]
     },
     {
+      "id": "adc487f03d6a",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "At very high frequencies, a capacitor acts like a short circuit in an RC circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "f1439870d8c8",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "At very low frequencies, a capacitor acts like an open circuit in an RC circuit.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "e1c122a1e3db",
       "component": "capacitor",
       "kind": "wiring",
@@ -757,10 +843,36 @@
       ]
     },
     {
+      "id": "6ce2dcce02d1",
+      "component": "capacitor",
+      "kind": "limit",
+      "claim": "Capacitive divider probes are typically used for measuring voltages above 100 kV.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "46543e785ab6",
       "component": "capacitor",
       "kind": "behavior",
       "claim": "Capacitive dividers block DC input.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "de9133825246",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Capacitive dividers do not pass direct current input.",
       "status": "unverified",
       "sources": [
         {
@@ -1121,6 +1233,23 @@
       ]
     },
     {
+      "id": "ca1e0b60437a",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "The complex impedance of a capacitor is given by ZC = 1/(Cs).",
+      "quantity": {
+        "value": 1,
+        "unit": "1"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "27999f7965ca",
       "component": "capacitor",
       "kind": "property",
@@ -1160,6 +1289,40 @@
       ]
     },
     {
+      "id": "f52916a03fb1",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The cutoff angular frequency omega_c for an RC filter is given by omega_c = 1 / (RC).",
+      "quantity": {
+        "value": 1,
+        "unit": ""
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "6e7ce85a0d2e",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The cutoff frequency fc in Hertz for an RC filter is fc = 1 / (2 * pi * RC).",
+      "quantity": {
+        "value": 2,
+        "unit": ""
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "31000a26b7e9",
       "component": "capacitor",
       "kind": "formula",
@@ -1190,6 +1353,23 @@
       ]
     },
     {
+      "id": "c775b09c9ec2",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The half-life t1/2 of an RC circuit voltage decay is approximately equal to 0.693 multiplied by tau.",
+      "quantity": {
+        "value": 0.693,
+        "unit": ""
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "d24c33ed7259",
       "component": "capacitor",
       "kind": "property",
@@ -1211,6 +1391,49 @@
       "component": "capacitor",
       "kind": "formula",
       "claim": "The RC time constant tau equals resistance R multiplied by capacitance C.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "73089fa0d8c0",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The time constant tau of an RC circuit is given by tau equals R multiplied by C.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "39a155ddf085",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The time constant tau of an RC filter divider is the product of resistance R and capacitance C.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "1bfb10b2cae4",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The transfer function for the capacitor voltage in a series RC circuit is HC(s) = 1 / (1 + RCs).",
+      "quantity": {
+        "value": 1,
+        "unit": ""
+      },
       "status": "unverified",
       "sources": [
         {
@@ -3433,6 +3656,19 @@
       ]
     },
     {
+      "id": "d23f74605185",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "Inductive dividers split alternating current input based on the inductance of the elements.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "29b56acefe8d",
       "component": "inductor",
       "kind": "wiring",
@@ -3524,6 +3760,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "cbb09004e11d",
+      "component": "inductor",
+      "kind": "limit",
+      "claim": "Kirchhoff's voltage law assumes that time-varying magnetic field effects are restricted to individual components.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -4459,6 +4708,19 @@
       ]
     },
     {
+      "id": "f623e4ec7e2b",
+      "component": "loop",
+      "kind": "behavior",
+      "claim": "The directed sum of all potential differences around any closed circuit loop equals zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
       "id": "ba892a94b735",
       "component": "mosfet",
       "kind": "property",
@@ -4810,6 +5072,19 @@
         {
           "title": "Multimeter (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Multimeter"
+        }
+      ]
+    },
+    {
+      "id": "ade162bcfe73",
+      "component": "node",
+      "kind": "behavior",
+      "claim": "The total sum of all currents entering and leaving any circuit node is zero.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -5701,6 +5976,32 @@
       ]
     },
     {
+      "id": "f5e8c387a296",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "A first order RC circuit is composed of one resistor and one capacitor.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "c24710a5f93b",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "A potentiometer acts as a variable voltage divider when used for volume control or sensor position reading.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "15267ed5f49d",
       "component": "resistor",
       "kind": "limit",
@@ -5740,6 +6041,36 @@
       ]
     },
     {
+      "id": "b29d8dd4a7f7",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "A second resistor in the network can have a resistance of 200 ohms.",
+      "quantity": {
+        "value": 200,
+        "unit": "ohm"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "2af45db11f7c",
+      "component": "resistor",
+      "kind": "wiring",
+      "claim": "A simple voltage divider is formed by two resistors connected in series with the input voltage applied across the pair.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "5d7696c133ad",
       "component": "resistor",
       "kind": "behavior",
@@ -5749,6 +6080,23 @@
         {
           "title": "Pull-up resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
+        }
+      ]
+    },
+    {
+      "id": "8b0256eec96c",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "A third resistor in the network can possess a resistance of 300 ohms.",
+      "quantity": {
+        "value": 300,
+        "unit": "ohm"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -5779,6 +6127,23 @@
       ]
     },
     {
+      "id": "e3fb7144ebaa",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "An example circuit can use a resistor with a resistance value of 100 ohms.",
+      "quantity": {
+        "value": 100,
+        "unit": "ohm"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
       "id": "c4e1d81fe089",
       "component": "resistor",
       "kind": "formula",
@@ -5788,6 +6153,19 @@
         {
           "title": "Resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "c510db2c9127",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "Circuit loop analysis can combine Kirchhoff's voltage law and Ohm's law to solve for branch currents.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
@@ -5948,6 +6326,32 @@
         {
           "title": "Joule heating (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ]
+    },
+    {
+      "id": "765b0b519df8",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "For two resistors in a divider, the output voltage is Vout equals R2 divided by the sum of R1 and R2 multiplied by Vin.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "049c65a63de0",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "High voltage resistor divider probes can be designed to measure voltages up to 100 kV.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
         }
       ]
     },
@@ -6350,6 +6754,19 @@
       ]
     },
     {
+      "id": "4d6b8ab0f857",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "The complex impedance of a resistor is a real value equal to its resistance R.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
       "id": "21a7d150f559",
       "component": "resistor",
       "kind": "property",
@@ -6385,6 +6802,19 @@
         {
           "title": "Joule heating (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ]
+    },
+    {
+      "id": "2d31b94be8f0",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The effective source impedance of a voltage divider is impedance Z1 in parallel with impedance Z2.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
         }
       ]
     },
@@ -6471,6 +6901,19 @@
       ]
     },
     {
+      "id": "aafd5a18cf5f",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "The output voltage of a voltage divider varies depending on the electric current supplied to an external load.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
       "id": "12b19a6868fc",
       "component": "resistor",
       "kind": "wiring",
@@ -6480,6 +6923,23 @@
         {
           "title": "Resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Resistor"
+        }
+      ]
+    },
+    {
+      "id": "b0df9565c12c",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "The transfer function for the resistor voltage in a series RC circuit is HR(s) = RCs / (1 + RCs).",
+      "quantity": {
+        "value": 1,
+        "unit": ""
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "RC circuit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RC_circuit"
         }
       ]
     },
@@ -6510,6 +6970,19 @@
         {
           "title": "Pull-up resistor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
+        }
+      ]
+    },
+    {
+      "id": "60c9d78bdaf6",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "Using purely resistive dividers, the ratio of Vout to Vin cannot exceed 1, meaning resistors cannot increase voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage divider (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_divider"
         }
       ]
     },
@@ -7964,6 +8437,19 @@
         {
           "title": "Breadboard (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Breadboard"
+        }
+      ]
+    },
+    {
+      "id": "e6659ecaa8c5",
+      "component": "wire",
+      "kind": "limit",
+      "claim": "Kirchhoff's current law assumes that the net charge inside any wire or lumped component is constant.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Kirchhoff's circuit laws (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
         }
       ]
     },
