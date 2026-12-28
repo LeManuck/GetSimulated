@@ -12,7 +12,8 @@
 //   Numbers     type a number on the keypad. It is kept (in the usual unit of the setting) when you move to another setting or
 //               another key, or press the knob; a unit tab (the tabs turn into the units while you type) keeps it in that unit.
 //               Back throws the typed number away.
-//   Knob        turn it to change the setting on show; the arrow keys choose the size of the step (a decade per press).
+//   Knob        turn it to change the setting on show, in steps of the digit that is marked on the screen (a yellow box and
+//               line under that digit); the arrow keys move the mark one digit to the left (a larger step) or to the right.
 //   Power       the round button in the base switches the whole instrument on and off (off = both outputs are open circuits).
 //
 // Both channels work at the same time. The component has three pins: GND (the shell of both connectors), CH1 and CH2.
@@ -199,36 +200,38 @@ const FG = (() => {
 
   // ---------- the settings shown on the screen ----------
   // Each setting has a label, its units (the tabs while a number is typed), a default unit, the range of the decade of the
-  // knob step, and functions to read, write and print it. They work on a channel h.
+  // knob step, the factor between the unit that the screen shows and the base unit of the setting (scale: the frequency is
+  // shown in kHz from 1000 Hz on), and functions to read, write and print it. They work on a channel h.
   const fx = (v, d) => (+v).toFixed(d);
   const PAR = {
     freq: {
       label: 'Freq', units: [['MHz', 1e6], ['kHz', 1e3], ['Hz', 1], ['mHz', 1e-3]], def: 2, dec: [-1, 4],
+      scale: h => (h.f >= 1000 ? 1e3 : 1),
       get: h => h.f, put: (h, x) => { h.f = rnd(clamp(x, F_MIN, F_MAX)); },
       text: h => (h.f >= 1000 ? fx(h.f / 1000, 4) + ' kHz' : fx(h.f, 3) + ' Hz')
     },
     ampl: {
-      label: 'Amp.', units: [['Vpp', 1], ['mVpp', 1e-3]], def: 0, dec: [-3, 1],
+      label: 'Amp.', units: [['Vpp', 1], ['mVpp', 1e-3]], def: 0, dec: [-3, 1], scale: () => 1,
       get: h => 2 * h.val, put: (h, x) => { h.val = rnd(clamp(x, 0, AMP_MAX) / 2); },
       text: h => fx(2 * h.val, 3) + ' Vpp'
     },
     offs: {
-      label: 'Offset', units: [['Vdc', 1], ['mVdc', 1e-3]], def: 0, dec: [-3, 1],
+      label: 'Offset', units: [['Vdc', 1], ['mVdc', 1e-3]], def: 0, dec: [-3, 1], scale: () => 1,
       get: h => h.ofs, put: (h, x) => { h.ofs = rnd(clamp(x, -OFS_MAX, OFS_MAX)); },
       text: h => fx(h.ofs, 3) + ' Vdc'
     },
     ph: {
-      label: 'Phase', units: [['°', 1]], def: 0, dec: [-1, 2],
+      label: 'Phase', units: [['°', 1]], def: 0, dec: [-1, 2], scale: () => 1,
       get: h => h.ph, put: (h, x) => { h.ph = rnd(((x % 360) + 360) % 360); },
       text: h => fx(h.ph, 1) + ' °'
     },
     dty: {
-      label: 'Duty', units: [['%', 1]], def: 0, dec: [-1, 1],
+      label: 'Duty', units: [['%', 1]], def: 0, dec: [-1, 1], scale: () => 1,
       get: h => h.dty, put: (h, x) => { h.dty = rnd(clamp(x, 0, 100)); },
       text: h => fx(h.dty, 1) + ' %'
     },
     sym: {
-      label: 'Symm', units: [['%', 1]], def: 0, dec: [-1, 1],
+      label: 'Symm', units: [['%', 1]], def: 0, dec: [-1, 1], scale: () => 1,
       get: h => h.sym, put: (h, x) => { h.sym = rnd(clamp(x, 0, 100)); },
       text: h => fx(h.sym, 1) + ' %'
     }
@@ -244,6 +247,24 @@ const FG = (() => {
     return true;
   };
   const firstAvail = h => [0, 1, 2, 3].find(i => avail(h, i)) ?? 0;
+
+  // The text of a setting as a list of characters, with the digit that the knob changes marked (cur = its index, or -1).
+  // dec = the step of the knob as a power of ten in the base unit of the setting, scale = base units per shown unit. A step
+  // that is larger than the number of digits that is shown gets dim zeros in front of the number, so there is always a digit
+  // to mark; a minus sign stays in front of those zeros.
+  function items(text, dec, scale) {
+    const neg = text[0] === '-', body = neg ? text.slice(1) : text;
+    const p = body.indexOf('.'), e = dec - Math.round(Math.log10(scale));
+    const idx = p < 0 ? -1 : e >= 0 ? p - 1 - e : p - e;
+    const pad = p < 0 ? 0 : Math.max(0, -idx);
+    const list = [];
+    if (neg) list.push({ ch: '-' });
+    for (let i = 0; i < pad; i++) list.push({ ch: '0', dim: true });
+    for (const ch of body) list.push({ ch });
+    let cur = p < 0 ? -1 : (neg ? 1 : 0) + idx + pad;
+    if (!(cur >= 0 && cur < list.length && /[0-9]/.test(list[cur].ch))) cur = -1;
+    return { list, cur };
+  }
 
   // State of the keypad and the screen of one generator (not saved): the channel on show, the selected row, the typed digits,
   // the Wave menu ('wave' or '' for the settings), step of the knob per setting (power of ten, in the unit of the setting),
@@ -430,6 +451,22 @@ const FG = (() => {
     if (label) o.push(TX(k.x + k.w / 2, k.y + 4.6, 4.4, ok ? (on ? color : '#e5e7eb') : '#4b5563', loc(label)));
   }
 
+  // A value on the screen, one character at a time so that the digit that the knob changes can be marked with a box and a
+  // line under it. The width of a character is estimated (the drawing steps only know centred text).
+  const ADV = { '.': 0.3, ' ': 0.32, '-': 0.38, '\u00b0': 0.45, '%': 0.8, m: 0.9, M: 0.85, H: 0.66, V: 0.64, W: 0.9, p: 0.58, k: 0.54, z: 0.5, d: 0.58, c: 0.52, _: 0.5 };
+  const adv = (ch, size) => (ADV[ch] ?? 0.58) * size;
+  function valueText(o, list, cur, xc, y, size, color, markColor) {
+    let tot = 0;
+    for (const it of list) tot += adv(it.ch, size);
+    let x = xc - tot / 2;
+    list.forEach((it, i) => {
+      const w = adv(it.ch, size);
+      if (i === cur) o.push(B(x - 0.3, y - 4.6, w + 0.6, 9.2, 1, 'rgba(250,204,21,.22)'), B(x, y + 3.7, w, 1.1, 0.5, markColor));
+      if (it.ch !== ' ') o.push(TX(x + w / 2, y + 0.2, size, it.dim ? '#4b5563' : color, it.ch));
+      x += w;
+    });
+  }
+
   function screen(o, c, u) {
     const h = chOf(c, u), oh = u.ch === 1 ? c.c2 : c, color = COL[u.ch], ocolor = COL[3 - u.ch], typing = u.buf !== '';
     o.push(
@@ -447,13 +484,18 @@ const FG = (() => {
       o.push(B(2, ROWY(i) - 4, 24, 8, 1.5, '#141b29'), TX(14, ROWY(i) + 0.2, 3.3, oh.out === 0 || !ok ? '#4b5563' : '#cbd5e1', ok ? PAR[key_].text(oh) : '---'));
     });
     rows(h).forEach((key_, i) => {
-      const p = PAR[key_], y = ROWY(i), ok = avail(h, i), sel = u.sel === i;
+      const p = PAR[key_], y = ROWY(i), ok = avail(h, i), sel = u.sel === i, entering = sel && typing;
       o.push(
         B(-130, y - 5.5, 26, 11, 2, ok ? '#cfd4dc' : '#2a303b'),
         TX(-117, y + 0.2, 4.6, ok ? '#111827' : '#6b7280', loc(p.label)),
-        B(-102, y - 5.5, 52, 11, 2, '#070a11', { stroke: { color: sel && ok ? (typing ? '#fb923c' : color) : 'rgba(148,163,184,.3)', width: sel && ok ? 1 : 0.6 } }),
-        TX(-76, y + 0.2, 5.2, ok ? '#ffffff' : '#4b5563', !ok ? '---' : sel && typing ? u.buf + '_' : p.text(h))
+        B(-102, y - 5.5, 52, 11, 2, '#070a11', { stroke: { color: sel && ok ? (typing ? '#fb923c' : color) : 'rgba(148,163,184,.3)', width: sel && ok ? 1 : 0.6 } })
       );
+      // the value; on the selected row the digit that the knob changes is marked
+      let list, cur = -1;
+      if (!ok) list = [...'---'].map(ch => ({ ch }));
+      else if (entering) list = [...(u.buf + '_')].map(ch => ({ ch }));
+      else { const it = items(p.text(h), u.dec[key_], p.scale(h)); list = it.list; cur = sel ? it.cur : -1; }
+      valueText(o, list, cur, -76, y, 5.2, ok ? '#ffffff' : '#4b5563', color);
     });
     o.push(B(-47, -156, 40, 54, 2, '#05070c', { stroke: { color: 'rgba(148,163,184,.25)', width: 0.6 } }));
     preview(o, h, color);
@@ -699,5 +741,5 @@ const FG = (() => {
   // app.js translated the page before these texts existed
   if (typeof applyI18n === 'function') applyI18n();
 
-  return { wave, shape, ops, norm, act, turn, uiOf, chOf, rows, avail, PAR, KEYS, KNOBC, controlAt, toLocal, BODY, WFS, LIMITS: { AMP_MAX, OFS_MAX, F_MIN, F_MAX, I_MAX } };
+  return { wave, shape, ops, norm, act, turn, items, uiOf, chOf, rows, avail, PAR, KEYS, KNOBC, controlAt, toLocal, BODY, WFS, LIMITS: { AMP_MAX, OFS_MAX, F_MIN, F_MAX, I_MAX } };
 })();
