@@ -1,9 +1,9 @@
 // Test of assets/js/instruments.js (the function generator) in a node:vm context with small stand-ins for the globals of
 // core.js and app.js. It checks the waveforms, the keypad and knob logic (typed numbers, the two channels, the Wave and
-// Utility menus, the power button), the text of the settings, the hooks into build() and step() (the second channel is a
-// second source in the netlist), the hit areas of the keys, and that the instrument is drawn (with pictures.js) in every
-// waveform, dead or alive, in four rotations, with the power off and with channel 2 on show. It cannot judge how the
-// instrument looks; that is checked by eye in the browser.
+// Utility menus, the power button), the text of the settings and the digit that is marked for the knob, the hooks into
+// build() and step() (the second channel is a second source in the netlist), the hit areas of the keys, and that the
+// instrument is drawn (with pictures.js) in every waveform, dead or alive, in four rotations, with the power off and with
+// channel 2 on show. It cannot judge how the instrument looks; that is checked by eye in the browser.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -156,7 +156,7 @@ check(keys.cleared === '' && close(keys.fKept, 3000), 'Back did not throw away t
 check(keys.dec0 === 2 && keys.dec1 === 3, `the left arrow changed the step from 10^${keys.dec0} to 10^${keys.dec1}, expected 2 to 3`);
 check(keys.turn === true && close(keys.fTurn, 5000), `turning the knob two clicks at a step of 1000 Hz gave ${keys.fTurn}, expected 5000`);
 check(close(keys.kept, 7) && keys.keptSel === 1 && keys.keptBuf === '', `a typed 7 was not kept when moving to another row: f=${keys.kept}, row=${keys.keptSel}, buffer="${keys.keptBuf}"; expected 7 Hz, row 1, empty`);
-check(close(keys.keptWave, 4.5 / 1), `a typed 9 was not kept when pressing Wave: peak amplitude ${keys.keptWave}, expected 4.5`);
+check(close(keys.keptWave, 4.5), `a typed 9 was not kept when pressing Wave: peak amplitude ${keys.keptWave}, expected 4.5`);
 check(keys.rowSel === 2, `tapping row 2 selected row ${keys.rowSel}`);
 check(keys.menuOpen === 'wave' && keys.wfMenu === 'ramp' && keys.menuClosed === '', `the Wave menu: open=${keys.menuOpen}, third tab gave ${keys.wfMenu}, menu after choosing="${keys.menuClosed}"; expected wave, ramp, empty`);
 check(keys.menuUtil === '' && keys.menuEsc === '', 'Utility or Back did not close the Wave menu');
@@ -182,6 +182,42 @@ const txt = JSON.parse(run(`(() => {
   return JSON.stringify(o);
 })()`));
 check(JSON.stringify(txt) === JSON.stringify(['1.0000 kHz', '5.000 Vpp', '-1.500 Vdc', '90.0 °', '25.0 %', '25.000 Hz']), `the screen texts are ${JSON.stringify(txt)}`);
+
+// ---------- the digit that the knob changes ----------
+const cur = JSON.parse(run(`(() => {
+  const o = {};
+  const t = (text, dec, scale) => {
+    const r = FG.items(text, dec, scale), it = r.list[r.cur];
+    return [r.cur, it ? it.ch : null, it ? !!it.dim : null, r.list.length];
+  };
+  o.k2 = t('1.0000 kHz', 2, 1000);   // a step of 100 Hz is the first decimal of the kHz value
+  o.k3 = t('1.0000 kHz', 3, 1000);   // 1 kHz is the units digit
+  o.k4 = t('1.0000 kHz', 4, 1000);   // 10 kHz: a dim zero is put in front
+  o.hz0 = t('25.000 Hz', 0, 1);
+  o.hzm1 = t('25.000 Hz', -1, 1);
+  o.neg1 = t('-1.500 Vdc', 1, 1);    // the minus sign stays in front of the dim zero
+  // every setting, every step, several values: the marked character is a digit
+  const c = { t: 'F', gv: 2, wf: 'sine', val: 2.5, f: 1000, ofs: -1.5, ph: 90, dty: 25, sym: 50, out: 1 };
+  const bad = [];
+  for (const f of [0.1, 25, 999.999, 1000, 10000]) {
+    c.f = f;
+    for (const k of Object.keys(FG.PAR)) {
+      const p = FG.PAR[k];
+      for (let d = p.dec[0]; d <= p.dec[1]; d++) {
+        const r = FG.items(p.text(c), d, p.scale(c));
+        if (!(r.cur >= 0 && /[0-9]/.test(r.list[r.cur].ch))) bad.push(k + ' f=' + f + ' step=10^' + d);
+      }
+    }
+  }
+  o.bad = bad;
+  return JSON.stringify(o);
+})()`));
+check(JSON.stringify(cur.k2) === JSON.stringify([2, '0', false, 10]), `step 100 Hz on 1.0000 kHz marks ${JSON.stringify(cur.k2)}, expected the first decimal [2,"0",false,10]`);
+check(JSON.stringify(cur.k3) === JSON.stringify([0, '1', false, 10]), `step 1 kHz on 1.0000 kHz marks ${JSON.stringify(cur.k3)}, expected the units digit [0,"1",false,10]`);
+check(JSON.stringify(cur.k4) === JSON.stringify([0, '0', true, 11]), `step 10 kHz on 1.0000 kHz marks ${JSON.stringify(cur.k4)}, expected a dim zero in front [0,"0",true,11]`);
+check(JSON.stringify(cur.hz0) === JSON.stringify([1, '5', false, 9]) && JSON.stringify(cur.hzm1) === JSON.stringify([3, '0', false, 9]), `25.000 Hz: step 1 Hz marks ${JSON.stringify(cur.hz0)}, step 0.1 Hz marks ${JSON.stringify(cur.hzm1)}`);
+check(JSON.stringify(cur.neg1) === JSON.stringify([1, '0', true, 11]), `step 10 V on -1.500 Vdc marks ${JSON.stringify(cur.neg1)}, expected a dim zero after the minus sign [1,"0",true,11]`);
+check(cur.bad.length === 0, `the marked character is not a digit for: ${cur.bad.slice(0, 6).join('; ')}`);
 
 // ---------- hooks into the solver ----------
 run(`
@@ -262,4 +298,4 @@ if (problems.length) {
   for (const p of [...new Set(problems)]) console.error('  - ' + p);
   process.exit(1);
 }
-console.log('Instruments OK: waveforms, keypad and knob, channels and menus, power, screen texts, solver hooks, hit areas and drawing');
+console.log('Instruments OK: waveforms, keypad and knob, marked digit, channels and menus, power, screen texts, solver hooks, hit areas and drawing');
