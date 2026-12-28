@@ -3,22 +3,38 @@
 //   Time step      the accuracy of the solver (S.dt), the same choice the old selector had
 //   On components  what the label of each component shows: name and value, voltage, current (S.opt, read by draw())
 //   On wires       moving dots for the current, and a small badge with the voltage and/or current of each wire
+//   Numbers        show very small values (below 1 uV and 0.1 nA) instead of 0
 // The choices are kept in this browser (localStorage). The old <select id="dt"> stays in the page, hidden, because
 // app.js still binds to it.
 // Wire voltage is the node voltage of the wire (read from the solver result through gauss()); wire current is the
 // current of the component pin the wire is attached to, so it is only known for a wire whose end is the only wire on
 // its pin. A wire on a junction shows the voltage only.
-// Loaded after instruments.js: it wraps gauss() and draw().
+// Display floor: fmt() (core.js) is wrapped so that voltages below 1 uV and currents below 0.1 nA are shown as 0, unless the
+// setting above is on or the caller asks for the exact value with a third argument: fmt(x, 'V', true). A measuring
+// instrument should pass true. Only the display changes, never the calculation.
+// Loaded after instruments.js: it wraps gauss(), draw() and fmt().
 (() => {
   if (typeof S === 'undefined' || typeof draw !== 'function' || typeof gauss !== 'function' || typeof cx === 'undefined') return;
 
   const KEY = 'getsim-settings';
-  const DEF = { spd: 1, dt: '1e-4', name: 1, v: 1, i: 1, flow: 1, wv: 0, wi: 0 };
+  const DEF = { spd: 1, dt: '1e-4', name: 1, v: 1, i: 1, flow: 1, wv: 0, wi: 0, tiny: 0 };
   const SPEEDS = [0.1, 0.25, 0.5, 1, 2, 5];
   const cfg = Object.assign({}, DEF);
   try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
   if (!SPEEDS.includes(cfg.spd)) cfg.spd = 1;
   if (!['1e-5', '1e-4', '1e-3'].includes(cfg.dt)) cfg.dt = '1e-4';
+
+  // Display floor. The solver ties every node to ground with a tiny conductance (1e-12 S); a part that is switched off (an
+  // output of a generator, a supply) leaves the nodes behind it floating, so their equations are ill-conditioned and rounding
+  // leaves a few hundred nanovolts or picoamperes there while a signal is running elsewhere. A real instrument would show 0,
+  // so everything below the floor is shown as 0 unless the user asks for it.
+  if (typeof fmt === 'function') {
+    const fmt0 = fmt;
+    fmt = function (x, u, raw) {
+      if (!raw && !cfg.tiny && ((u === 'V' && Math.abs(x) < 1e-6) || (u === 'A' && Math.abs(x) < 1e-10))) x = 0;
+      return fmt0(x, u);
+    };
+  }
 
   try {
     if (typeof I18N !== 'undefined' && I18N.id) {
@@ -35,6 +51,9 @@
         'Current flow (moving dots)': 'Aliran arus (titik bergerak)',
         'Voltage on wires': 'Tegangan pada kabel',
         'Current on wires': 'Arus pada kabel',
+        'Numbers': 'Angka',
+        'Show very small values (below 1 µV or 0.1 nA)': 'Tampilkan nilai yang sangat kecil (di bawah 1 µV atau 0,1 nA)',
+        'Only the display is rounded; the calculation is not changed. Values this small are usually rounding residue of parts that are connected to nothing, for example a switched-off output.': 'Hanya tampilannya yang dibulatkan; hitungannya tidak berubah. Nilai sekecil itu biasanya sisa pembulatan dari bagian yang tidak tersambung ke apa pun, misalnya keluaran yang dimatikan.',
         'Reset to defaults': 'Kembalikan ke bawaan',
         'Close': 'Tutup',
         'of circuit time per second': 'waktu rangkaian per detik',
@@ -72,7 +91,7 @@
   css.textContent = `
     #set-modal{position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
     #set-modal[hidden]{display:none}
-    #set-modal .modal-box{max-width:420px}
+    #set-modal .modal-box{max-width:420px;max-height:92vh;overflow:auto}
     #set-modal .set-h{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--mu);margin:14px 0 6px}
     #set-modal .set-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
     #set-modal .set-row button{flex:1;min-width:48px}
@@ -114,6 +133,9 @@
       h('div', { class: 'set-h', text: loc('On wires') }),
       chk('flow', loc('Current flow (moving dots)')), chk('wv', loc('Voltage on wires')), chk('wi', loc('Current on wires')),
       h('div', { class: 'set-note', text: loc('The current of a wire is only known when its end is the only wire on a pin; at a junction only the voltage is shown.') }),
+      h('div', { class: 'set-h', text: loc('Numbers') }),
+      chk('tiny', loc('Show very small values (below 1 \u00b5V or 0.1 nA)')),
+      h('div', { class: 'set-note', text: loc('Only the display is rounded; the calculation is not changed. Values this small are usually rounding residue of parts that are connected to nothing, for example a switched-off output.') }),
       h('div', { class: 'set-row', style: 'margin-top:14px' },
         h('button', { text: loc('Reset to defaults'), onclick: () => { Object.assign(cfg, DEF); apply(); save(); fill(); } }),
         h('button', { class: 'pri', text: loc('Close'), onclick: () => { modal.hidden = true; } })));
