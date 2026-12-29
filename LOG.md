@@ -8,6 +8,132 @@
 
 ---
 
+## 2026-12-30: v1.25.0, marked digit for the knob, setting for very small values, documents
+**Changes** (branch `fix/display-floor`; changed: `assets/js/instruments.js`, `assets/js/settings.js`, `assets/js/version.js`, `library/src/instruments-test.js`, `LOG.md`, `README.md`, `README.id.md`, `library/parts/IMPORT.md`)
+- **The digit that the knob changes is marked.** On the selected row of the generator's screen the value is drawn one character at a time and the digit that the knob changes has a yellow box and a line under it (`items()` and `valueText()` in `instruments.js`). The arrow keys move the mark one digit to the left (a larger step) or to the right; a step larger than the digits that are shown puts dim zeros in front of the number, and a minus sign stays in front of them. The small text "STEP ..." stays. Each setting got a `scale` (the frequency is shown in kHz from 1000 Hz on) so the mark lands on the right character.
+- **Very small values.** `fmt()` is wrapped in `settings.js`: a voltage below 1 uV and a current below 0.1 nA are shown as 0, unless the new setting **Numbers > Show very small values** is on (it is on by default, so nothing is hidden unless the user turns it off) or the caller passes `true` as a third argument, `fmt(x, 'V', true)`, which always gives the exact value (meant for the measuring instruments that are planned). Only the display is rounded, never the calculation. The values come from floating nodes (for example behind a switched-off generator output), where the 1e-12 S leak to ground that the solver adds makes the equations ill-conditioned and rounding leaves a few hundred nanovolts while a signal runs elsewhere.
+- **Documents.** This log (entries v1.19.0 to v1.25.0 were missing), both READMEs and `library/parts/IMPORT.md` now describe the bench instruments, the simulation settings, the new Picture view geometry and the deploy.
+- **CI:** the instruments check also tests the marked digit (every setting at every step marks a digit; dim zeros and the minus sign).
+
+**Verification**
+- Not yet looked at in a browser. The CI check proves that the marked character is always a digit, not how the mark looks on the screen.
+
+**Notes**
+- The dates of v1.19.0 to v1.24.0 below are the days the changes were made; the entries were written afterwards.
+- The width of a character on the screen is estimated, so the box can sit a pixel off for unusual characters.
+
+---
+
+## 2026-12-29: v1.24.0, function generator with two channels
+**Changes** (branch `feature/fg-two-channels`; changed: `assets/js/instruments.js`, `assets/js/core.js`, `assets/js/settings.js`, `library/src/instruments-test.js`, `index.html`, `assets/js/version.js`)
+- **Two channels that work at the same time.** Every channel has its own waveform, frequency, amplitude, offset, phase, duty or symmetry and output switch. Channel 1 is stored on the component, channel 2 in `c.c2` with the same fields. **CH1** and **CH2** show a channel big on the left of the screen (the other one shrinks into a small panel at the right, which can also be tapped); pressing the key of the channel on show again, or the blue switch on the screen, switches its output on or off. Channel 2 starts with its output off.
+- **Three pins.** The generator now has GND, CH1 and CH2 pins: `term()` in `core.js` returns pins at 0, 3 and 5 squares for kind `F`, and `PIN.F` names them. Circuits that used the two-pin generator keep working (GND and CH1 did not move). In the netlist channel 2 is a second voltage source (a stand-in object that `build()` adds between GND and the CH2 pin, using the third node `e.e` that `core.js` already stored); both channels have the 0.2 A output limit.
+- **Wave and Utility.** **Wave** turns the six tabs under the screen into the waveforms, **Utility** into the settings (Freq, Amp., Offset, the fourth setting and Reset). **Back** cancels a typed number and closes the Wave menu.
+- **A typed number is kept** (in the usual unit of the setting) when the user moves to another row, tab or key, or presses the knob; a unit tab keeps it in that unit.
+- **Power button** works: off = dark screen, keys do nothing but power, both outputs are open circuits. Inspector: power, channel, waveform, amplitude, frequency, offset, phase, duty or symmetry, output.
+- **`settings.js`:** the current of a wire on the pins of the generator is right for GND, CH1 and CH2.
+- **CI:** the instruments check covers the two channels (a second source in the netlist, its own unknown, connected to the CH2 pin), the menus, kept numbers, the power button and the hit areas of the new keys.
+
+**Verification**
+- Looked at in the browser by the maintainer after the deploy (screenshots): both channels, the menus and the power button work; a circuit on the CH2 pin with CH2 off shows only rounding residue (see v1.25.0).
+
+**Notes**
+- The oscilloscope reads channel 1 only; channel 2 can be seen through the voltage badge on its wire.
+- Pin 3 of the generator is not drawn in the schematic view (the symbol is the circle with the waveform of channel 1).
+
+---
+
+## 2026-12-28: v1.23.1, dark body for the function generator
+**Changes** (branch `feature/fg-dark`; changed: `assets/js/instruments.js`, `library/src/instruments-test.js`, `index.html`, `assets/js/version.js`)
+- The light panel of v1.23.0 was too bright next to the dark power supply and left empty white areas. The picture was redrawn in the style of a small dark bench generator: a dark body, a big screen with the channel tab, the output switch and "Limit HighZ" on top, four rows (label cell and value cell), a picture of the wave, six tabs under the screen, the keys Back, Wave and Utility next to a knurled knob, arrows, a three-column keypad, CH1 and CH2, and a base with a power button, a sync connector, the ground lug and BNC connectors with a yellow (CH1) and a blue (CH2) ring. The instrument is about 12 x 8 squares.
+- Rows can be tapped to select a setting. The tabs are under the screen instead of beside it, and the waveforms are chosen with the Wave key (a menu of six tabs) instead of six keys.
+
+**Notes**
+- Mode and Utility of the model became Back and (in v1.24.0) Utility; CH2, the sync connector and the power button were decoration in this version (the power button works since v1.24.0).
+
+---
+
+## 2026-12-28: v1.23.0, function generator with a screen, keypad and knob
+**Changes** (branch `feature/fg-rigol`; changed: `assets/js/instruments.js`, `library/src/instruments-test.js`, `index.html`, `assets/js/version.js`)
+- The function generator (kind `F`) was rewritten: the old one was a bench power supply with knobs (v1.18.0) and is now the **power supply** (v1.21.0). The new generator has a screen with the settings of the signal, soft keys, a number keypad, a rotary knob with two arrow keys and an Output key, and waveforms Sine, Square, Ramp, Pulse, Noise and DC (new: phase for a sine, duty for a square or pulse, symmetry for a ramp).
+- Settings are typed on the keypad and finished with a unit key (the soft keys turn into the units while typing) or with a press on the knob; turning the knob changes the setting by steps of a power of ten that the arrow keys choose. Amplitude is shown in Vpp, the saved `val` stays the peak amplitude. The frequency goes from 0.1 Hz to 10 kHz, offset -10 to 10 V, amplitude up to 30 Vpp. Output off makes the generator an open circuit; the output current is limited to 0.2 A like the output protection of a real generator.
+- Saves from v1.18.0 to v1.22.0 are converted when first used (`gv` = 2): the DC level becomes the offset and `tri` becomes `ramp`.
+- The hit areas of the standing LED and capacitors (`BODY` in `instruments.js`) now cover the whole body of v1.19.0.
+- **CI:** the instruments check was rewritten for the new generator (waveforms, keypad logic, screen texts, hooks into `build()` and `step()`, hit areas, drawing).
+
+**Verification**
+- CI passed. The maintainer looked at it after the deploy and found the light panel too bright (fixed in v1.23.1).
+
+---
+
+## 2026-12-27: v1.22.1 to v1.22.3, repairing the deploy to InfinityFree
+**Changes** (`index.html`, `assets/js/version.js`, `.github/workflows/deploy.yml`, new: `.htaccess`)
+- **Problem.** The live site showed the header but the app did not start: the free FTP server sometimes stalls on the data connection ("Timeout (data socket)"), and the upload action then left an empty `app.js` (and no `index.html` after a `clean_slate` run) on the server. Browsers kept the empty file, because its address did not change.
+- **v1.22.1:** a red box on the page names the scripts that did not load or did not start (and the first error), because a phone has no console. `deploy.yml` got a `clean_slate` option and a check of the file sizes on the server.
+- **v1.22.2:** every `?v=` raised once.
+- **v1.22.3:** `deploy.yml` uploads with **lftp** (retries and reconnects, writes each file under a temporary name and renames it when complete), uploads `assets/` first and checks the size of every file on the server, uploads `index.html` and `.htaccess` only when all of `assets/` is correct, and repeats up to three rounds; the run is red if the server still differs. **Fingerprints:** the workflow replaces every `?v=...` of `index.html` by the first 10 characters of the SHA-1 of that file, so the address changes exactly when the file changes and nobody has to raise `?v=` by hand. `.htaccess` sets `Cache-Control: no-cache` for html, js and css, so a browser asks the server every time. The red-box script repairs a stale cache once (fetches every script again without the cache and reloads). A typo in the first line of `version.js` (`#` instead of `//`) failed the syntax check of CI on the pull request and was fixed before the merge.
+
+**Verification**
+- After the merge the run showed "All 21 files on the server have the same size as the repository" and the site started normally in an ordinary browser tab.
+
+**Notes**
+- The deploy needs the secrets `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`; the password was visible in a screenshot during this work and should be changed (and the secret updated).
+- CI does not test `deploy.yml` or the head script of `index.html`; they were tested by deploying.
+
+---
+
+## 2026-12-26: v1.22.0, power supply in the style of a 30 V / 10 A bench box
+**Changes** (branch `feature/psu-model`; changed: `assets/js/psu.js`, `assets/js/version.js`, `index.html`)
+- **Measured values at once.** The display averaged over 50 ms of circuit time, which took many seconds of real time at a low speed, so the voltage seemed to follow the knob with a delay. DC now shows the value of this moment; AC shows the RMS value over the last whole period of the wave (and restarts when a setting changes).
+- **New picture** after a common black 30 V / 10 A bench supply: a glass display with three rows of four seven-segment digits (V, A, W) and C.C / C.V lamps, V knobs (COARSE, FINE) on the top row and A knobs below, a hexagon with V or A between each pair, a row of DC / AC / frequency buttons, the buttons **OCP** and **OUTPUT**, a power button, a USB socket (decoration) and the terminals (black -, yellow GND, red +).
+- **New functions:** OUTPUT (on or off; off is an open circuit), OCP (over-current protection: the output is switched off, with a message, instead of staying in constant-current mode), the power button (display dark, output open), and a current limit up to 10 A. The heating model rates it for 10 A, so the current limit protects it.
+
+**Verification**
+- Looked at in the browser by the maintainer after the deploy: the display follows the knobs and the buttons work.
+
+---
+
+## 2026-12-25: v1.21.0, bench power supply with DC, AC and a real current limit
+**Changes** (branch `feature/power-supply`; new: `assets/js/psu.js`; changed: `assets/js/app.js`, `assets/js/pictures.js`, `assets/js/version.js`, `index.html`)
+- **New part** Pick Parts > Power > **Power supply** (kind `P`): DC or AC (a sine at 50 or 60 Hz, RMS value set), voltage 0 to 30 V, **COARSE and FINE knobs** (whole volts and hundredths), and a **constant-current limit**: when the load asks for more than the limit, the output voltage is pulled down until the current equals the limit (the C.C lamp lights). It is registered from outside `core.js` like the generator (wraps `build()`, `step()`, `pwr()`, `whyOf()` and `ui()`).
+- **`app.js`** has a registry for bench instruments, `INSTR`: the schematic symbol (a circle with a symbol) and the missing label in the Picture view now work for every registered kind, not only `F`. **`pictures.js`** publishes its table of looks and its renderer as `PICT.looks` and `PICT.paint`, so an instrument can add the look of its own kind without a change in `pictures.js`.
+- Inspector: mode, voltage, current limit, frequency.
+
+**Verification**
+- Looked at in the browser by the maintainer after the deploy: it works, and led to the new model of v1.22.0.
+
+**Notes**
+- No CI test for `psu.js` yet.
+
+---
+
+## 2026-12-24: v1.20.0, simulation settings
+**Changes** (branch `feature/sim-settings`; new: `assets/js/settings.js`; changed: `assets/js/app.js`, `assets/js/version.js`, `index.html`)
+- The time-step selector in the header is replaced by a **Settings** button (a gear and the speed) and a dialog: **speed** 0.1x to 5x (the number of simulation steps per frame, `S.spf`, read by `loop()` in `app.js`), the **time step** (accuracy; the old selector, now hidden in the page because `app.js` still binds to it), what the **labels of components** show (name and value, voltage, current), and what the **wires** show (moving dots for the current, voltage and current badges). The choices are kept in this browser.
+- **Wire values.** Voltage is the node voltage of the wire, read from the solver (`gauss()` is wrapped); the current is the current of the component pin that the wire is attached to, known when the end is the only wire on a pin. The dots move with a speed that grows with the current. The values come from the netlist, so the current of a wire at a junction is not shown.
+- `app.js`: the label code skips the rows that are switched off and draws a smaller pill.
+
+**Verification**
+- Looked at in the browser by the maintainer after the deploy (screenshots of the button, the dialog and the badges).
+
+**Notes**
+- The moving dots cannot be judged from screenshots.
+
+---
+
+## 2026-12-23: v1.19.0, separate geometry for the standing LED and capacitors
+**Changes** (branch `feature/separate-views`; new: `assets/js/views.js`; changed: `assets/js/core.js`, `assets/js/version.js`, `index.html`)
+- In the Picture view the LED and the capacitors have **their own pin positions**: two legs that go straight down, one grid square apart, with the body above them (local grid points (1,0) and (2,0)); the body is drawn about 1.8 times larger so the legs stay inside its width. The Schematic view keeps the symbol between pins three squares apart. Which one applies is decided by `radial()` in `core.js` (`term()`, `ctr()` and the router's obstacles); `S.rv` is only set by the browser, so headless runs (CI) keep the old geometry.
+- **`views.js`** draws the standing parts, wraps `build()` and watches `S.real`: when the view changes, the wires of these parts get the route that they had in that view (kept per link, `L.alt`), the end of a wire that ended on another wire stays on it, and pins that only touched each other become real wires (a touch in one view is not a touch in the other). A circuit that was just loaded (an example, the generator, a save, undo) gets that conversion once, flagged per part with `c.ad`.
+
+**Verification**
+- Looked at in the browser by the maintainer after the deploy (screenshots); the LED and capacitors stand on straight legs.
+
+**Notes**
+- An example that was laid out for the schematic can look odd in the Picture view (a rotated LED lies on its side and its label can cover another).
+
+---
+
 ## 2026-12-20: v1.18.0, function generator, standing LED and capacitors
 **Changes** (branch `feature/function-generator`; new: `assets/js/instruments.js`, `library/src/instruments-test.js`; changed: `assets/js/pictures.js`, `assets/js/app.js`, `assets/js/version.js`, `index.html`, `.github/workflows/ci.yml`, `LOG.md`)
 - **Function generator** (new part: Pick Parts > Power, kind `F`). A bench instrument in the style of a bench power supply: black front panel, a seven-segment display with three rows (V = set level or amplitude, A = output current, W = power; in an AC mode the third row shows the frequency in Hz), four rotary knobs (LEVEL in whole volts, FINE in hundredths up to 0.99 V, FREQ logarithmic from 0.1 Hz to 10 kHz, OFFSET from -10 to +10 V), four mode buttons (DC, SIN, SQR, TRI), and a black (-), a decorative green GND and a red (+) terminal. Knobs turn by dragging around them (mouse or finger) or with the mouse wheel; the buttons are pressed. Level 0 to 30 V. DC mode gives the level; the AC modes give `offset + amplitude * wave`. The inspector has the same controls as fields (mode, level or amplitude, frequency, offset). The part is a voltage source with the same ideal 10 mohm internal resistance as the battery; the heating model treats it as a 5 A supply (explodes at about 5.6 A, for example a short circuit). Schematic view: a circle with the symbol of the chosen waveform.
@@ -25,6 +151,7 @@
 - No current limit (C.C) knob yet, and the output is ideal (no 50 ohm output resistance). Frequencies above about 1 kHz need the time step set to Slow (10 us) to have enough samples per period.
 - Moving the radial parts' labels only changes the Picture view; in the schematic view labels are where they were.
 - The generator and the new looks are not catalog data; the radial looks are lists in `pictures.js` and the generator is code in `instruments.js`.
+- Later versions: this generator became the power supply (v1.21.0); the function generator was rewritten in v1.23.0.
 
 ---
 
@@ -379,6 +506,7 @@
 **Changes** (`.github/workflows/deploy.yml`, `README.md`)
 - Every push to `main` (or a manual run) uploads the repository to `/htdocs/` over FTP with `SamKirkland/FTP-Deploy-Action@v4.3.5`. Excluded: `.git*`, `.github/`, `README.md`, `LOG.md`. Secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` are set by the repository owner. A failed first upload is retried once after 20 s; concurrent runs are queued.
 - The action keeps a tracking file `.ftp-deploy-sync-state.json` in `htdocs` so only changed files are uploaded.
+- (Replaced by an lftp upload on 2026-12-27, see v1.22.1 to v1.22.3.)
 
 **Notes**
 - If the InfinityFree FTP refuses connections from GitHub's servers, the hostname or `server-dir` may need adjusting after reading the Actions log. Files added on the server outside the repository are not tracked.
@@ -539,12 +667,13 @@
 ## Known limitations (current)
 - Transistor leg orders and parameters in the catalog were entered from memory and are not verified against datasheets, including the gain ranges and groups. Thermal limits are rough estimates for teaching. Parts added by the proposal job or submitted through the Parts library stay `proposed` until a maintainer checks them against a datasheet and marks them `reviewed`.
 - No reverse breakdown for LEDs and diodes, no Early effect, no junction capacitance, no MOSFET body diode, no Vceo/Vds ratings.
-- Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it. The router does not know the body of the standing LED and capacitors or of the function generator, which stand above their pins.
+- Wire bends are not checked against other components; changing a transistor code on a wired circuit can silently miswire it. The router does not know the body of the standing LED and capacitors or of the bench instruments (function generator, power supply), which stand above their pins.
 - The generator's BJT and MOSFET patterns are fixed to BC547 and BS170; parameters outside the tested examples are protected only by guard rails.
 - The knowledge pack is not loaded by the simulator; Wikipedia is the only fact source. The catalog covers only kinds the solver knows (bipolar and MOSFET transistors, diodes, LEDs, capacitors) and TO-92 / TO-220 packages. Parts can be imported in the browser and submitted to the catalog, and transistors can carry their own picture; the pictures of the other components are lists of the same steps inside `pictures.js` (not catalog data yet), and a new package needs simulator code.
-- The function generator is an ideal source (no output resistance, no current limit knob); above about 1 kHz the time step has to be set to Slow.
+- The bench instruments are code, not catalog data (`instruments.js`, `psu.js`). Their outputs are ideal (no 50 ohm output resistance); the function generator limits each channel to 0.2 A and the power supply has a current limit (C.C) of its own. Above about 1 kHz the time step has to be set to Slow. The oscilloscope reads one signal (the selected component; channel 1 of the generator). There is no multimeter yet; `fmt(x, 'V', true)` gives exact values for it.
 - Imported parts live in one browser only and need a page reload; submitted parts are published automatically without a person looking at them (see the v1.15.0 entry for the limits).
-- The look and the feel of the Picture view and of the generator's knobs can only be judged in a browser; the CI checks prove that every drawing runs and that the logic is right, not that it looks right.
+- The look and the feel of the Picture view and of the knobs can only be judged in a browser; the CI checks prove that every drawing runs and that the logic is right, not that it looks right. CI does not test `deploy.yml` or the script in the head of `index.html`.
+- Values below 1 uV or 0.1 nA come from rounding in floating nodes (for example behind a switched-off output); the setting *Show very small values* hides them when it is turned off.
 
 ---
 
@@ -552,4 +681,5 @@
 - **Version:** `APP_VERSION` in `assets/js/version.js` (the badge in the header). Every change users can see bumps it: minor (1.x.0) for a feature, patch (1.x.y) for a fix, major (x.0.0) for a change that breaks saved circuits or parts.
 - **In the log:** put the version in the entry heading, `## DATE: vX.Y.Z, title`.
 - **No version** for changes without a visible effect: documents, workflows, tooling, and data-only changes (parts added or marked as reviewed, knowledge refresh).
-- **Cache:** when a file in `assets/` changes, raise its `?v=` in `index.html` in the same change, otherwise returning visitors keep the old file.
+- **Cache:** since v1.22.3 nobody raises `?v=` by hand. `deploy.yml` replaces every `?v=...` after `assets/.../name.js` in `index.html` by a fingerprint of that file (the first 10 characters of its SHA-1) when it uploads, `.htaccess` makes browsers ask the server every time, and the script in the head of `index.html` repairs a stale cache once. Keep the form `assets/.../name.js?v=something` in `index.html` so the workflow can find it. (The values in the repository are only placeholders.)
+- **Deploy:** the upload goes through `deploy.yml` (lftp): `assets/` first, then `index.html` and `.htaccess`, with a size check after each step. To repair a broken server, run the workflow by hand with `clean_slate` ticked.
