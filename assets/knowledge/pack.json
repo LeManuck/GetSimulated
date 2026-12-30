@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-29T11:16:40.236Z",
+  "generated": "2026-12-30T10:55:20.565Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 670,
+    "facts": 696,
     "byStatus": {
-      "unverified": 670
+      "unverified": 696
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -1997,6 +1997,19 @@
       ]
     },
     {
+      "id": "490a57e67791",
+      "component": "diode",
+      "kind": "wiring",
+      "claim": "A basic voltage regulator can be constructed using a resistor in series with a forward-biased diode acting as a voltage divider.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ]
+    },
+    {
       "id": "08bbd17232a2",
       "component": "diode",
       "kind": "behavior",
@@ -3410,6 +3423,19 @@
         {
           "title": "Fuse (electrical) (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)"
+        }
+      ]
+    },
+    {
+      "id": "b1a2056fe9f0",
+      "component": "generator",
+      "kind": "behavior",
+      "claim": "Increasing the excitation current in the field winding of a generator causes its terminal voltage to increase.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
         }
       ]
     },
@@ -5884,10 +5910,53 @@
       ]
     },
     {
+      "id": "c6275c59cd63",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "A 10% logarithmic taper on a 10 kΩ potentiometer yields 1 kΩ at the midpoint.",
+      "quantity": {
+        "value": 10,
+        "unit": "kΩ"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "a5eb7882a92a",
+      "component": "potentiometer",
+      "kind": "type",
+      "claim": "A linear slider potentiometer has a wiper that slides along a linear resistive element instead of rotating.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
       "id": "b13f7b7a82fa",
       "component": "potentiometer",
       "kind": "wiring",
       "claim": "A potentiometer functions as an adjustable voltage divider when connected using all three of its terminals.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "54a9a415f57f",
+      "component": "potentiometer",
+      "kind": "type",
+      "claim": "A potentiometer is a three-terminal resistor that uses a sliding contact to create an adjustable voltage divider.",
       "status": "unverified",
       "sources": [
         {
@@ -5940,10 +6009,36 @@
       ]
     },
     {
+      "id": "e247077cbbe8",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "For single-turn potentiometers, the wiper travels just under one full revolution.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
       "id": "89f998852fd2",
       "component": "potentiometer",
       "kind": "property",
       "claim": "Ganged potentiometers combine multiple resistive tracks and wipers that are actuated simultaneously by a single shared shaft.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "20c8d27371b0",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "In motion control systems, potentiometers serve as position sensors that give analog feedback to controllers.",
       "status": "unverified",
       "sources": [
         {
@@ -5966,10 +6061,36 @@
       ]
     },
     {
+      "id": "7cf188b9e292",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "Multiturn potentiometers rotate multiple turns, and a given angle changes the resistance about one-tenth of that for a single-turn potentiometer.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
       "id": "fc633334bbdc",
       "component": "potentiometer",
       "kind": "wiring",
       "claim": "On standard panel-mounted potentiometers, the movable wiper contact is connected to the center terminal.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "08d3a855e8a1",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "Potentiometers are commonly used to control volume on audio equipment and fan speed.",
       "status": "unverified",
       "sources": [
         {
@@ -5986,6 +6107,36 @@
       "quantity": {
         "value": 1,
         "unit": "W"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "c02af51fc7fa",
+      "component": "potentiometer",
+      "kind": "type",
+      "claim": "Potentiometers are manufactured with linear or logarithmic tapers.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "b9dede15cf91",
+      "component": "potentiometer",
+      "kind": "limit",
+      "claim": "Potentiometers are rarely used to control more than 1 watt of power because their dissipation would be comparable to the load.",
+      "quantity": {
+        "value": 1,
+        "unit": "watt"
       },
       "status": "unverified",
       "sources": [
@@ -6013,6 +6164,19 @@
       "component": "potentiometer",
       "kind": "type",
       "claim": "Trimpots are compact preset potentiometers intended for rare adjustment during circuit calibration or fine-tuning.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Potentiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Potentiometer"
+        }
+      ]
+    },
+    {
+      "id": "7c7652ccdf40",
+      "component": "potentiometer",
+      "kind": "behavior",
+      "claim": "When only two terminals are used, a potentiometer functions as a variable resistor (rheostat).",
       "status": "unverified",
       "sources": [
         {
@@ -8137,6 +8301,148 @@
       ]
     },
     {
+      "id": "cfc997b15e9a",
+      "component": "timer",
+      "kind": "type",
+      "claim": "556 variant contains two independent 555 timers in one chip.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "bc50a35c3499",
+      "component": "timer",
+      "kind": "type",
+      "claim": "558 variant contains four reduced-functionality timers in one chip.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "582a962db50c",
+      "component": "timer",
+      "kind": "behavior",
+      "claim": "Applying voltage to control pin makes upper reference VCONTROL and lower reference ½ VCONTROL.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "df40edd9259c",
+      "component": "timer",
+      "kind": "wiring",
+      "claim": "Astable mode uses two resistors (R1,R2) and one capacitor tied to threshold and trigger pins.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "598f41093640",
+      "component": "timer",
+      "kind": "limit",
+      "claim": "Bipolar 555 output stage can source or sink up to 200 mA.",
+      "quantity": {
+        "value": 200,
+        "unit": "mA"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "3adc57df978e",
+      "component": "timer",
+      "kind": "limit",
+      "claim": "Bipolar 555 voltage‑divider resistors are 5 kΩ each.",
+      "quantity": {
+        "value": 5,
+        "unit": "kΩ"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "e908c21803b3",
+      "component": "timer",
+      "kind": "limit",
+      "claim": "CMOS 555 output current capability is lower than bipolar version.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "cd80a2354b05",
+      "component": "timer",
+      "kind": "limit",
+      "claim": "CMOS 555 voltage‑divider resistors are 100 kΩ or higher.",
+      "quantity": {
+        "value": 100,
+        "unit": "kΩ"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "da981f107229",
+      "component": "timer",
+      "kind": "behavior",
+      "claim": "In astable mode the 555 produces a continuous rectangular pulse train.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
+      "id": "09c555029a9e",
+      "component": "timer",
+      "kind": "behavior",
+      "claim": "With control pin floating, internal divider sets references at 1/3 VCC and 2/3 VCC.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "555 timer IC (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/555_timer_IC"
+        }
+      ]
+    },
+    {
       "id": "75da85895396",
       "component": "transformer",
       "kind": "property",
@@ -8808,10 +9114,36 @@
       ]
     },
     {
+      "id": "055e963f8485",
+      "component": "voltage regulator",
+      "kind": "behavior",
+      "claim": "A voltage regulator automatically maintains a constant output voltage using either feed-forward or negative feedback designs.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ]
+    },
+    {
       "id": "fa192ac24077",
       "component": "voltage regulator",
       "kind": "behavior",
       "claim": "A voltage regulator is an electrical system designed to automatically maintain a constant voltage output.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ]
+    },
+    {
+      "id": "9e5943a3c3be",
+      "component": "voltage regulator",
+      "kind": "behavior",
+      "claim": "Feedback voltage regulators compare actual output to a reference voltage, amplifying any error signal to adjust the regulation element.",
       "status": "unverified",
       "sources": [
         {
@@ -8838,6 +9170,19 @@
       "component": "voltage regulator",
       "kind": "behavior",
       "claim": "Increasing open-loop gain in a feedback voltage regulator tends to increase accuracy while reducing stability.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ]
+    },
+    {
+      "id": "e6788a1459b1",
+      "component": "voltage regulator",
+      "kind": "limit",
+      "claim": "Many regulators feature over-current protection that stops or limits current sourcing if the output current is excessively high.",
       "status": "unverified",
       "sources": [
         {
@@ -9063,6 +9408,19 @@
         {
           "title": "Zener diode (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Zener_diode"
+        }
+      ]
+    },
+    {
+      "id": "65d586381c72",
+      "component": "zener diode",
+      "kind": "type",
+      "claim": "Reverse-biased Zener diodes are utilized for creating higher-voltage output regulators based on their fixed reverse breakdown voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Voltage regulator (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
         }
       ]
     },
