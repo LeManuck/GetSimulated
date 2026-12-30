@@ -3,21 +3,21 @@
 //   Time step      the accuracy of the solver (S.dt), the same choice the old selector had
 //   On components  what the label of each component shows: name and value, voltage, current (S.opt, read by draw())
 //   On wires       moving dots for the current, and a small badge with the voltage and/or current of each wire
-//   Numbers        show very small values (below 1 uV and 0.1 nA) instead of 0
+//   Numbers        show very small values (below 1 uV and 0.1 nA); on by default, switch it off to show them as 0
 // The choices are kept in this browser (localStorage). The old <select id="dt"> stays in the page, hidden, because
 // app.js still binds to it.
 // Wire voltage is the node voltage of the wire (read from the solver result through gauss()); wire current is the
 // current of the component pin the wire is attached to, so it is only known for a wire whose end is the only wire on
 // its pin. A wire on a junction shows the voltage only.
-// Display floor: fmt() (core.js) is wrapped so that voltages below 1 uV and currents below 0.1 nA are shown as 0, unless the
-// setting above is on or the caller asks for the exact value with a third argument: fmt(x, 'V', true). A measuring
-// instrument should pass true. Only the display changes, never the calculation.
+// Display floor: fmt() (core.js) is wrapped so that, when the setting Numbers is off, voltages below 1 uV and currents below
+// 0.1 nA are shown as 0. A caller can always ask for the exact value with a third argument: fmt(x, 'V', true) (a measuring
+// instrument should do that). Only the display changes, never the calculation.
 // Loaded after instruments.js: it wraps gauss(), draw() and fmt().
 (() => {
   if (typeof S === 'undefined' || typeof draw !== 'function' || typeof gauss !== 'function' || typeof cx === 'undefined') return;
 
   const KEY = 'getsim-settings';
-  const DEF = { spd: 1, dt: '1e-4', name: 1, v: 1, i: 1, flow: 1, wv: 0, wi: 0, tiny: 0 };
+  const DEF = { spd: 1, dt: '1e-4', name: 1, v: 1, i: 1, flow: 1, wv: 0, wi: 0, tiny: 1 };
   const SPEEDS = [0.1, 0.25, 0.5, 1, 2, 5];
   const cfg = Object.assign({}, DEF);
   try { Object.assign(cfg, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* storage unavailable */ }
@@ -27,7 +27,7 @@
   // Display floor. The solver ties every node to ground with a tiny conductance (1e-12 S); a part that is switched off (an
   // output of a generator, a supply) leaves the nodes behind it floating, so their equations are ill-conditioned and rounding
   // leaves a few hundred nanovolts or picoamperes there while a signal is running elsewhere. A real instrument would show 0,
-  // so everything below the floor is shown as 0 unless the user asks for it.
+  // so with the setting off everything below the floor is shown as 0.
   if (typeof fmt === 'function') {
     const fmt0 = fmt;
     fmt = function (x, u, raw) {
@@ -53,7 +53,7 @@
         'Current on wires': 'Arus pada kabel',
         'Numbers': 'Angka',
         'Show very small values (below 1 µV or 0.1 nA)': 'Tampilkan nilai yang sangat kecil (di bawah 1 µV atau 0,1 nA)',
-        'Only the display is rounded; the calculation is not changed. Values this small are usually rounding residue of parts that are connected to nothing, for example a switched-off output.': 'Hanya tampilannya yang dibulatkan; hitungannya tidak berubah. Nilai sekecil itu biasanya sisa pembulatan dari bagian yang tidak tersambung ke apa pun, misalnya keluaran yang dimatikan.',
+        'Switch it off to show them as 0. Only the display is rounded; the calculation is not changed. Values this small are usually rounding residue of parts that are connected to nothing, for example a switched-off output.': 'Matikan untuk menampilkannya sebagai 0. Hanya tampilannya yang dibulatkan; hitungannya tidak berubah. Nilai sekecil itu biasanya sisa pembulatan dari bagian yang tidak tersambung ke apa pun, misalnya keluaran yang dimatikan.',
         'Reset to defaults': 'Kembalikan ke bawaan',
         'Close': 'Tutup',
         'of circuit time per second': 'waktu rangkaian per detik',
@@ -135,7 +135,7 @@
       h('div', { class: 'set-note', text: loc('The current of a wire is only known when its end is the only wire on a pin; at a junction only the voltage is shown.') }),
       h('div', { class: 'set-h', text: loc('Numbers') }),
       chk('tiny', loc('Show very small values (below 1 \u00b5V or 0.1 nA)')),
-      h('div', { class: 'set-note', text: loc('Only the display is rounded; the calculation is not changed. Values this small are usually rounding residue of parts that are connected to nothing, for example a switched-off output.') }),
+      h('div', { class: 'set-note', text: loc('Switch it off to show them as 0. Only the display is rounded; the calculation is not changed. Values this small are usually rounding residue of parts that are connected to nothing, for example a switched-off output.') }),
       h('div', { class: 'set-row', style: 'margin-top:14px' },
         h('button', { text: loc('Reset to defaults'), onclick: () => { Object.assign(cfg, DEF); apply(); save(); fill(); } }),
         h('button', { class: 'pri', text: loc('Close'), onclick: () => { modal.hidden = true; } })));
