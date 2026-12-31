@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-30T10:55:20.565Z",
+  "generated": "2026-12-31T11:14:55.080Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 696,
+    "facts": 722,
     "byStatus": {
-      "unverified": 696
+      "unverified": 722
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -774,6 +774,45 @@
       ]
     },
     {
+      "id": "0768267607d6",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Anode surface enhancement through etching or sintering can increase capacitance by a factor of up to 200.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "da964c2efc41",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Anti-ferroelectric ceramic capacitors feature a nonlinear phase change enabling increased energy storage and higher volumetric efficiency.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "bd47201c2eda",
+      "component": "capacitor",
+      "kind": "limit",
+      "claim": "Applying a reverse polarity voltage exceeding 1.0 to 1.5 volts can damage the dielectric and cause catastrophic failure.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
       "id": "7a72348cd303",
       "component": "capacitor",
       "kind": "behavior",
@@ -865,6 +904,45 @@
         {
           "title": "RLC circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RLC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "79a38d257e1e",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Barium titanate exhibits a permittivity in the range of 1000, which is ten times greater than titanium dioxide.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "53943a006918",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Bipolar electrolytic capacitors can operate with either polarity and are constructed using two series-connected anodes.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "b6cbc57d3e7e",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "Capacitance is directly proportional to dielectric permittivity and electrode area, and inversely proportional to dielectric thickness.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
         }
       ]
     },
@@ -986,6 +1064,71 @@
       ]
     },
     {
+      "id": "10a882c23662",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Ceramic capacitors utilize ceramic material as the dielectric between alternating electrode layers.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "8f812b8d9bc3",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Ceramic chip capacitors drove the transition of electronic devices from through-hole to surface-mount technology.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "b51757c20cdf",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Ceramic disc capacitors are frequently employed as safety capacitors in electromagnetic interference suppression circuits.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "c5c7277d1e2b",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Class 1 ceramic capacitors provide high stability and low losses suitable for resonant circuits.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "5dd5927c71b5",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Class 2 ceramic capacitors deliver high volumetric efficiency for buffer, by-pass, and coupling applications.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
       "id": "12f7a8680e14",
       "component": "capacitor",
       "kind": "type",
@@ -1077,6 +1220,45 @@
       ]
     },
     {
+      "id": "be7de76c3b9f",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Electrolytic capacitors achieve high volumetric capacitance due to extremely thin dielectric oxide layers in the nanometer range.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "00a913d29d49",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Electrolytic capacitors are polarized and require a higher positive potential on the anode compared to the cathode.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "28d4253d99dc",
+      "component": "capacitor",
+      "kind": "wiring",
+      "claim": "Electrolytic capacitors are widely used for decoupling and noise filtering in power supplies and DC link circuits.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
       "id": "4e7ec1bb934d",
       "component": "capacitor",
       "kind": "wiring",
@@ -1099,6 +1281,19 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "854947e1b171",
+      "component": "capacitor",
+      "kind": "safety",
+      "claim": "Failure of an electrolytic capacitor can result in an explosion or fire due to damaged dielectric layers.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
         }
       ]
     },
@@ -1181,6 +1376,19 @@
       ]
     },
     {
+      "id": "e340ef8bccb3",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Multilayer ceramic capacitors are non-polarized components capable of replacing polarized electrolytic capacitors.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
+        }
+      ]
+    },
+    {
       "id": "3548ed8139fb",
       "component": "capacitor",
       "kind": "behavior",
@@ -1190,6 +1398,32 @@
         {
           "title": "Capacitor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Capacitor"
+        }
+      ]
+    },
+    {
+      "id": "d1aa1f145fa4",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "Non-polar or bipolar tantalum capacitors are constructed by connecting two polarized capacitors in series with inversely oriented anodes.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "8ac025b8fcad",
+      "component": "capacitor",
+      "kind": "behavior",
+      "claim": "Paraelectric titanium dioxide offers a linear temperature dependence of capacitance for resonant circuit compensation.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Ceramic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ceramic_capacitor"
         }
       ]
     },
@@ -1246,6 +1480,36 @@
       ]
     },
     {
+      "id": "d8a342b8494d",
+      "component": "capacitor",
+      "kind": "limit",
+      "claim": "Solid tantalum capacitors with manganese dioxide electrolyte feature a dielectric safety margin typically between 2 and 4 relative to the rated voltage.",
+      "quantity": {
+        "value": 4,
+        "unit": "unit"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "cf23aac35015",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Solid tantalum electrolytic capacitors utilize a porous sintered tantalum anode, a tantalum pentoxide dielectric, and a manganese dioxide cathode.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
       "id": "40fd7820a962",
       "component": "capacitor",
       "kind": "behavior",
@@ -1281,6 +1545,62 @@
         {
           "title": "RC circuit (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/RC_circuit"
+        }
+      ]
+    },
+    {
+      "id": "b0b91483ccec",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Tantalum capacitors are inherently polarized components that can be destroyed by reverse voltage application.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "de05564726e3",
+      "component": "capacitor",
+      "kind": "limit",
+      "claim": "Tantalum capacitors with solid polymer electrolyte typically use a lower safety margin around 2.",
+      "quantity": {
+        "value": 2,
+        "unit": "unit"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "03d88bb6c89f",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "Tantalum pentoxide has a dielectric permittivity approximately three times higher than aluminium oxide.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
+        }
+      ]
+    },
+    {
+      "id": "a12ef6e371e3",
+      "component": "capacitor",
+      "kind": "formula",
+      "claim": "The capacitance of an electrolytic capacitor is directly proportional to the permittivity and electrode area, and inversely proportional to the dielectric thickness.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
         }
       ]
     },
@@ -1401,6 +1721,19 @@
       ]
     },
     {
+      "id": "2976f96af85f",
+      "component": "capacitor",
+      "kind": "property",
+      "claim": "The dielectric thickness of electrolytic capacitors is very thin, scaling in the range of nanometers per volt.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Tantalum capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tantalum_capacitor"
+        }
+      ]
+    },
+    {
       "id": "ecf9881dfd7a",
       "component": "capacitor",
       "kind": "property",
@@ -1517,6 +1850,19 @@
         {
           "title": "Voltage divider (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "1482cee88573",
+      "component": "capacitor",
+      "kind": "type",
+      "claim": "There are three main families of electrolytic capacitors: aluminium, tantalum, and niobium.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Electrolytic capacitor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Electrolytic_capacitor"
         }
       ]
     },
