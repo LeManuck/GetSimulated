@@ -97,16 +97,16 @@
       "facts": 7
     },
     "en:Thermistor": {
-      "last": "2026-12-15T04:59:52.140Z",
-      "facts": 8
-    },
-    "en:Photoresistor": {
-      "last": "2026-12-15T04:59:52.140Z",
+      "last": "2027-01-01T11:23:05.701Z",
       "facts": 10
     },
+    "en:Photoresistor": {
+      "last": "2027-01-01T11:23:05.701Z",
+      "facts": 12
+    },
     "en:Transformer": {
-      "last": "2026-12-15T04:59:52.140Z",
-      "facts": 8
+      "last": "2027-01-01T11:23:05.701Z",
+      "facts": 12
     },
     "en:Relay": {
       "last": "2026-12-16T14:34:30.755Z",

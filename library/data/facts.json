@@ -10519,6 +10519,490 @@
       ],
       "first_seen": "2026-12-31",
       "last_seen": "2026-12-31"
+    },
+    {
+      "id": "05a859be60c2",
+      "component": "thermistor",
+      "kind": "property",
+      "claim": "A thermistor is a type of semiconductor resistor whose resistance varies strongly with temperature.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "295eec8719a9",
+      "component": "thermistor",
+      "kind": "behavior",
+      "claim": "NTC thermistors experience a decrease in resistance as the temperature rises.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "8b52879ec889",
+      "component": "thermistor",
+      "kind": "behavior",
+      "claim": "PTC thermistors experience an increase in resistance as the temperature rises.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "99626cead52e",
+      "component": "thermistor",
+      "kind": "wiring",
+      "claim": "Thermistors used for limiting inrush current or protecting against overcurrent are typically installed in series with a circuit.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "61a40a6b2b36",
+      "component": "thermistor",
+      "kind": "limit",
+      "claim": "The operational temperature range of a thermistor is typically between negative 100 and positive 300 degrees Celsius.",
+      "quantity": {
+        "value": 300,
+        "unit": "°C"
+      },
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "2f5cbc489399",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "As a first-order approximation, the change in resistance is equal to the temperature coefficient multiplied by the change in temperature.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "2eb9ac767223",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "The temperature coefficient of resistance alpha sub T is defined as one divided by the resistance multiplied by the derivative of resistance with respect to temperature.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "d40ad3a04b95",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "The Steinhart-Hart equation provides a third-order approximation relating absolute temperature and resistance using parameters a, b, and c.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "b46c1bb3952c",
+      "component": "thermistor",
+      "kind": "formula",
+      "claim": "NTC thermistors can be characterized using the B parameter equation, which relates resistance at temperature T to a reference resistance at temperature T0.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "866a195f295f",
+      "component": "thermistor",
+      "kind": "behavior",
+      "claim": "Raising the temperature of a semiconductor thermistor increases the number of active charge carriers, enabling it to conduct more current.",
+      "sources": [
+        {
+          "title": "Thermistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thermistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "c9cb58dc417d",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "A photoresistor is a passive device whose electrical resistance decreases when the illuminance on its surface increases.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "d6f3328de591",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "In complete darkness, the resistance of a photoresistor can reach several megaohms.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "73dbc0f9a756",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "Under bright light illumination, the resistance of a photoresistor can drop to just a few hundred ohms.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "6dec97eb566f",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "Absorbed photons provide electrons enough energy to enter the conduction band, which conducts electricity and reduces resistance.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "83264685cd92",
+      "component": "photoresistor",
+      "kind": "property",
+      "claim": "Intrinsic photoresistors require photons with enough energy to excite electrons completely across the entire bandgap.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "0dc2f27c7ef9",
+      "component": "photoresistor",
+      "kind": "property",
+      "claim": "Extrinsic photoresistors contain dopant impurities that bring the ground state energy closer to the conduction band.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "1e4979467842",
+      "component": "photoresistor",
+      "kind": "property",
+      "claim": "Ambient temperature variations can significantly alter the photoresistivity of a photoresistor.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "d611ee991684",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "The typical response latency of a photoresistor when exposed to light is approximately 10 milliseconds.",
+      "quantity": {
+        "value": 10,
+        "unit": "milliseconds"
+      },
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "348e2d3a4802",
+      "component": "photoresistor",
+      "kind": "behavior",
+      "claim": "The lag time of a photoresistor transitioning from a lit state to a dark environment can be as long as one second.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "b290abf97e4b",
+      "component": "photoresistor",
+      "kind": "type",
+      "claim": "Cadmium sulfide cells are inexpensive photoresistors widely utilized in consumer items like camera meters and nightlights.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "026f4a976782",
+      "component": "photoresistor",
+      "kind": "type",
+      "claim": "Lead sulfide and indium antimonide light-dependent resistors are used for detecting the mid-infrared spectral region.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "277414010797",
+      "component": "photoresistor",
+      "kind": "safety",
+      "claim": "The utilization of cadmium sulfide and cadmium selenide photoresistors is severely restricted in Europe by the RoHS ban.",
+      "sources": [
+        {
+          "title": "Photoresistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photoresistor"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "8dec62a98d2d",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "A transformer is a passive component that transfers electrical energy from one circuit to another via electromagnetic induction.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "0026a3709218",
+      "component": "transformer",
+      "kind": "type",
+      "claim": "Transformers are used to alter AC voltage levels using step-up or step-down designs.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "661ce5ae126a",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "An ideal transformer is linear, lossless, and features perfect magnetic coupling between its windings.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "e363c44497a9",
+      "component": "transformer",
+      "kind": "formula",
+      "claim": "In an ideal transformer, the voltage induced in each winding is proportional to its number of turns.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "a7db40c95abb",
+      "component": "transformer",
+      "kind": "formula",
+      "claim": "The load impedance referred to the primary circuit equals the turns ratio squared multiplied by the secondary circuit load impedance.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "ae963d4a221b",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Real transformers experience core losses from hysteresis and eddy currents proportional to the square of the applied voltage.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "c52321f69c70",
+      "component": "transformer",
+      "kind": "property",
+      "claim": "Windings in a real transformer have non-zero resistances and self inductances causing Joule losses and leakage flux.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "fa235426b7c0",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Parasitic capacitance occurs in transformers due to electric field distribution between turns, layers, and the core.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "d6bc5e1948c2",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Leakage flux causes leakage inductance in series with mutually coupled windings, affecting voltage regulation.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "df2ac1bf20c5",
+      "component": "transformer",
+      "kind": "behavior",
+      "claim": "Air gaps are incorporated into transformers to prevent core saturation when a DC component flows in the windings.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "7ebef1ca04d6",
+      "component": "transformer",
+      "kind": "property",
+      "claim": "Primary and secondary winding joule losses and leakage reactance are modeled using series loop impedances RP, XP and RS, XS.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
+    },
+    {
+      "id": "d9dc54a3a2ec",
+      "component": "transformer",
+      "kind": "property",
+      "claim": "Core losses and magnetizing reactance are represented by shunt leg impedances RC and XM in the transformer model.",
+      "sources": [
+        {
+          "title": "Transformer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transformer"
+        }
+      ],
+      "first_seen": "2027-01-01",
+      "last_seen": "2027-01-01"
     }
   ]
 }
