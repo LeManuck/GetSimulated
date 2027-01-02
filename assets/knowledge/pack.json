@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2027-01-01T11:23:05.701Z",
+  "generated": "2027-01-02T10:34:53.707Z",
   "license": "Fact summaries derived from Wikipedia (CC BY-SA 4.0); each fact links to its source.",
   "stats": {
-    "facts": 756,
+    "facts": 787,
     "byStatus": {
-      "unverified": 756
+      "unverified": 787
     },
     "experimentsOk": 12,
     "experimentsTotal": 12
@@ -2317,6 +2317,19 @@
       ]
     },
     {
+      "id": "66ece06cdd25",
+      "component": "dc motor",
+      "kind": "behavior",
+      "claim": "Shorting the terminals of a DC motor together consumes kinetic energy as current to brake the motor suddenly.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
       "id": "f3658aabac5b",
       "component": "diode",
       "kind": "property",
@@ -2680,6 +2693,19 @@
         {
           "title": "Diode (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Diode"
+        }
+      ]
+    },
+    {
+      "id": "d350af8059eb",
+      "component": "diode",
+      "kind": "safety",
+      "claim": "Flyback diodes are incorporated into H-bridge packages to safeguard the circuitry against back EMF voltage spikes.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
         }
       ]
     },
@@ -3812,6 +3838,23 @@
       ]
     },
     {
+      "id": "da19124f0626",
+      "component": "h-bridge",
+      "kind": "wiring",
+      "claim": "An H-bridge circuit is constructed using 4 switching elements arranged like an H, with the electrical load situated across the central branch.",
+      "quantity": {
+        "value": 4,
+        "unit": "switches"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
       "id": "5be2f457d237",
       "component": "h-bridge",
       "kind": "behavior",
@@ -3829,6 +3872,19 @@
       "component": "h-bridge",
       "kind": "behavior",
       "claim": "Closing S1 and S4 applies positive voltage; closing S2 and S3 reverses it.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
+      "id": "a3b4af5a344f",
+      "component": "h-bridge",
+      "kind": "behavior",
+      "claim": "Driven by a DC voltage source, an H-bridge outputs a square wave voltage across its connected load.",
       "status": "unverified",
       "sources": [
         {
@@ -3868,6 +3924,32 @@
       "component": "h-bridge",
       "kind": "safety",
       "claim": "S1 and S2 or S3 and S4 cannot be on simultaneously to prevent shoot‑through.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
+      "id": "641d93d59284",
+      "component": "h-bridge",
+      "kind": "safety",
+      "claim": "Simultaneously closing high-side and low-side switches on the identical branch causes shoot-through, creating a direct short circuit on the DC source.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
+      "id": "f6e483425a38",
+      "component": "h-bridge",
+      "kind": "behavior",
+      "claim": "The H-bridge circuit enables reversing the polarity of the voltage supplied to a two-terminal load.",
       "status": "unverified",
       "sources": [
         {
@@ -4667,6 +4749,19 @@
         {
           "title": "Inductor (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Inductor"
+        }
+      ]
+    },
+    {
+      "id": "86c87d860f79",
+      "component": "inductor",
+      "kind": "behavior",
+      "claim": "When driven with an H-bridge square wave voltage, a purely inductive load conducts current in a triangular waveform.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
         }
       ]
     },
@@ -5477,6 +5572,19 @@
       ]
     },
     {
+      "id": "5bffeaca1704",
+      "component": "mosfet",
+      "kind": "behavior",
+      "claim": "High-side N-channel MOSFETs in an H-bridge require gate drive voltages biased positive relative to the DC power supply rail.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
       "id": "6e7d5071a1dd",
       "component": "mosfet",
       "kind": "behavior",
@@ -5533,6 +5641,19 @@
       "component": "mosfet",
       "kind": "property",
       "claim": "N-channel MOSFETs have about one‑third the on‑resistance of P-channel MOSFETs.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
+      "id": "50df73adbf33",
+      "component": "mosfet",
+      "kind": "property",
+      "claim": "N-channel MOSFETs typically feature one third of the on-state resistance compared to P-channel MOSFETs.",
       "status": "unverified",
       "sources": [
         {
@@ -6900,6 +7021,32 @@
       ]
     },
     {
+      "id": "240dce3629a0",
+      "component": "relay",
+      "kind": "wiring",
+      "claim": "A flyback diode or snubber resistor is placed across a direct current coil to dissipate inductive back-EMF spikes during de-energization.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "c0c2d1944917",
+      "component": "relay",
+      "kind": "type",
+      "claim": "A latching relay requires only a single control pulse to alter and maintain its switch state persistently.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
       "id": "9bea03aec23f",
       "component": "relay",
       "kind": "type",
@@ -6909,6 +7056,19 @@
         {
           "title": "Relay (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "275daf4bfe62",
+      "component": "relay",
+      "kind": "type",
+      "claim": "A single double-pole double-throw relay can replicate the standard polarity-switching function of an H-bridge.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
         }
       ]
     },
@@ -6926,10 +7086,62 @@
       ]
     },
     {
+      "id": "d8de1c79b8b0",
+      "component": "relay",
+      "kind": "wiring",
+      "claim": "A snubber circuit consisting of a series resistor and capacitor placed across contacts absorbs surge currents when driving reactive loads.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "d7d102d8e15f",
+      "component": "relay",
+      "kind": "property",
+      "claim": "AC-operated relay coils often incorporate a copper shading ring to split magnetic flux and keep contacts held during AC zero crossings.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "32684015fef7",
+      "component": "relay",
+      "kind": "behavior",
+      "claim": "An electromechanical relay uses an input control signal to energize a coil, generating a magnetic field that moves an armature to open or close contacts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
       "id": "ed87d8631d47",
       "component": "relay",
       "kind": "type",
       "claim": "Latching relays maintain the switch position persistently after receiving a single pulse of control power.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "eb1a6e8a1a92",
+      "component": "relay",
+      "kind": "behavior",
+      "claim": "Normally open contacts connect the controlled circuit only when the relay coil is energized.",
       "status": "unverified",
       "sources": [
         {
@@ -6965,10 +7177,36 @@
       ]
     },
     {
+      "id": "3503bcf4502d",
+      "component": "relay",
+      "kind": "safety",
+      "claim": "Protective relays with calibrated operating characteristics are used to guard electrical circuits against overloads or faults.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
       "id": "360a8a9b9070",
       "component": "relay",
       "kind": "property",
       "claim": "Relay contact materials are selected to achieve low electrical resistance, high mechanical strength, or high arc heat capacity.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "0c0132420183",
+      "component": "relay",
+      "kind": "behavior",
+      "claim": "Relays operate rapidly to reduce acoustic noise in low-voltage circuits and minimize electrical arcing in high-voltage or high-current systems.",
       "status": "unverified",
       "sources": [
         {
@@ -6991,10 +7229,36 @@
       ]
     },
     {
+      "id": "6179f6706d6f",
+      "component": "relay",
+      "kind": "type",
+      "claim": "Solid-state relays use semiconductor properties to perform switching control without using any moving mechanical parts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
       "id": "93e81002cd56",
       "component": "relay",
       "kind": "type",
       "claim": "Traditional electromechanical relays utilize an electromagnet to open or close their contacts.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Relay (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Relay"
+        }
+      ]
+    },
+    {
+      "id": "a35cef4e5a5c",
+      "component": "relay",
+      "kind": "behavior",
+      "claim": "When coil power is removed, a spring or gravitational force returns the armature back to its de-energized position.",
       "status": "unverified",
       "sources": [
         {
@@ -7039,6 +7303,32 @@
         {
           "title": "Voltage divider (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "f5f6ecbf4e38",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "A pull-down resistor ensures a wire maintains a known low logic level when no driving signal is present.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
+        }
+      ]
+    },
+    {
+      "id": "3e9df15f88ee",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "A pull-up resistor ensures a wire maintains a known high logic level when no driving signal is present.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
         }
       ]
     },
@@ -7112,6 +7402,23 @@
       ]
     },
     {
+      "id": "95b56960c91c",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "A standard TTL input at logic high draws 40 microamps, allowing a maximum pull-up resistance of 50 kilohms.",
+      "quantity": {
+        "value": 50,
+        "unit": "kohms"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
+        }
+      ]
+    },
+    {
       "id": "5d7696c133ad",
       "component": "resistor",
       "kind": "behavior",
@@ -7138,6 +7445,23 @@
         {
           "title": "Kirchhoff's circuit laws (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Kirchhoff's_circuit_laws"
+        }
+      ]
+    },
+    {
+      "id": "0b0e8ebf81d6",
+      "component": "resistor",
+      "kind": "limit",
+      "claim": "A TTL input at logic low sinks 1.6 milliamps below 0.8 volts, requiring a pull-down resistance under 500 ohms.",
+      "quantity": {
+        "value": 500,
+        "unit": "ohms"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
         }
       ]
     },
@@ -7423,6 +7747,23 @@
       ]
     },
     {
+      "id": "ba6de0187475",
+      "component": "resistor",
+      "kind": "formula",
+      "claim": "For bipolar TTL logic operating at 5 volts, typical pull-up resistor values range from 1000 to 5000 ohms.",
+      "quantity": {
+        "value": 5,
+        "unit": "V"
+      },
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
+        }
+      ]
+    },
+    {
       "id": "765b0b519df8",
       "component": "resistor",
       "kind": "formula",
@@ -7432,6 +7773,19 @@
         {
           "title": "Voltage divider (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Voltage_divider"
+        }
+      ]
+    },
+    {
+      "id": "1c4252c6aa8c",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "High resistance pull-up resistors pull signals slower while drawing less current and are termed weak.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
         }
       ]
     },
@@ -7523,6 +7877,32 @@
         {
           "title": "Joule heating (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ]
+    },
+    {
+      "id": "370a87d6d586",
+      "component": "resistor",
+      "kind": "property",
+      "claim": "Low resistance pull-up resistors pull signals faster but consume more current and are termed strong.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
+        }
+      ]
+    },
+    {
+      "id": "9d1a0abb89bb",
+      "component": "resistor",
+      "kind": "type",
+      "claim": "Many FPGAs and microcontrollers integrate internal programmable pull-up and pull-down resistors for their input pins.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
         }
       ]
     },
@@ -7869,6 +8249,19 @@
         {
           "title": "Joule heating (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Joule_heating"
+        }
+      ]
+    },
+    {
+      "id": "0b020d0d2c66",
+      "component": "resistor",
+      "kind": "behavior",
+      "claim": "The combination of pull-up or pull-down resistance and stray capacitance creates a low pass filter that stretches signal edges.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "Pull-up resistor (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Pull-up_resistor"
         }
       ]
     },
@@ -9698,6 +10091,19 @@
       ]
     },
     {
+      "id": "253b366b8551",
+      "component": "transistor",
+      "kind": "wiring",
+      "claim": "In mixed solid-state H-bridges, PNP BJTs or P-channel MOSFETs connect to high voltage, while NPN BJTs or N-channel MOSFETs connect to low voltage.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
+        }
+      ]
+    },
+    {
       "id": "2b21032915bd",
       "component": "transistor",
       "kind": "behavior",
@@ -10243,6 +10649,19 @@
         {
           "title": "Voltage regulator (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Voltage_regulator"
+        }
+      ]
+    },
+    {
+      "id": "223296f5b23b",
+      "component": "zener diode",
+      "kind": "safety",
+      "claim": "Zener diodes are placed on gate drive transformer outputs to clamp dangerous voltage transients and safeguard MOSFET gates.",
+      "status": "unverified",
+      "sources": [
+        {
+          "title": "H-bridge (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/H-bridge"
         }
       ]
     },
